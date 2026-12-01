@@ -1,3 +1,12 @@
+# Older saves without a choice keep the storyline. A displayed popup pauses it until answered.
+endtimes_scenario_enabled = {
+	NOT = { has_global_flag = { flag = endtimes_scenario_mode value = 2 } }
+	OR = {
+		has_global_flag = endtimes_scenario_mode
+		NOT = { has_global_flag = endtimes_scenario_choice_announced }
+	}
+}
+
 endtimes_westnato_reunification_ready = {
 	tag = GER
 	NOT = { date < 2028.4.25 }
@@ -101,30 +110,71 @@ rev_fra_left_split_ready = {
 	owns_state = 961 # Languedoc-Roussillon
 }
 
-# SOV scope. Both cities must be occupied by countries fighting on the relevant sides.
+# Country scope. The German NATO identity persists through leadership changes.
+endtimes_is_russia_surrender_nato = {
+	OR = {
+		rev_is_nato_faction = yes
+		AND = {
+			has_faction_template = faction_template_nato
+			NOT = { rev_is_westnato_faction = yes }
+		}
+		AND = {
+			has_global_flag = rev_nato_lock_ger_leader
+			GER = { exists = yes is_in_faction = yes }
+			OR = { tag = GER is_in_faction_with = GER }
+			NOR = {
+				rev_is_westnato_faction = yes
+				rev_is_meccapact_faction = yes
+				has_faction_template = faction_template_csto
+				has_faction_template = faction_template_holy_league
+			}
+		}
+	}
+}
+
+# Country scope. The named allies can hold a city outside formal NATO membership.
+endtimes_is_russia_surrender_occupier = {
+	OR = {
+		tag = FIN
+		tag = UKR
+		tag = EST
+		tag = USA
+		endtimes_is_russia_surrender_nato = yes
+		overlord = { endtimes_is_russia_surrender_nato = yes }
+	}
+}
+
+# SOV scope. Check the city provinces, which may have different occupiers.
 endtimes_russia_surrender_ready = {
 	tag = SOV
 	is_subject = no
 	NOT = { has_country_flag = endtimes_russia_surrender_completed }
-	any_country = { rev_is_nato_faction = yes has_war_with = SOV }
-	OR = {
-		AND = {
-			has_war_with = UKR
-			UKR = { exists = yes is_subject = no }
-		}
-		AND = {
-			NOT = { has_war_with = UKR }
-			POL = { exists = yes is_subject = no }
-		}
-	}
 	any_country = {
 		controls_province = 3151 # Saint Petersburg
-		has_war_with = SOV
-		OR = { tag = UKR rev_is_nato_faction = yes }
+		endtimes_is_russia_surrender_occupier = yes
 	}
 	any_country = {
 		controls_province = 6380 # Moscow
-		has_war_with = SOV
-		OR = { tag = UKR rev_is_nato_faction = yes }
+		endtimes_is_russia_surrender_occupier = yes
+	}
+}
+
+# Reinforcing country scope. ROOT is the Baltic country or Ukraine fighting Russia.
+endtimes_russia_reinforcement_needed = {
+	OR = { tag = POL tag = FIN tag = ROM }
+	exists = yes
+	is_subject = no
+	NOR = {
+		has_country_flag = endtimes_russia_reinforcement_attempted_@ROOT
+		has_war_with = ROOT
+		is_in_faction_with = SOV
+	}
+	OR = {
+		NOT = { has_war_with = SOV }
+		AND = {
+			GER = { exists = yes is_in_faction = yes }
+			NOT = { is_in_faction_with = GER }
+			NOT = { has_war_with = GER }
+		}
 	}
 }

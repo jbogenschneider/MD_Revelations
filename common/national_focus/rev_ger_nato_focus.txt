@@ -65,6 +65,23 @@ focus_tree = {
 	shared_focus = REV_HM_domestic_aircraft_research
 
 	focus = {
+		id = REV_GER_intervene_in_hungary
+		icon = military_deal
+		x = 10
+		y = 0
+		cost = 1
+		available = {
+			HUN = { exists = yes has_war = no rev_is_meccapact_faction = yes }
+		}
+		cancel_if_invalid = yes
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		ai_will_do = { base = 1000 }
+		completion_reward = {
+			declare_war_on = { target = HUN type = annex_everything }
+		}
+	}
+
+	focus = {
 		id = REV_GER_NATO_2026_security_compact
 		icon = military_deal
 		x = 14

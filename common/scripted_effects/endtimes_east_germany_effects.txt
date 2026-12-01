@@ -39,6 +39,11 @@ endtimes_east_germany_join_csto = {
 
 # GER country scope, during the November 27, 2028 settlement.
 endtimes_create_independent_east_germany = {
+	# Berlin cannot be divided at state level; move Germany's capital to Bonn first.
+	if = {
+		limit = { owns_state = 966 }
+		set_capital = { state = 966 }
+	}
 	every_owned_state = {
 		limit = {
 			OR = {

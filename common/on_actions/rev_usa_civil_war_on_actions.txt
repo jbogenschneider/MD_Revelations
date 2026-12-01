@@ -310,7 +310,7 @@ on_actions = {
 				log = "[GetDateText]: [Root.GetName]: on_action firing rev_usa_cw.22 (election field checkpoint)."
 				country_event = { id = rev_usa_cw.22 }
 			}
-			#election field set Blame Canada or retire
+			# Blame Canada checkpoint. No End Times takes the existing election path.
 			if = {
 				limit = {
 					tag = USA
@@ -319,8 +319,17 @@ on_actions = {
 					date > 2027.5.14
 					date < 2027.5.19
 				}
-				log = "[GetDateText]: [Root.GetName]: on_action firing rev_usa_cw.10 (blame Canada checkpoint)."
-				country_event = { id = rev_usa_cw.10 }
+				if = {
+					limit = { endtimes_scenario_enabled = yes }
+					log = "[GetDateText]: [Root.GetName]: on_action firing rev_usa_cw.10 (blame Canada checkpoint)."
+					country_event = { id = rev_usa_cw.10 }
+				}
+				else_if = {
+					limit = { has_global_flag = { flag = endtimes_scenario_mode value = 2 } }
+					set_country_flag = rev_usa_cw_aug_branch_fired
+					set_country_flag = rev_usa_cw_go_quiet_path
+					clr_country_flag = rev_usa_canada_plot_flag
+				}
 			}
 			if = { #election field set supreme court stops insurrection act impeachment fired 
 				#rev_usa_snap_impeachment_2028 & rev_usa_cw_scotus_fired

@@ -1,5 +1,10 @@
 on_actions = {
 	on_startup = {
-		effect = { endtimes_repair_october_meccapact_membership = yes }
+		effect = {
+			if = {
+				limit = { endtimes_scenario_enabled = yes }
+				endtimes_repair_october_meccapact_membership = yes
+			}
+		}
 	}
 }

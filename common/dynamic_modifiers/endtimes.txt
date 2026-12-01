@@ -3,6 +3,16 @@ endtimes_famine_consumption_floor = {
 	consumer_goods_expected_value = endtimes_famine_extra_consumption
 }
 
+endtimes_disasters_population_growth = {
+	enable = { has_idea = endtimes_disasters }
+	monthly_population = -1.50
+}
+
+endtimes_disaster_famine_population_growth = {
+	enable = { has_idea = endtimes_disaster_famine_and_disease }
+	monthly_population = -5.00
+}
+
 endtimes_cabal_support_floor = {
 	enable = { always = yes }
 	stability_factor = endtimes_cabal_stability_floor

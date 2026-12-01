@@ -47,7 +47,10 @@ ideas = {
 				endtimes_refresh_famine_consumption_floor = yes
 			}
 			on_remove = {
-				remove_dynamic_modifier = { modifier = endtimes_famine_consumption_floor }
+				if = {
+					limit = { has_dynamic_modifier = { modifier = endtimes_famine_consumption_floor } }
+					remove_dynamic_modifier = { modifier = endtimes_famine_consumption_floor }
+				}
 				clear_variable = endtimes_famine_extra_consumption
 			}
 		}

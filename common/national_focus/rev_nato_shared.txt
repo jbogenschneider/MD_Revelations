@@ -1419,7 +1419,10 @@ shared_focus = {
 	y = 5
 	relative_position_id = REV_HM_holy_monarchy
 	cost = 8
-	available = { has_idea = rev_holy_monarchy }
+	available = {
+		has_idea = rev_holy_monarchy
+		OR = { tag = FRA tag = GER }
+	}
 	search_filters = { FOCUS_FILTER_ANNEXATION }
 	completion_reward = {
 		if = {

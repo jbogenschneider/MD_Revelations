@@ -29,6 +29,7 @@ country_event = {
 
 	trigger = {
 		tag = USA
+		endtimes_scenario_enabled = yes
 		NOT = { has_country_flag = rev_usa_cw_aug_branch_fired }
 		NOT = { has_country_flag = rev_usa_civil_war_initialized }
 	}

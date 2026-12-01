@@ -1,6 +1,175 @@
-# Fictional Endtimes storyline. Cabal membership is granted at startup.
+# Fictional Endtimes storyline.
 add_namespace = endtimes
 add_namespace = endtimeseal
+
+# January 4, 2026: Worldwide WNN scenario choice.
+country_event = {
+	id = endtimes.79
+	title = endtimes.79.t
+	desc = endtimes.79.d
+	picture = GFX_news_nato
+	is_triggered_only = yes
+	trigger = {
+		is_ai = no
+		NOT = { has_global_flag = endtimes_scenario_mode }
+		NOT = { has_country_flag = endtimes_scenario_popup_seen }
+	}
+
+	immediate = {
+		set_country_flag = endtimes_scenario_popup_seen
+		set_global_flag = endtimes_scenario_choice_announced
+		log = "[GetDateText]: [Root.GetName]: Opened the WNN End Times scenario choice."
+	}
+
+	option = {
+		name = endtimes.79.a
+		ai_chance = { base = 100 }
+		if = {
+			limit = { is_ai = no NOT = { has_global_flag = endtimes_scenario_mode } }
+			set_global_flag = { flag = endtimes_scenario_mode value = 1 }
+			endtimes_initialize_campaign = yes
+		}
+	}
+	option = {
+		name = endtimes.79.b
+		ai_chance = { base = 0 }
+		if = {
+			limit = { is_ai = no NOT = { has_global_flag = endtimes_scenario_mode } }
+			set_global_flag = { flag = endtimes_scenario_mode value = 2 }
+			# A pre-choice save may already have received the original January 1 setup.
+			every_country = {
+				limit = { has_country_flag = endtimes_cabal_initialized }
+				remove_ideas = endtimes_cabal
+				clr_country_flag = endtimes_cabal_initialized
+			}
+		}
+	}
+}
+
+# June 5, 2029: India's government and Alex's supporters go to war.
+country_event = {
+	id = endtimes.77
+	title = endtimes.77.t
+	desc = endtimes.77.d
+	picture = GFX_indian_soldiers1
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	trigger = {
+		endtimes_scenario_enabled = yes
+		tag = RAJ
+		NOT = { date < 2029.6.5 }
+		date < 2029.6.6
+		has_civil_war = no
+		has_capitulated = no
+	}
+
+	immediate = {
+		if = {
+			limit = { OR = { rev_is_meccapact_faction = yes has_idea = MeccaPact_member } }
+			MeccaPact_leave = yes
+		}
+		MeccaPact_leave_previous_alliance = yes
+		set_country_leader_ideology = conservatism
+		set_politics = { ruling_party = democratic elections_allowed = yes }
+		clear_array = ruling_party
+		clear_array = gov_coalition_array
+		add_to_array = { ruling_party = 1 } # Western Conservatism.
+		clr_country_flag = party2_banned
+		startup_politics = yes
+		set_country_flag = endtimes_india_civil_war_side
+		start_civil_war = {
+			ideology = communism
+			ruling_party = democratic
+			size = 0.4
+			set_cosmetic_tag = RAJ_ENDTIMES_ALEXIAN
+			set_country_flag = endtimes_india_civil_war_side
+			set_politics = { ruling_party = communism elections_allowed = no }
+			create_country_leader = {
+				name = "Adm. Sunil Lanba"
+				picture = "gfx/leaders/RAJ/Sunil_Lanba.dds"
+				ideology = Autocracy
+			}
+			clear_array = ruling_party
+			clear_array = gov_coalition_array
+			add_to_array = { ruling_party = 7 } # Emerging Autocracy.
+			clr_country_flag = party8_banned
+			startup_politics = yes
+		}
+		random_other_country = {
+			limit = {
+				original_tag = RAJ
+				has_country_flag = endtimes_india_civil_war_side
+				has_war_with = ROOT
+			}
+			save_event_target_as = endtimes_india_alexian_rebels
+			# Resolve inherited wars that would prevent accession to the pact.
+			every_other_country = {
+				limit = {
+					rev_is_meccapact_faction = yes
+					has_war_with = event_target:endtimes_india_alexian_rebels
+				}
+				white_peace = event_target:endtimes_india_alexian_rebels
+			}
+			MeccaPact_join = yes
+			PAK = {
+				if = {
+					limit = {
+						exists = yes
+						has_capitulated = no
+						NOT = { has_war_with = RAJ }
+					}
+					add_to_war = {
+						targeted_alliance = PREV # Alexian India.
+						enemy = RAJ
+						hostility_reason = asked_to_join
+						single_target_only = yes
+					}
+				}
+			}
+		}
+	}
+
+	option = { name = endtimes.77.a }
+}
+
+# September 23, 2029: Cambodia joins China's alliance in the evening.
+country_event = {
+	id = endtimes.78
+	hidden = yes
+	is_triggered_only = yes
+
+	trigger = {
+		endtimes_scenario_enabled = yes
+		tag = CBD
+		NOT = { date < 2029.9.23 }
+		date < 2029.9.24
+		is_subject = no
+		# Optional console flag for testing the September 25 AI crash from an earlier save.
+		NOT = { has_global_flag = rev_debug_skip_cambodia_accession }
+		CHI = { exists = yes is_in_faction = yes NOT = { rev_is_meccapact_faction = yes } }
+		NOT = { is_in_faction_with = CHI }
+		NOT = {
+			any_other_country = {
+				OR = { tag = CHI is_in_faction_with = CHI }
+				has_war_with = CBD
+			}
+		}
+	}
+	immediate = {
+		log = "[GetDateText]: Cambodia's scheduled accession to China's alliance is starting."
+		if = {
+			limit = { OR = { rev_is_meccapact_faction = yes has_idea = MeccaPact_member } }
+			MeccaPact_leave = yes
+		}
+		MeccaPact_leave_previous_alliance = yes
+		CHI = { faction_leader = { add_to_faction = CBD } }
+		if = {
+			limit = { is_in_faction_with = CHI }
+			log = "[GetDateText]: Cambodia joined China's alliance."
+		}
+	}
+}
 
 # April 25, 2028: WestNATO returns to Germany's existing alliance.
 country_event = {
@@ -9,7 +178,7 @@ country_event = {
 	is_triggered_only = yes
 	fire_only_once = yes
 
-	trigger = { endtimes_westnato_reunification_ready = yes }
+	trigger = { endtimes_scenario_enabled = yes endtimes_westnato_reunification_ready = yes }
 	immediate = {
 		set_global_flag = endtimes_westnato_reunification_started
 		log = "[GetDateText]: The April 25 WestNATO reunification event started."
@@ -24,7 +193,7 @@ country_event = {
 	is_triggered_only = yes
 	fire_only_once = yes
 
-	trigger = { endtimes_usa_nato_return_ready = yes }
+	trigger = { endtimes_scenario_enabled = yes endtimes_usa_nato_return_ready = yes }
 	immediate = {
 		set_country_flag = endtimes_usa_nato_return_started
 		log = "[GetDateText]: USA's April 27 NATO return event started."
@@ -38,6 +207,7 @@ news_event = {
 	desc = endtimes.75.d
 	picture = GFX_news_nato
 	is_triggered_only = yes
+	trigger = { endtimes_scenario_enabled = yes }
 	major = yes
 	option = { name = endtimes.75.a }
 }
@@ -48,6 +218,7 @@ news_event = {
 	desc = endtimes.76.d
 	picture = GFX_news_nato
 	is_triggered_only = yes
+	trigger = { endtimes_scenario_enabled = yes }
 	major = yes
 	option = { name = endtimes.76.a }
 }
@@ -60,7 +231,7 @@ news_event = {
 	picture = GFX_religious_meeting
 	is_triggered_only = yes
 	major = yes
-	trigger = { has_global_flag = endtimes_two_witnesses_dispatched }
+	trigger = { endtimes_scenario_enabled = yes has_global_flag = endtimes_two_witnesses_dispatched }
 	option = { name = endtimes.70.a }
 }
 
@@ -69,7 +240,7 @@ country_event = {
 	id = endtimes.67
 	hidden = yes
 	is_triggered_only = yes
-	trigger = { endtimes_china_far_east_annexation_ready = yes }
+	trigger = { endtimes_scenario_enabled = yes endtimes_china_far_east_annexation_ready = yes }
 	immediate = {
 		annex_country = { target = FAR transfer_troops = yes }
 		if = {
@@ -87,7 +258,7 @@ news_event = {
 	picture = GFX_news_generic_soldiers
 	is_triggered_only = yes
 	major = yes
-	trigger = { has_global_flag = endtimes_china_annexed_far_east }
+	trigger = { endtimes_scenario_enabled = yes has_global_flag = endtimes_china_annexed_far_east }
 	option = { name = endtimes.68.a }
 }
 
@@ -96,7 +267,7 @@ country_event = {
 	id = endtimes.69
 	hidden = yes
 	is_triggered_only = yes
-	trigger = { endtimes_china_vietnam_war_pending = yes }
+	trigger = { endtimes_scenario_enabled = yes endtimes_china_vietnam_war_pending = yes }
 	immediate = {
 		if = {
 			limit = { NOT = { has_war_with = VIE } }
@@ -137,36 +308,23 @@ country_event = {
 	hidden = yes
 	is_triggered_only = yes
 	trigger = {
+		endtimes_scenario_enabled = yes
 		OR = { tag = LIT tag = LAT tag = EST tag = UKR }
 		date > 2029.2.1
 		has_war_with = SOV
-		any_other_country = {
-			OR = { tag = POL tag = FIN tag = ROM }
-			OR = {
-				NOT = { rev_is_nato_faction = yes }
-				NOR = {
-					has_war_with = SOV
-					has_war_with = ROOT
-					is_in_faction_with = SOV
-				}
-			}
-		}
+		any_other_country = { endtimes_russia_reinforcement_needed = yes }
 	}
 	immediate = {
 		every_other_country = {
-			limit = { OR = { tag = POL tag = FIN tag = ROM } }
+			limit = { endtimes_russia_reinforcement_needed = yes }
+			# A failed join or war call must not be reissued for the same pair.
+			set_country_flag = endtimes_russia_reinforcement_attempted_@ROOT
 			if = {
-				limit = { NOT = { rev_is_nato_faction = yes } }
-				endtimes_ensure_nato_membership = yes
+				limit = { NOT = { is_in_faction_with = GER } }
+				endtimes_join_existing_german_nato = yes
 			}
 			if = {
-				limit = {
-					NOR = {
-						has_war_with = SOV
-						has_war_with = ROOT
-						is_in_faction_with = SOV
-					}
-				}
+				limit = { NOT = { has_war_with = SOV } }
 				add_to_war = {
 					targeted_alliance = ROOT
 					enemy = SOV
@@ -183,7 +341,7 @@ country_event = {
 	id = endtimes.65
 	hidden = yes
 	is_triggered_only = yes
-	trigger = { NOT = { has_global_flag = endtimes_january_rebel_wars_checked } }
+	trigger = { endtimes_scenario_enabled = yes NOT = { has_global_flag = endtimes_january_rebel_wars_checked } }
 	immediate = {
 		set_global_flag = endtimes_january_rebel_wars_checked
 		FRC = {
@@ -217,7 +375,7 @@ country_event = {
 	desc = endtimes.62.d
 	picture = GFX_unification_of_church_and_state
 	is_triggered_only = yes
-	trigger = { NOT = { has_country_flag = endtimes_holy_monarchy_vassals_received } }
+	trigger = { endtimes_scenario_enabled = yes NOT = { has_country_flag = endtimes_holy_monarchy_vassals_received } }
 	immediate = {
 		set_country_flag = endtimes_holy_monarchy_vassals_received
 		rev_grant_holy_monarchy = yes
@@ -238,7 +396,7 @@ news_event = {
 	picture = GFX_unification_of_church_and_state
 	is_triggered_only = yes
 	major = yes
-	trigger = { has_global_flag = endtimes_many_prophecies_announced }
+	trigger = { endtimes_scenario_enabled = yes has_global_flag = endtimes_many_prophecies_announced }
 	option = { name = endtimes.61.a }
 }
 
@@ -250,7 +408,7 @@ news_event = {
 	picture = GFX_news_nato
 	is_triggered_only = yes
 	major = yes
-	trigger = { has_global_flag = endtimes_nato_recovery_completed }
+	trigger = { endtimes_scenario_enabled = yes has_global_flag = endtimes_nato_recovery_completed }
 	option = { name = endtimes.60.a }
 }
 
@@ -262,6 +420,7 @@ country_event = {
 	picture = GFX_news_generic_soldiers
 	is_triggered_only = yes
 	trigger = {
+		endtimes_scenario_enabled = yes
 		tag = SWI
 		NOT = { has_country_flag = endtimes_swiss_intervention_started }
 		FRA = { has_country_flag = rev_fra_left_split_started }
@@ -292,6 +451,7 @@ country_event = {
 	picture = GFX_news_nato
 	is_triggered_only = yes
 	trigger = {
+		endtimes_scenario_enabled = yes
 		tag = IRE
 		NOT = { has_country_flag = endtimes_ireland_scottish_revolt_response }
 		ENG = { has_country_flag = endtimes_uk_revolt_started }
@@ -315,6 +475,7 @@ country_event = {
 	picture = GFX_news_generic_soldiers
 	is_triggered_only = yes
 	trigger = {
+		endtimes_scenario_enabled = yes
 		tag = ENG
 		NOT = { has_country_flag = endtimes_uk_revolt_started }
 		NOT = { country_exists = SCO }
@@ -427,7 +588,7 @@ news_event = {
 	picture = GFX_news_generic_soldiers
 	is_triggered_only = yes
 	major = yes
-	trigger = { ENG = { has_country_flag = endtimes_uk_revolt_started } }
+	trigger = { endtimes_scenario_enabled = yes ENG = { has_country_flag = endtimes_uk_revolt_started } }
 	option = { name = endtimes.63.a }
 }
 
@@ -439,7 +600,7 @@ news_event = {
 	picture = GFX_report_event_peace_conference
 	is_triggered_only = yes
 	major = yes
-	trigger = { has_global_flag = endtimes_russia_surrender_announced }
+	trigger = { endtimes_scenario_enabled = yes has_global_flag = endtimes_russia_surrender_announced }
 	immediate = {
 		if = {
 			limit = { is_ai = no }
@@ -456,8 +617,11 @@ country_event = {
 	desc = endtimes.55.d
 	picture = GFX_report_event_peace_conference
 	is_triggered_only = yes
-	trigger = { endtimes_russia_surrender_ready = yes }
-	immediate = { endtimes_apply_russia_surrender = yes }
+	trigger = { endtimes_scenario_enabled = yes endtimes_russia_surrender_ready = yes }
+	immediate = {
+		log = "[GetDateText]: Russia surrender conditions met. Applying settlement (endtimes.55)."
+		endtimes_apply_russia_surrender = yes
+	}
 	option = { name = endtimes.55.a }
 }
 
@@ -469,6 +633,7 @@ country_event = {
 	picture = GFX_news_nato
 	is_triggered_only = yes
 	trigger = {
+		endtimes_scenario_enabled = yes
 		rev_is_nato_faction = yes
 		is_faction_leader = yes
 		NOT = { has_global_flag = endtimes_nato_withdrawals_completed }
@@ -520,7 +685,7 @@ news_event = {
 	picture = GFX_news_generic_soldiers
 	is_triggered_only = yes
 	major = yes
-	trigger = { has_global_flag = endtimes_iran_meccapact_news_dispatched }
+	trigger = { endtimes_scenario_enabled = yes has_global_flag = endtimes_iran_meccapact_news_dispatched }
 	option = { name = endtimes.26.a }
 }
 
@@ -532,7 +697,7 @@ news_event = {
 	picture = GFX_china_19th_national_congress
 	is_triggered_only = yes
 	major = yes
-	trigger = { has_global_flag = endtimes_china_xi_death_announced }
+	trigger = { endtimes_scenario_enabled = yes has_global_flag = endtimes_china_xi_death_announced }
 	option = { name = endtimes.52.a }
 }
 
@@ -544,6 +709,7 @@ country_event = {
 	picture = GFX_news_generic_soldiers
 	is_triggered_only = yes
 	trigger = {
+		endtimes_scenario_enabled = yes
 		tag = TUR
 		NOT = { date < 2028.10.6 }
 		date < 2028.10.7
@@ -629,7 +795,7 @@ news_event = {
 	picture = GFX_news_nato
 	is_triggered_only = yes
 	major = yes
-	trigger = { has_global_flag = endtimes_meccapact_realignment_news_dispatched }
+	trigger = { endtimes_scenario_enabled = yes has_global_flag = endtimes_meccapact_realignment_news_dispatched }
 	option = { name = endtimes.50.a }
 }
 
@@ -642,6 +808,7 @@ news_event = {
 	is_triggered_only = yes
 	major = yes
 	trigger = {
+		endtimes_scenario_enabled = yes
 		date > 2028.12.24
 		date < 2028.12.26
 	}
@@ -654,7 +821,7 @@ news_event = {
 	option = { name = endtimeseal.7.a }
 }
 
-# December 13, 2028: Ukraine joins the existing NATO faction.
+# Local notice once Ukraine joins Germany's NATO on or after December 13, 2028.
 country_event = {
 	id = endtimes.49
 	title = endtimes.49.t
@@ -662,25 +829,9 @@ country_event = {
 	picture = GFX_news_generic_soldiers
 	is_triggered_only = yes
 	trigger = {
+		endtimes_scenario_enabled = yes
 		tag = UKR
-		date > 2028.12.12
-		date < 2028.12.14
-		is_subject = no
-		NOT = { has_country_flag = endtimes_ukraine_nato_accession_completed }
-		any_country = { rev_is_nato_faction = yes is_faction_leader = yes }
-	}
-	immediate = {
-		if = {
-			limit = { is_in_array = { global.CSTO_member = THIS } }
-			remove_from_array = { array = global.CSTO_member value = THIS }
-		}
-		remove_ideas = CSTO_member
-		remove_from_tech_sharing_group = CSTO_Tech_Share
-		endtimes_ensure_nato_membership = yes
-		if = {
-			limit = { rev_is_nato_faction = yes }
-			set_country_flag = endtimes_ukraine_nato_accession_completed
-		}
+		has_country_flag = endtimes_ukraine_nato_accession_completed
 	}
 	option = { name = endtimes.49.a }
 }
@@ -693,7 +844,7 @@ news_event = {
 	picture = GFX_news_generic_soldiers
 	is_triggered_only = yes
 	major = yes
-	trigger = { has_global_flag = endtimes_usa_military_coup_announced }
+	trigger = { endtimes_scenario_enabled = yes has_global_flag = endtimes_usa_military_coup_announced }
 	option = { name = endtimes.48.a }
 }
 
@@ -706,6 +857,7 @@ news_event = {
 	is_triggered_only = yes
 	major = yes
 	trigger = {
+		endtimes_scenario_enabled = yes
 		date > 2028.12.10
 		date < 2028.12.12
 	}
@@ -726,7 +878,7 @@ news_event = {
 	picture = GFX_news_generic_soldiers
 	is_triggered_only = yes
 	major = yes
-	trigger = { has_global_flag = endtimes_global_war_announced }
+	trigger = { endtimes_scenario_enabled = yes has_global_flag = endtimes_global_war_announced }
 	option = { name = endtimes.47.a }
 }
 
@@ -739,6 +891,7 @@ country_event = {
 	is_triggered_only = yes
 	timeout_days = 2
 	trigger = {
+		endtimes_scenario_enabled = yes
 		has_country_flag = endtimes_join_or_war_response_pending
 		NOT = { has_global_flag = endtimes_join_or_war_completed }
 	}
@@ -766,7 +919,7 @@ news_event = {
 	picture = GFX_news_generic_soldiers
 	is_triggered_only = yes
 	major = yes
-	trigger = { has_global_flag = endtimes_join_or_war_completed }
+	trigger = { endtimes_scenario_enabled = yes has_global_flag = endtimes_join_or_war_completed }
 	option = { name = endtimes.46.a }
 }
 
@@ -778,7 +931,7 @@ news_event = {
 	picture = GFX_news_generic_soldiers
 	is_triggered_only = yes
 	major = yes
-	trigger = { has_global_flag = endtimes_eu_dissolved }
+	trigger = { endtimes_scenario_enabled = yes has_global_flag = endtimes_eu_dissolved }
 	option = { name = endtimes.45.a }
 }
 
@@ -791,6 +944,7 @@ country_event = {
 	is_triggered_only = yes
 
 	trigger = {
+		endtimes_scenario_enabled = yes
 		tag = USA
 		has_global_flag = { flag = endtimes_global_ceasefire_occurred days > 2 }
 		has_country_flag = endtimes_usa_at_war_before_ceasefire
@@ -825,6 +979,7 @@ country_event = {
 	is_triggered_only = yes
 
 	trigger = {
+		endtimes_scenario_enabled = yes
 		tag = USA
 		NOT = { date < 2028.7.4 }
 		date < 2028.7.5
@@ -849,6 +1004,7 @@ country_event = {
 	is_triggered_only = yes
 
 	trigger = {
+		endtimes_scenario_enabled = yes
 		date > 2028.1.5
 		date < 2028.1.7
 		tag = SOV
@@ -919,7 +1075,7 @@ country_event = {
 	}
 }
 
-# Shared briefing: January 1, 2026, 08:00.
+# Shared briefing after selecting End Times.
 country_event = {
 	id = endtimes.1
 	title = endtimes.1.t
@@ -927,9 +1083,9 @@ country_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		# Keep queued or external calls on the scheduled day.
-		date > 2025.12.31
-		date < 2026.1.2
+		endtimes_scenario_enabled = yes
+		has_global_flag = { flag = endtimes_scenario_mode value = 1 }
+		has_country_flag = endtimes_intro_scheduled
 		is_ai = no
 		NOT = { has_country_flag = endtimes_intro_seen }
 		OR = {
@@ -952,7 +1108,7 @@ country_event = {
 	}
 }
 
-# USA-only briefing: January 1, 2026, 10:00.
+# USA-only briefing two hours after selecting End Times.
 country_event = {
 	id = endtimes.2
 	title = endtimes.2.t
@@ -960,9 +1116,8 @@ country_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		# Keep queued or external calls on the scheduled day.
-		date > 2025.12.31
-		date < 2026.1.2
+		endtimes_scenario_enabled = yes
+		has_global_flag = { flag = endtimes_scenario_mode value = 1 }
 		tag = USA
 		is_ai = no
 		NOT = { has_country_flag = endtimes_usa_briefing_seen }
@@ -987,6 +1142,7 @@ news_event = {
 	major = yes
 
 	trigger = {
+		endtimes_scenario_enabled = yes
 		endtimes_great_warning_date = yes
 	}
 
@@ -1005,6 +1161,7 @@ news_event = {
 	major = yes
 
 	trigger = {
+		endtimes_scenario_enabled = yes
 		# Keep queued or external calls on the scheduled day.
 		date > 2028.4.12
 		date < 2028.4.14
@@ -1025,6 +1182,7 @@ news_event = {
 	major = yes
 
 	trigger = {
+		endtimes_scenario_enabled = yes
 		date > 2028.5.5
 		date < 2028.5.7
 		has_global_flag = endtimes_miracle_occurred
@@ -1045,6 +1203,7 @@ news_event = {
 	major = yes
 
 	trigger = {
+		endtimes_scenario_enabled = yes
 		# Keep queued or external calls on the scheduled day.
 		date > 2028.6.5
 		date < 2028.6.7
@@ -1065,6 +1224,7 @@ news_event = {
 	major = yes
 
 	trigger = {
+		endtimes_scenario_enabled = yes
 		endtimes_prophets_announce_date = yes
 	}
 
@@ -1082,6 +1242,7 @@ news_event = {
 	major = yes
 
 	trigger = {
+		endtimes_scenario_enabled = yes
 		endtimes_prophets_miracle_date = yes
 	}
 
@@ -1100,6 +1261,7 @@ news_event = {
 	major = yes
 
 	trigger = {
+		endtimes_scenario_enabled = yes
 		date > 2028.11.6
 		date < 2028.11.8
 	}
@@ -1118,6 +1280,7 @@ country_event = {
 	is_triggered_only = yes
 
 	trigger = {
+		endtimes_scenario_enabled = yes
 		# Keep queued or external calls on the scheduled day.
 		date > 2028.10.30
 		date < 2028.11.1
@@ -1154,6 +1317,7 @@ news_event = {
 	major = yes
 
 	trigger = {
+		endtimes_scenario_enabled = yes
 		# Keep queued or external calls on the scheduled day.
 		date > 2028.1.4
 		date < 2028.1.6
@@ -1172,6 +1336,7 @@ country_event = {
 	is_triggered_only = yes
 
 	trigger = {
+		endtimes_scenario_enabled = yes
 		# Keep queued or external calls on the scheduled day.
 		date > 2028.1.11
 		date < 2028.1.13
@@ -1208,6 +1373,7 @@ news_event = {
 	major = yes
 
 	trigger = {
+		endtimes_scenario_enabled = yes
 		# Keep queued or external calls on the scheduled day.
 		date > 2028.11.16
 		date < 2028.11.19
@@ -1266,6 +1432,7 @@ news_event = {
 	major = yes
 
 	trigger = {
+		endtimes_scenario_enabled = yes
 		# Allow the October save-load repair to deliver a previously missed report.
 		NOT = { date < 2028.10.2 }
 		SAU = { exists = yes }
@@ -1284,6 +1451,7 @@ country_event = {
 	is_triggered_only = yes
 
 	trigger = {
+		endtimes_scenario_enabled = yes
 		NOT = { date < 2028.10.4 }
 		date < 2028.10.5
 		endtimes_meccapact_realignment_country = yes
@@ -1329,6 +1497,7 @@ country_event = {
 	is_triggered_only = yes
 
 	trigger = {
+		endtimes_scenario_enabled = yes
 		tag = PER
 		date > 2028.11.12
 		date < 2028.11.14
@@ -1349,6 +1518,7 @@ country_event = {
 	is_triggered_only = yes
 
 	trigger = {
+		endtimes_scenario_enabled = yes
 		tag = FRA
 		has_country_flag = rev_fra_left_split_started
 		NOT = { has_country_flag = endtimes_french_monarchy_restored }
@@ -1386,7 +1556,6 @@ country_event = {
 			}
 		}
 		startup_politics = yes
-		endtimes_ensure_nato_membership = yes
 		country_event = { id = rev_fra_split.2 hours = 1 }
 		rev_grant_holy_monarchy = yes
 	}
@@ -1396,7 +1565,7 @@ country_event = {
 	}
 }
 
-# Germany's royal settlement: November 27, 2028, for AI and human Germany.
+# Germany's chancellor handover: November 27, 2028.
 country_event = {
 	id = endtimes.14
 	title = endtimes.14.t
@@ -1404,54 +1573,19 @@ country_event = {
 	is_triggered_only = yes
 
 	trigger = {
+		endtimes_scenario_enabled = yes
 		date > 2028.11.26
 		date < 2028.11.28
 		tag = GER
+		has_government = democratic
 		NOT = { has_country_flag = endtimes_german_monarchy_restored }
 	}
 
 	immediate = {
 		set_country_flag = endtimes_german_monarchy_restored
 		set_global_flag = endtimes_german_monarchy_restored
-		# Royal appointment is narrative allegiance, with sovereign German gameplay.
-		if = {
-			limit = { is_subject = yes }
-			overlord = { set_autonomy = { target = GER autonomy_state = autonomy_free } }
-		}
-		remove_ideas = endtimes_cabal
-		retire_country_leader = yes
-		set_politics = {
-			ruling_party = democratic
-			elections_allowed = yes
-		}
-		clear_array = ruling_party
-		clear_array = gov_coalition_array
-		add_to_array = { ruling_party = 1 } # Western conservatism.
-		clr_country_flag = party2_banned
-		create_country_leader = {
-			name = "Matthias von Falkenberg"
-			picture = "gfx/leaders/GER/Matthias_von_Falkenberg.dds"
-			ideology = conservatism
-			traits = {
-				western_conservatism
-				military_career
-			}
-		}
-		startup_politics = yes
-		endtimes_ensure_nato_membership = yes
-		set_faction_leader = yes
-		set_global_flag = rev_nato_lock_ger_leader
-		if = {
-			limit = { FRA = { exists = yes } }
-			FRA = { endtimes_ensure_nato_membership = yes }
-		}
-		# Berlin cannot be divided at state level; move the capital to Bonn first.
-		if = {
-			limit = { owns_state = 966 }
-			set_capital = { state = 966 }
-		}
-		# The eastern Laender and Berlin form a sovereign East German state.
-		endtimes_create_independent_east_germany = yes
+		recruit_character = GER_matthias_von_falkenberg
+		promote_character = GER_matthias_von_falkenberg
 		rev_grant_holy_monarchy = yes
 	}
 
@@ -1468,6 +1602,7 @@ country_event = {
 	is_triggered_only = yes
 
 	trigger = {
+		endtimes_scenario_enabled = yes
 		OR = { tag = SPR tag = POR }
 		has_global_flag = endtimes_french_monarchy_restored
 		NOT = { has_country_flag = endtimes_iberian_monarchy_established }
@@ -1507,6 +1642,7 @@ country_event = {
 	is_triggered_only = yes
 
 	trigger = {
+		endtimes_scenario_enabled = yes
 		OR = { tag = ENG tag = IRE }
 		has_global_flag = endtimes_french_monarchy_restored
 		NOT = { has_country_flag = endtimes_british_irish_monarchy_established }
@@ -1547,6 +1683,7 @@ news_event = {
 	major = yes
 
 	trigger = {
+		endtimes_scenario_enabled = yes
 		date > 2028.11.19
 		date < 2028.11.21
 	}
@@ -1566,6 +1703,7 @@ news_event = {
 	major = yes
 
 	trigger = {
+		endtimes_scenario_enabled = yes
 		date > 2027.11.23
 		date < 2027.11.25
 	}
@@ -1585,6 +1723,7 @@ news_event = {
 	major = yes
 
 	trigger = {
+		endtimes_scenario_enabled = yes
 		NOT = { date < 2029.4.3 }
 		date < 2029.4.4
 	}
@@ -1602,6 +1741,7 @@ news_event = {
 	major = yes
 
 	trigger = {
+		endtimes_scenario_enabled = yes
 		date > 2029.6.4
 		date < 2029.6.6
 	}
@@ -1621,6 +1761,7 @@ news_event = {
 	major = yes
 
 	trigger = {
+		endtimes_scenario_enabled = yes
 		has_global_flag = endtimes_french_civil_war_announced
 	}
 
@@ -1639,6 +1780,7 @@ news_event = {
 	major = yes
 
 	trigger = {
+		endtimes_scenario_enabled = yes
 		has_global_flag = endtimes_regional_defense_pact_formed
 	}
 
@@ -1657,6 +1799,7 @@ news_event = {
 	major = yes
 
 	trigger = {
+		endtimes_scenario_enabled = yes
 		date > 2028.1.12
 		date < 2028.1.14
 		has_global_flag = endtimes_tehran_nuked
@@ -1676,6 +1819,7 @@ country_event = {
 	is_triggered_only = yes
 
 	trigger = {
+		endtimes_scenario_enabled = yes
 		date > 2028.11.2
 		date < 2028.11.4
 		tag = ISR
@@ -1737,6 +1881,7 @@ news_event = {
 	major = yes
 
 	trigger = {
+		endtimes_scenario_enabled = yes
 		date > 2028.11.2
 		date < 2028.11.4
 		has_global_flag = endtimes_israel_coup_occurred
@@ -1757,6 +1902,7 @@ news_event = {
 	major = yes
 
 	trigger = {
+		endtimes_scenario_enabled = yes
 		date > 2028.11.4
 		date < 2028.11.6
 	}
@@ -1775,6 +1921,7 @@ country_event = {
 	is_triggered_only = yes
 
 	trigger = {
+		endtimes_scenario_enabled = yes
 		always = no # Disabled while the alliance split is investigated.
 		tag = CHI
 		date > 2028.11.9
@@ -1864,6 +2011,7 @@ news_event = {
 	major = yes
 
 	trigger = {
+		endtimes_scenario_enabled = yes
 		date > 2028.11.9
 		date < 2028.11.11
 		has_global_flag = endtimes_china_joined_alliance
@@ -1882,6 +2030,7 @@ news_event = {
 	major = yes
 
 	trigger = {
+		endtimes_scenario_enabled = yes
 		has_global_flag = endtimes_pacific_east_asian_realignment_completed
 	}
 
@@ -1895,6 +2044,7 @@ country_event = {
 	is_triggered_only = yes
 
 	trigger = {
+		endtimes_scenario_enabled = yes
 		tag = ISR
 		has_war_with = PER
 		OR = {
@@ -1925,7 +2075,7 @@ news_event = {
 	is_triggered_only = yes
 	major = yes
 
-	trigger = { has_global_flag = endtimes_khuzestan_nuked }
+	trigger = { endtimes_scenario_enabled = yes has_global_flag = endtimes_khuzestan_nuked }
 
 	option = { name = endtimes.35.a }
 }
@@ -1939,6 +2089,7 @@ country_event = {
 	is_triggered_only = yes
 
 	trigger = {
+		endtimes_scenario_enabled = yes
 		tag = ISR
 		has_country_flag = endtimes_israel_khuzestan_strike_done
 		NOT = { has_global_flag = endtimes_khuzestan_ceasefire_completed }
@@ -1973,7 +2124,7 @@ news_event = {
 	is_triggered_only = yes
 	major = yes
 
-	trigger = { has_global_flag = endtimes_khuzestan_ceasefire_completed }
+	trigger = { endtimes_scenario_enabled = yes has_global_flag = endtimes_khuzestan_ceasefire_completed }
 
 	option = { name = endtimes.37.a }
 }
@@ -1987,7 +2138,7 @@ news_event = {
 	is_triggered_only = yes
 	major = yes
 
-	trigger = { has_global_flag = endtimes_global_ceasefire_occurred }
+	trigger = { endtimes_scenario_enabled = yes has_global_flag = endtimes_global_ceasefire_occurred }
 
 	option = { name = endtimes.38.a }
 }
@@ -2000,6 +2151,7 @@ country_event = {
 	picture = GFX_report_event_generic_political_meeting
 	is_triggered_only = yes
 	trigger = {
+		endtimes_scenario_enabled = yes
 		tag = SOV
 		date > 2028.10.6
 		date < 2028.10.8
@@ -2032,7 +2184,7 @@ news_event = {
 	picture = GFX_report_event_generic_political_meeting
 	is_triggered_only = yes
 	major = yes
-	trigger = { SOV = { has_country_flag = endtimes_russia_october_elections_completed } }
+	trigger = { endtimes_scenario_enabled = yes SOV = { has_country_flag = endtimes_russia_october_elections_completed } }
 	option = { name = endtimes.43.a }
 }
 
@@ -2043,7 +2195,7 @@ news_event = {
 	picture = GFX_report_event_generic_political_meeting
 	is_triggered_only = yes
 	major = yes
-	trigger = { has_global_flag = endtimes_russia_october_coup_completed }
+	trigger = { endtimes_scenario_enabled = yes has_global_flag = endtimes_russia_october_coup_completed }
 	option = { name = endtimes.40.a }
 }
 
@@ -2055,6 +2207,7 @@ country_event = {
 	picture = GFX_report_event_usa_election
 	is_triggered_only = yes
 	trigger = {
+		endtimes_scenario_enabled = yes
 		endtimes_usa_christmas_reconciliation_ready = yes
 	}
 	immediate = { endtimes_restore_usa_at_christmas = yes }
@@ -2071,6 +2224,7 @@ news_event = {
 	major = yes
 
 	trigger = {
+		endtimes_scenario_enabled = yes
 		# Keep queued or external calls on the scheduled day.
 		date > 2027.1.5
 		date < 2027.1.7
@@ -2091,6 +2245,7 @@ news_event = {
 	major = yes
 
 	trigger = {
+		endtimes_scenario_enabled = yes
 		# Keep queued or external calls on the scheduled day.
 		date > 2027.8.5
 		date < 2027.8.7
@@ -2111,6 +2266,7 @@ news_event = {
 	major = yes
 
 	trigger = {
+		endtimes_scenario_enabled = yes
 		# Keep queued or external calls on the scheduled day.
 		date > 2027.10.5
 		date < 2027.10.7
@@ -2131,6 +2287,7 @@ news_event = {
 	major = yes
 
 	trigger = {
+		endtimes_scenario_enabled = yes
 		# Keep queued or external calls on the scheduled day.
 		date > 2027.12.5
 		date < 2027.12.7
@@ -2151,6 +2308,7 @@ news_event = {
 	major = yes
 
 	trigger = {
+		endtimes_scenario_enabled = yes
 		# Keep queued or external calls on the scheduled day.
 		NOT = { date < 2029.1.6 }
 		date < 2029.1.7

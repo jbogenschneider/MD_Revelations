@@ -1,0 +1,60 @@
+# Prioritize the Soviet front while the war is active. Let the AI choose its orders.
+rev_endtimes_rush_soviet_front = {
+	allowed = { OR = { tag = GER tag = POL tag = ITA tag = SWE } }
+	enable = {
+		is_ai = yes
+		NOT = { date < 2029.4.2 }
+		has_war_with = SOV
+		NOT = { is_in_faction_with = SOV }
+		SOV = { NOT = { has_country_flag = endtimes_russia_surrender_completed } }
+		any_enemy_country = {
+			OR = { controls_province = 6380 controls_province = 3151 }
+		}
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = conquer id = SOV value = 5000 }
+	ai_strategy = { type = front_unit_request tag = SOV value = 200 }
+}
+
+rev_endtimes_prioritize_moscow = {
+	allowed = { OR = { tag = GER tag = POL tag = ITA tag = SWE } }
+	enable = {
+		is_ai = yes
+		NOT = { date < 2029.4.2 }
+		has_war_with = SOV
+		NOT = { is_in_faction_with = SOV }
+		SOV = { NOT = { has_country_flag = endtimes_russia_surrender_completed } }
+		any_enemy_country = { controls_province = 6380 }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = force_concentration_target_weight state = 652 value = 350 } # Moscow
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 654 # Smolensk
+		state = 1189 # Moscow Oblast
+		value = 100
+	}
+}
+
+rev_endtimes_prioritize_saint_petersburg = {
+	allowed = { OR = { tag = GER tag = POL tag = ITA tag = SWE } }
+	enable = {
+		is_ai = yes
+		NOT = { date < 2029.4.2 }
+		has_war_with = SOV
+		NOT = { is_in_faction_with = SOV }
+		SOV = { NOT = { has_country_flag = endtimes_russia_surrender_completed } }
+		any_enemy_country = { controls_province = 3151 }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = force_concentration_target_weight state = 644 value = 350 } # Saint Petersburg
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 1129 # Pskov
+		state = 645 # Novgorod
+		value = 100
+	}
+}

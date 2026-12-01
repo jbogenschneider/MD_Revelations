@@ -292,236 +292,60 @@ country_event = {
 	}
 }
 
-# lets say 100+ are news
-# treaty accepted
-news_event = {
-	id = NATO_CSTO.100
-
-	title = NATO_CSTO.100.t
-	desc = NATO_CSTO.100.d
-
-	picture = GFX_news_nato
-
-	is_triggered_only = yes
-
-	option = {
-		name = NATO_CSTO.100.a
-		trigger = {
-			has_idea = NATO_member
-		}
-	}
-	option = {
-		name = NATO_CSTO.100.b
-		trigger = {
-			has_idea = CSTO_member
-		}
-	}
-	option = {
-		name = NATO_CSTO.100.c
-		trigger = {
-			NOT = {
-				OR = {
-					has_idea = NATO_member
-					has_idea = CSTO_member
-				}
-			}
-		}
-	}
-}
-
-# treaty rejected
-news_event = {
-	id = NATO_CSTO.101
-
-	title = NATO_CSTO.101.t
-	desc = NATO_CSTO.101.d
-
-	picture = GFX_news_nato
-
-	is_triggered_only = yes
-
-	option = {
-		name = NATO_CSTO.101.a
-		trigger = {
-			has_idea = NATO_member
-		}
-	}
-	option = {
-		name = NATO_CSTO.101.b
-		trigger = {
-			has_idea = CSTO_member
-		}
-	}
-	option = {
-		name = NATO_CSTO.101.c
-		trigger = {
-			NOT = {
-				OR = {
-					has_idea = NATO_member
-					has_idea = CSTO_member
-				}
-			}
-		}
-	}
-}
-
-# treaty has been invalidated by NATO member
-news_event = {
-	id = NATO_CSTO.103
-
-	title = NATO_CSTO.103.t
-	desc = NATO_CSTO.103.d
-
-	picture = GFX_news_nato
-
-	is_triggered_only = yes
-
-	option = {
-		name = NATO_CSTO.103.a
-		trigger = {
-			has_idea = NATO_member
-		}
-	}
-	option = {
-		name = NATO_CSTO.103.b
-		trigger = {
-			has_idea = CSTO_member
-		}
-	}
-	option = {
-		name = NATO_CSTO.103.c
-		trigger = {
-			NOT = {
-				OR = {
-					has_idea = NATO_member
-					has_idea = CSTO_member
-				}
-			}
-		}
-	}
-}
-
-# treaty has been invalidated by CSTO member
-news_event = {
-	id = NATO_CSTO.104
-
-	title = NATO_CSTO.104.t
-	desc = NATO_CSTO.104.d
-
-	picture = GFX_news_nato
-
-	is_triggered_only = yes
-
-	option = {
-		name = NATO_CSTO.104.a
-		trigger = {
-			has_idea = NATO_member
-		}
-	}
-	option = {
-		name = NATO_CSTO.104.b
-		trigger = {
-			has_idea = CSTO_member
-		}
-	}
-	option = {
-		name = NATO_CSTO.104.c
-		trigger = {
-			NOT = {
-				OR = {
-					has_idea = NATO_member
-					has_idea = CSTO_member
-				}
-			}
-		}
-	}
-}
-
-# NATO - CSTO treaty proposed
+# Retain event IDs for older saves with queued treaty notifications.
 country_event = {
 	id = NATO_CSTO.1
-	title = NATO_CSTO.1.t
-	desc = NATO_CSTO.1.d
-
-	picture = GFX_NATO_picture
+	hidden = yes
 	is_triggered_only = yes
-
-	# We say yes
-	option = {
-		name = NATO_CSTO.1.a
-		set_global_flag = NATO_CSTO_treaty_ratified
-		FROM = {
-			country_event = { id = NATO_CSTO.2 days = 1 }
-		}
-
-		hidden_effect = {
-			news_event = { id = NATO_CSTO.100 days = 3 }
-		}
-
-		# make initial calculation to prevent issues with loc
-		NATO_CSTO_calculate_number_of_batallions = yes
-
-		ai_chance = {
-			base = 20
-			modifier = {
-				factor = 5
-				has_government = democratic
-			}
-		}
-	}
-	option = {
-		name = NATO_CSTO.1.b
-		set_global_flag = NATO_CSTO_treaty_adandoned
-		FROM = {
-			country_event = { id = NATO_CSTO.3 days = 1 }
-		}
-
-		hidden_effect = {
-			news_event = { id = NATO_CSTO.101 days = 3 }
-		}
-
-		ai_chance = {
-			base = 0
-			modifier = {
-				factor = 5
-				has_government = communism
-			}
-		}
-	}
+	trigger = { always = no }
 }
 
-# NATO - CSTO treaty accepted
 country_event = {
 	id = NATO_CSTO.2
-	title = NATO_CSTO.2.t
-	desc = NATO_CSTO.2.d
-
-	picture = GFX_NATO_picture
+	hidden = yes
 	is_triggered_only = yes
-
-	option = {
-		name = NATO_CSTO.2.a
-
-		ai_chance = {
-			base = 20
-		}
-	}
+	trigger = { always = no }
 }
 
-# NATO - CSTO treaty rejected
 country_event = {
 	id = NATO_CSTO.3
-	title = NATO_CSTO.3.t
-	desc = NATO_CSTO.3.d
-
-	picture = GFX_NATO_picture
+	hidden = yes
 	is_triggered_only = yes
+	trigger = { always = no }
+}
 
-	option = {
-		name = NATO_CSTO.3.a
+news_event = {
+	id = NATO_CSTO.100
+	title = NATO_CSTO.100.t
+	desc = NATO_CSTO.100.d
+	is_triggered_only = yes
+	trigger = { always = no }
+	option = { name = NATO_CSTO.100.a }
+}
 
-		ai_chance = {
-			base = 20
-		}
-	}
+news_event = {
+	id = NATO_CSTO.101
+	title = NATO_CSTO.101.t
+	desc = NATO_CSTO.101.d
+	is_triggered_only = yes
+	trigger = { always = no }
+	option = { name = NATO_CSTO.101.a }
+}
+
+news_event = {
+	id = NATO_CSTO.103
+	title = NATO_CSTO.103.t
+	desc = NATO_CSTO.103.d
+	is_triggered_only = yes
+	trigger = { always = no }
+	option = { name = NATO_CSTO.103.a }
+}
+
+news_event = {
+	id = NATO_CSTO.104
+	title = NATO_CSTO.104.t
+	desc = NATO_CSTO.104.d
+	is_triggered_only = yes
+	trigger = { always = no }
+	option = { name = NATO_CSTO.104.a }
 }

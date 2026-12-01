@@ -260,48 +260,78 @@ endtimes_finalize_russia_surrender = {
 # SOV scope. Choose the overlord before the surrender ends Russia's current wars.
 endtimes_apply_russia_surrender = {
 	if = {
-		limit = { has_war_with = UKR }
-		UKR = { save_event_target_as = endtimes_russia_surrender_overlord }
-	}
-	else = { POL = { save_event_target_as = endtimes_russia_surrender_overlord } }
-
-	MeccaPact_leave_previous_alliance = yes
-	MeccaPact_leave = yes
-	event_target:endtimes_russia_surrender_overlord = {
-		puppet = { target = SOV end_wars = yes end_civil_wars = yes }
-	}
-	if = {
-		limit = { is_subject_of = event_target:endtimes_russia_surrender_overlord }
-		set_country_flag = endtimes_russia_surrender_completed
-		if = {
-			limit = { POL = { exists = yes } }
-			642 = {
-				transfer_state_to = POL
-				remove_core_of = SOV
+		limit = {
+			UKR = {
+				exists = yes
+				is_subject = no
+				OR = { has_war_with = SOV controls_province = 3151 controls_province = 6380 }
 			}
 		}
-		endtimes_restore_ukraine_full_borders = yes
-		set_country_flag = russia_peace_decision_done_2026
-		set_country_flag = rev_russia_weekly_peace_check_done
-		clr_country_flag = russia_pending_election_2026
-		clr_country_flag = RUSSIA_ELECTION_ACTIVE
-		clr_country_flag = russia_oligarch_council_active
-		retire_country_leader = yes
-		set_politics = { ruling_party = democratic elections_allowed = yes }
-		clear_array = ruling_party
-		clear_array = gov_coalition_array
-		add_to_array = { ruling_party = 2 } # Western liberals.
-		clr_country_flag = party3_banned
-		create_country_leader = {
-			name = "Ilya Yashin"
-			picture = "gfx/leaders/SOV/ilya_yashin.dds"
-			ideology = liberalism
-			traits = { western_liberalism }
-		}
-		startup_politics = yes
-		ingame_update_setup = yes
-		log = "[GetDateText]: Russia surrendered and accepted a new overlord."
-		endtimes_finalize_russia_surrender = yes
+		UKR = { save_event_target_as = endtimes_russia_surrender_overlord }
 	}
-	else = { log = "[GetDateText]: Russia's scripted surrender failed to establish the new subject relationship." }
+	else_if = {
+		limit = { POL = { exists = yes is_subject = no } }
+		POL = { save_event_target_as = endtimes_russia_surrender_overlord }
+	}
+	else = {
+		random_other_country = {
+			limit = {
+				is_subject = no
+				OR = {
+					endtimes_is_russia_surrender_nato = yes
+					AND = {
+						endtimes_is_russia_surrender_occupier = yes
+						OR = { controls_province = 3151 controls_province = 6380 }
+					}
+				}
+			}
+			save_event_target_as = endtimes_russia_surrender_overlord
+		}
+	}
+
+	if = {
+		limit = { NOT = { has_event_target = endtimes_russia_surrender_overlord } }
+		log = "[GetDateText]: Russia surrender found no independent recipient."
+	}
+	else = {
+		MeccaPact_leave_previous_alliance = yes
+		MeccaPact_leave = yes
+		event_target:endtimes_russia_surrender_overlord = {
+			puppet = { target = SOV end_wars = yes end_civil_wars = yes }
+		}
+		if = {
+			limit = { is_subject_of = event_target:endtimes_russia_surrender_overlord }
+			set_country_flag = endtimes_russia_surrender_completed
+			if = {
+				limit = { POL = { exists = yes } }
+				642 = {
+					transfer_state_to = POL
+					remove_core_of = SOV
+				}
+			}
+			endtimes_restore_ukraine_full_borders = yes
+			set_country_flag = russia_peace_decision_done_2026
+			set_country_flag = rev_russia_weekly_peace_check_done
+			clr_country_flag = russia_pending_election_2026
+			clr_country_flag = RUSSIA_ELECTION_ACTIVE
+			clr_country_flag = russia_oligarch_council_active
+			retire_country_leader = yes
+			set_politics = { ruling_party = democratic elections_allowed = yes }
+			clear_array = ruling_party
+			clear_array = gov_coalition_array
+			add_to_array = { ruling_party = 2 } # Western liberals.
+			clr_country_flag = party3_banned
+			create_country_leader = {
+				name = "Ilya Yashin"
+				picture = "gfx/leaders/SOV/ilya_yashin.dds"
+				ideology = liberalism
+				traits = { western_liberalism }
+			}
+			startup_politics = yes
+			ingame_update_setup = yes
+			log = "[GetDateText]: Russia surrendered and accepted a new overlord."
+			endtimes_finalize_russia_surrender = yes
+		}
+		else = { log = "[GetDateText]: Russia's scripted surrender failed to establish the new subject relationship." }
+	}
 }

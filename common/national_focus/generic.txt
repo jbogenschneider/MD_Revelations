@@ -44,6 +44,24 @@ focus_tree = {
 
 	# Focus Section
 	focus = {
+		id = REV_CRO_intervene_in_greater_serbia
+		icon = military_deal
+		x = 44
+		y = 0
+		cost = 1
+		allow_branch = { tag = CRO }
+		available = {
+			SER = { exists = yes has_war = no rev_is_meccapact_faction = yes }
+		}
+		cancel_if_invalid = yes
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		ai_will_do = { base = 1000 }
+		completion_reward = {
+			declare_war_on = { target = SER type = annex_everything }
+		}
+	}
+
+	focus = {
 		id = GENERIC_political_reform
 		icon = Election_graphics
 		x = -7

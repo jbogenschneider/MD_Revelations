@@ -100,3 +100,38 @@ endtimes_return_usa_to_nato = {
 	}
 	else = { log = "[GetDateText]: USA's April 27 NATO return did not complete the faction transfer." }
 }
+
+# Country scope. Transfer the applicant into Germany's existing faction.
+endtimes_join_existing_german_nato = {
+	if = {
+		limit = {
+			GER = { exists = yes is_in_faction = yes }
+			NOR = { is_in_faction_with = GER has_war_with = GER }
+		}
+		if = { limit = { has_idea = MeccaPact_member } MeccaPact_leave = yes }
+		if = { limit = { has_idea = WestNATO_member } WestNATO_leave = yes }
+		if = { limit = { is_in_faction = yes } leave_faction = yes }
+		GER = { add_to_faction = PREV }
+	}
+	if = {
+		limit = { is_in_faction_with = GER }
+		if = {
+			limit = { is_in_array = { global.CSTO_member = THIS } }
+			remove_from_array = { array = global.CSTO_member value = THIS }
+		}
+		remove_ideas = CSTO_member
+		remove_from_tech_sharing_group = CSTO_Tech_Share
+		rev_nato_record_membership = yes
+	}
+}
+
+# UKR scope. Announce accession only after the transfer succeeds.
+endtimes_admit_ukraine_to_nato = {
+	endtimes_join_existing_german_nato = yes
+	if = {
+		limit = { is_in_faction_with = GER }
+		set_country_flag = endtimes_ukraine_nato_accession_completed
+		log = "[GetDateText]: Ukraine joined Germany's NATO."
+		country_event = { id = endtimes.49 }
+	}
+}

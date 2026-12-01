@@ -1,3 +1,24 @@
+# Start the Cabal and its briefings after the player selects End Times.
+endtimes_initialize_campaign = {
+	every_country = {
+		limit = { OR = { tag = USA tag = SOV tag = CHI tag = UAE tag = SAU tag = RAJ tag = ARG } }
+		if = {
+			limit = { NOT = { has_country_flag = endtimes_cabal_initialized } }
+			set_country_flag = endtimes_cabal_initialized
+			add_ideas = endtimes_cabal
+		}
+		if = {
+			limit = { is_ai = no NOT = { has_country_flag = endtimes_intro_seen } }
+			set_country_flag = endtimes_intro_scheduled
+			country_event = { id = endtimes.1 }
+		}
+		if = {
+			limit = { tag = USA is_ai = no NOT = { has_country_flag = endtimes_usa_briefing_seen } }
+			country_event = { id = endtimes.2 hours = 2 }
+		}
+	}
+}
+
 # Set a population ceiling based on the first snapshot of each state.
 endtimes_update_disaster_population = {
 	if = {
@@ -35,15 +56,7 @@ endtimes_update_disaster_population = {
 			multiply_temp_variable = { endtimes_disaster_population_delta_k = endtimes_disaster_population_factor }
 		}
 		subtract_from_temp_variable = { endtimes_disaster_population_delta_k = state_population_k }
-		# Convert from thousands in chunks to stay within the script variable range.
-		while_loop_effect = {
-			limit = { check_variable = { endtimes_disaster_population_delta_k < 0 } }
-			set_temp_variable = { endtimes_disaster_population_chunk = endtimes_disaster_population_delta_k }
-			clamp_temp_variable = { var = endtimes_disaster_population_chunk min = -1000 }
-			subtract_from_temp_variable = { endtimes_disaster_population_delta_k = endtimes_disaster_population_chunk }
-			multiply_temp_variable = { endtimes_disaster_population_chunk = 1000 }
-			add_manpower = endtimes_disaster_population_chunk
-		}
+		endtimes_reduce_state_population = yes
 		if = {
 			limit = { NOT = { date < 2029.4.3 } }
 			clear_variable = endtimes_disaster_start_population_k
@@ -51,10 +64,25 @@ endtimes_update_disaster_population = {
 	}
 }
 
+# State scope. Convert from thousands in chunks to stay within the script variable range.
+endtimes_reduce_state_population = {
+	while_loop_effect = {
+		limit = { check_variable = { endtimes_disaster_population_delta_k < 0 } }
+		set_temp_variable = { endtimes_disaster_population_chunk = endtimes_disaster_population_delta_k }
+		clamp_temp_variable = { var = endtimes_disaster_population_chunk min = -1000 }
+		subtract_from_temp_variable = { endtimes_disaster_population_delta_k = endtimes_disaster_population_chunk }
+		multiply_temp_variable = { endtimes_disaster_population_chunk = 1000 }
+		add_manpower = endtimes_disaster_population_chunk
+	}
+}
+
 # Use MD's consumer-goods formula: expected value * (1 + consumer_goods_factor).
 # Only add the shortfall to 90%; never reduce an already higher demand.
 endtimes_refresh_famine_consumption_floor = {
-	remove_dynamic_modifier = { modifier = endtimes_famine_consumption_floor }
+	if = {
+		limit = { has_dynamic_modifier = { modifier = endtimes_famine_consumption_floor } }
+		remove_dynamic_modifier = { modifier = endtimes_famine_consumption_floor }
+	}
 	set_temp_variable = { endtimes_famine_consumption_multiplier = 1 }
 	add_to_temp_variable = { endtimes_famine_consumption_multiplier = modifier@consumer_goods_factor }
 	clamp_temp_variable = { var = endtimes_famine_consumption_multiplier min = 0.001 }

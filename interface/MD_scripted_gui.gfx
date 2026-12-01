@@ -287,56 +287,6 @@ spriteTypes = {
 		texturefile = "gfx/interface/scripted_gui/countries/ALG/tizi_ouzou_red.dds"
 	}
 
-	# GER
-	spriteType = {
-		name = "GFX_GER_add_icon"
-		texturefile = "gfx/interface/scripted_gui/countries/GER/GER_add_icon.dds"
-	}
-	spriteType = {
-		name = "GFX_GER_bavaria_map"
-		texturefile = "gfx/interface/scripted_gui/countries/GER/GER_bavaria_map.dds"
-	}
-	spriteType = {
-		name = "GFX_GER_bfv_background"
-		texturefile = "gfx/interface/scripted_gui/countries/GER/GER_bfv_background.dds"
-	}
-	spriteType = {
-		name = "GFX_GER_bfv_button"
-		texturefile = "gfx/interface/scripted_gui/countries/GER/GER_bfv_button.dds"
-	}
-	spriteType = {
-		name = "GFX_GER_BFV_MENU"
-		texturefile = "gfx/interface/scripted_gui/countries/GER/GER_BFV_MENU.dds"
-	}
-	spriteType = {
-		name = "GFX_GER_bfv_paper"
-		texturefile = "gfx/interface/scripted_gui/countries/GER/GER_bfv_paper.dds"
-	}
-	spriteType = {
-		name = "GFX_GER_bfv_stickynote"
-		texturefile = "gfx/interface/scripted_gui/countries/GER/GER_bfv_stickynote.dds"
-	}
-	spriteType = {
-		name = "GFX_GER_check"
-		texturefile = "gfx/interface/scripted_gui/countries/GER/GER_check.dds"
-	}
-	spriteType = {
-		name = "GFX_GER_map"
-		texturefile = "gfx/interface/scripted_gui/countries/GER/GER_map.dds"
-	}
-	spriteType = {
-		name = "GFX_GER_subtract"
-		texturefile = "gfx/interface/scripted_gui/countries/GER/GER_subtract.dds"
-	}
-	spriteType = {
-		name = "GFX_GER_x"
-		texturefile = "gfx/interface/scripted_gui/countries/GER/GER_x.dds"
-	}
-	spriteType = {
-		name = "GFX_MD_OS"
-		texturefile = "gfx/interface/scripted_gui/countries/GER/MD_OS.dds"
-	}
-
 	# IRQ
 	spriteType = {
 		name = "GFX_ace_of_clubs"

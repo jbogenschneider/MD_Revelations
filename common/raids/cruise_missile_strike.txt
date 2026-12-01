@@ -1869,6 +1869,13 @@ types = {
 			}
 		}
 
+		unit_requirements = {
+			equipment = {
+				type = { guided_missile_equipment ballistic_missile_equipment hypersonic_missile_equipment }
+				amount = { min = 10 }
+			}
+		}
+
 		launch_sound = raid_launch_marine
 		target_icon = GFX_other_target_icon
 
@@ -1996,6 +2003,7 @@ types = {
 					}
 
 					set_temp_variable = { missile_damage_spread = 150 }
+					clamp_temp_variable = { var = num_divs_targeted min = 1 }
 					divide_temp_variable = { missile_damage_spread = num_divs_targeted }
 
 					multiply_temp_variable = { missile_damage_to_unit = missile_damage_spread }
@@ -2086,6 +2094,7 @@ types = {
 					log = "[?num_divs_targeted] number of targeted divisions"
 
 					set_temp_variable = { missile_damage_spread = 150 }
+					clamp_temp_variable = { var = num_divs_targeted min = 1 }
 					divide_temp_variable = { missile_damage_spread = num_divs_targeted }
 
 					multiply_temp_variable = { missile_damage_to_unit = missile_damage_spread }
@@ -2178,6 +2187,7 @@ types = {
 					log = "[?num_divs_targeted] number of targeted divisions"
 
 					set_temp_variable = { missile_damage_spread = 150 }
+					clamp_temp_variable = { var = num_divs_targeted min = 1 }
 					divide_temp_variable = { missile_damage_spread = num_divs_targeted }
 
 					multiply_temp_variable = { missile_damage_to_unit = missile_damage_spread }

@@ -1,4 +1,23 @@
 ﻿l_english:
+ REV_GER_intervene_in_hungary: "Intervene in Hungary"
+ REV_GER_intervene_in_hungary_desc: "Refugees fleeing terror at the hands of Alex's followers paint a grim picture of what's happening. We need to bring order to these areas."
+ REV_POL_intervene_in_slovakia: "Intervene in Slovakia"
+ REV_POL_intervene_in_slovakia_desc: "Refugees fleeing terror at the hands of Alex's followers paint a grim picture of what's happening. We need to bring order to these areas."
+ REV_CRO_intervene_in_greater_serbia: "Intervene in Greater Serbia"
+ REV_CRO_intervene_in_greater_serbia_desc: "Refugees fleeing terror at the hands of Alex's followers paint a grim picture of what's happening. We need to bring order to these areas."
+
+ endtimes.79.t: "WNN | Play with Endtimes Events?"
+ endtimes.79.d: "Choose whether this campaign will include the End Times storyline and World War III. Your choice applies worldwide and affects many events leading to many various war declarations."
+ endtimes.79.a: "Play with End Times Events and WW3"
+ endtimes.79.b: "No End Times"
+
+ endtimes.77.t: "India Divided"
+ endtimes.77.d: "Alex's supporters now command a majority in India and are demanding that the country join the MeccaPact. The Western Outlook government in New Delhi insists on staying neutral, but its orders are going unheeded. Officers and troops are taking sides, and commanders sympathetic to Alex have broken with the government. Alexian India has established an Emerging Autocracy and joined the MeccaPact. India is at civil war."
+ endtimes.77.a: "India is at war with itself."
+ RAJ_ENDTIMES_ALEXIAN: "Alexian India"
+ RAJ_ENDTIMES_ALEXIAN_DEF: "Alexian India"
+ RAJ_ENDTIMES_ALEXIAN_ADJ: "Indian"
+
  endtimes.15.t: "Alex's Puppet Takes Over"
  endtimes.15.d: "Vladimir Putin and Russia were in Alex's Cabal, but Putin entirely pursed his own Imperial Ambitions. Alex knew Russia would fail but create a power vacume that his people would quickly fill.  Now Alex has total control of Russia, with the full support of the oligarchy.\n\nHe brings a vast personal fortune, a complete artificial intelligence system, and a new currency. Russia is starting over, free of international debt and ready to put its oil revenues to work rebuilding the country. Through Alex's global business ties, especially in the Middle East, Russia will soon be back in business.  Alex still uses another Russian Oligarch as the actual figurehead in public."
  endtimes.15.a: "Russia begins again under Alex."
@@ -146,8 +165,8 @@
  endtimes.11.d: "Five days after the outbreak of civil war, a predominantly Christian movement backed by loyal elements of the French Army has ousted Marine Le Pen and the National Front. Those loyal to Alex are driven from power as the surviving French government establishes a constitutional monarchy with democratic elections.\n\nTheir leader is General Geoffroy Saint-Michel of the French Army. In the presence of his loyal subordinates and many refugees, Saint Michael appeared to him and delivered this message:\n\n'The time for all to unite in Jesus' name is now. Geoffroy is chosen by Jesus as your monarch, and his son Henri as the heir, to see you through a little while longer. Geoffroy, he has been prepared his whole life for this vocation."
  endtimes.11.a: "France welcomes its new king."
 
- endtimes.14.t: "A Royal Chancellor for Germany"
- endtimes.14.d: "Germany has embraced the royal settlement proclaimed by King Geoffroy Saint-Michel of France. By the French monarch's appointment, General Matthias von Falkenberg takes office as Chancellor, entrusted with leading a democratic government in Germany.\n\nGermany retains its sovereignty, its armed forces, and leadership of NATO. France and Germany stand together as full allies in the struggle against the Beast. The Chancellor's royal appointment does not make Germany a French subject.\n\nMecklenburg-Vorpommern, Brandenburg, Berlin, Saxony-Anhalt, Saxony, and Thuringia form an independent East Germany, with its capital in Berlin. The new state inherits Germany's current technology and recreates the military formations historically based in its territory. Germany's government moves to Bonn."
+ endtimes.14.t: "A New Chancellor for Germany"
+ endtimes.14.d: "General Matthias von Falkenberg takes office as Chancellor of Germany. His government will uphold Germany's democratic institutions and continue to lead NATO. With support from French allies, the Chancellor pledges to stand against the Beast."
  endtimes.14.a: "The Chancellor takes his oath."
 
  endtimes.17.t: "[ROOT.GetName] Joins the Royal Settlement"
@@ -188,11 +207,13 @@
 
  endtimes_disasters: "Disasters"
  endtimes_disasters_desc: "The disasters are claiming lives and disrupting essential services across the country."
- endtimes_disasters_tt: "Monthly population losses from February through April 2029 target §R5% below Fifth Seal levels§! by the Grim Mark."
+ endtimes_disasters_tt: "Monthly population losses from February through April 2029 target §R5% below Fifth Seal levels§! by the Grim Mark. After the Grim Mark, monthly population growth receives a §R−10%§! penalty."
+ endtimes_disasters_population_growth: "Disasters"
 
  endtimes_disaster_famine_and_disease: "Disaster, Famine and Disease"
  endtimes_disaster_famine_and_disease_desc: "War, crop failures, and disease are taking lives in every part of the world."
- endtimes_disaster_famine_and_disease_tt: "Monthly population losses from February through April 2029 target §R20% below Fifth Seal levels§! by the Grim Mark."
+ endtimes_disaster_famine_and_disease_tt: "Monthly population losses from February through April 2029 target §R20% below Fifth Seal levels§! by the Grim Mark. After the Grim Mark, monthly population growth receives a §R−40%§! penalty."
+ endtimes_disaster_famine_population_growth: "Disaster, Famine and Disease"
 
  endtimes_famine_and_disease: "Famine and Disease"
  endtimes_famine_and_disease_desc: "Repeated harvest failures, disease outbreaks, and collapsing relief networks have left the population struggling for survival. Essential civilian needs consume the country's productive capacity."

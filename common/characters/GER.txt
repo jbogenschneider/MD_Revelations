@@ -1325,6 +1325,16 @@ GER_jorg_vollmer = {
 
 	#Politic
 
+	GER_matthias_von_falkenberg = {
+		name = "Matthias von Falkenberg"
+		portraits = {
+			civilian = { large = "gfx/leaders/GER/Matthias_von_Falkenberg.dds" }
+		}
+		country_leader = {
+			ideology = conservatism
+			traits = { western_conservatism military_career }
+		}
+	}
 
 	GER_Joschka_Fischer = {
 		name = "Joschka Fischer"

@@ -1,685 +1,741 @@
 # Global scheduling for the fictional Endtimes storyline.
 on_actions = {
-	on_startup = {
+	on_daily = {
 		effect = {
-			# The 2026 bookmark starts at 08:00 on January 1; date triggers accept days only.
+			# January 4, 2026: let players choose the campaign's global scenario mode.
 			if = {
 				limit = {
-					date > 2025.12.31
-					date < 2026.1.2
+					NOT = { date < 2026.1.4 }
+					date < 2026.1.15
+					NOT = { has_global_flag = endtimes_scenario_mode }
 				}
-				# Membership applies to AI and human countries; only humans see the notices.
-				every_country = {
-					limit = {
-						NOT = { has_country_flag = endtimes_cabal_initialized }
-						OR = {
-							tag = USA
-							tag = SOV
-							tag = CHI
-							tag = UAE
-							tag = SAU
-							tag = RAJ
-							tag = ARG
-						}
-					}
-					set_country_flag = endtimes_cabal_initialized
-					add_ideas = endtimes_cabal
-				}
-				every_country = {
+				if = {
 					limit = {
 						is_ai = no
-						NOT = { has_country_flag = endtimes_intro_scheduled }
-						OR = {
-							tag = USA
-							tag = SOV
-							tag = CHI
-							tag = UAE
-							tag = SAU
-							tag = RAJ
-							tag = ARG
+						NOT = { has_country_flag = endtimes_scenario_popup_seen }
+					}
+					country_event = { id = endtimes.79 }
+				}
+				else_if = {
+					limit = {
+						NOT = { has_global_flag = endtimes_scenario_choice_announced }
+						NOT = { any_country = { is_ai = no } }
+					}
+					set_global_flag = { flag = endtimes_scenario_mode value = 1 }
+					endtimes_initialize_campaign = yes
+				}
+			}
+			if = {
+				limit = { endtimes_scenario_enabled = yes }
+				# January 3, 2029: Start the remaining French and Scottish wars.
+				if = {
+					limit = {
+						NOT = { date < 2029.1.3 }
+						date < 2029.1.4
+						OR = { tag = FRC tag = SCO }
+						NOT = { has_global_flag = endtimes_january_rebel_wars_checked }
+					}
+					country_event = { id = endtimes.65 }
+				}
+				# After February 1, bring Poland, Finland and Romania into the war against SOV.
+				if = {
+					limit = {
+						OR = { tag = LIT tag = LAT tag = EST tag = UKR }
+						date > 2029.2.1
+						has_war_with = SOV
+						any_other_country = { endtimes_russia_reinforcement_needed = yes }
+					}
+					country_event = { id = endtimes.66 }
+				}
+				# February 15, 2029: Seven allies receive the Holy Monarchy spirit.
+				if = {
+					limit = {
+						NOT = { date < 2029.2.15 }
+						date < 2029.2.16
+						NOT = { has_country_flag = endtimes_holy_monarchy_vassals_received }
+						OR = { tag = POL tag = SPR tag = ITA tag = POR tag = CRO tag = UKR tag = ROM }
+					}
+					country_event = { id = endtimes.62 }
+				}
+				# March 2, 2029: Eleven countries return to NATO before the WNN report.
+				if = {
+					limit = {
+						NOT = { date < 2029.3.2 }
+						date < 2029.3.3
+						NOT = { has_global_flag = endtimes_nato_recovery_completed }
+						GER = { exists = yes is_in_faction = yes }
+					}
+					set_global_flag = endtimes_nato_recovery_completed
+					every_country = {
+						limit = {
+							exists = yes
+							is_subject = no
+							NOT = { is_in_faction_with = GER }
+							OR = {
+								tag = POR
+								tag = BEL
+								tag = HOL
+								tag = ROM
+								tag = SLV
+								tag = ICE
+								tag = SWE
+								tag = DEN
+								tag = SPR
+								tag = USA
+								tag = CAN
+							}
+						}
+						endtimes_join_existing_german_nato = yes
+					}
+					if = {
+						limit = { GER = { exists = yes } }
+						GER = { news_event = { id = endtimes.60 } }
+					}
+					else = { news_event = { id = endtimes.60 } }
+				}
+				if = {
+					limit = { endtimes_russia_surrender_ready = yes }
+					country_event = { id = endtimes.55 }
+				}
+				else_if = {
+					limit = {
+						tag = SOV
+						has_country_flag = endtimes_russia_surrender_completed
+						NOT = { has_country_flag = endtimes_russia_surrender_aftermath_completed }
+					}
+					endtimes_finalize_russia_surrender = yes
+				}
+				else_if = {
+					limit = {
+						tag = SOV
+						NOR = {
+							has_country_flag = endtimes_russia_surrender_completed
+							has_country_flag = endtimes_russia_surrender_occupation_logged
+							controls_province = 3151
+							controls_province = 6380
 						}
 					}
-					set_country_flag = endtimes_intro_scheduled
-					country_event = { id = endtimes.1 }
-					# Schedule independently of the player's acknowledgement.
-					if = {
-						limit = { tag = USA }
-						country_event = { id = endtimes.2 hours = 2 }
+					set_country_flag = endtimes_russia_surrender_occupation_logged
+					log = "[GetDateText]: Russia lost both cities, but the scripted surrender is still blocked."
+					random_country = {
+						limit = { controls_province = 3151 }
+						log = "[GetDateText]: Saint Petersburg controller: [This.GetName]."
 					}
+					random_country = {
+						limit = { controls_province = 6380 }
+						log = "[GetDateText]: Moscow controller: [This.GetName]."
+					}
+				}
+				# Saves that already applied the settlement can still receive the WNN report.
+				if = {
+					limit = {
+						tag = SOV
+						has_country_flag = endtimes_russia_surrender_aftermath_completed
+						NOT = { has_global_flag = endtimes_russia_surrender_announced }
+					}
+					set_global_flag = endtimes_russia_surrender_announced
+					log = "[GetDateText]: Broadcasting worldwide WNN news endtimes.56: Russia Capitulates."
+					if = {
+						limit = { GER = { exists = yes } }
+						GER = { news_event = { id = endtimes.56 } }
+					}
+					else = { news_event = { id = endtimes.56 } }
+				}
+				# China annexes its Far Eastern puppet once Russia has a Western government.
+				if = {
+					limit = { endtimes_china_far_east_annexation_ready = yes }
+					country_event = { id = endtimes.67 }
+				}
+				if = {
+					limit = { endtimes_china_vietnam_war_pending = yes }
+					country_event = { id = endtimes.69 }
+				}
+				# October 26, 2028: Xi's death and China's leadership succession.
+				if = {
+					limit = {
+						tag = CHI
+						NOT = { date < 2028.10.26 }
+						date < 2028.10.27
+						NOT = { has_country_flag = endtimes_china_xi_succession_completed }
+					}
+					retire_country_leader = yes
+					set_politics = { ruling_party = communism elections_allowed = no }
+					clear_array = ruling_party
+					clear_array = gov_coalition_array
+					add_to_array = { ruling_party = 4 }
+					create_country_leader = {
+						name = "Li Wenhao"
+						picture = "gfx/leaders/generic_politicians/china_communist_1.dds"
+						ideology = Communist-State
+						expire = "2050.1.1"
+						traits = { emerging_Communist-State rational }
+					}
+					set_country_flag = endtimes_china_xi_succession_completed
+					set_global_flag = endtimes_china_xi_death_announced
+					log = "[GetDateText]: China: Xi succession applied; Li Wenhao installed, broadcasting WNN endtimes.52."
+					news_event = { id = endtimes.52 }
+				}
+				# October 6, 2028: Turkey makes its own local alliance choice.
+				if = {
+					limit = {
+						tag = TUR
+						NOT = { date < 2028.10.6 }
+						date < 2028.10.7
+						is_subject = no
+						NOT = { has_country_flag = endtimes_turkey_alex_alliance_completed }
+						OR = {
+							SAU = { exists = yes is_subject = no }
+							any_country = { rev_is_meccapact_faction = yes is_faction_leader = yes }
+						}
+					}
+					country_event = { id = endtimes.51 }
+				}
+				# From December 13, 2028: admit Ukraine on the first eligible day.
+				if = {
+					limit = {
+						tag = UKR
+						NOT = { date < 2028.12.13 }
+						is_subject = no
+						NOT = { has_country_flag = endtimes_ukraine_nato_accession_completed }
+						GER = { exists = yes is_in_faction = yes }
+						NOT = { has_war_with = GER }
+					}
+					endtimes_admit_ukraine_to_nato = yes
+				}
+				# December 13, 2028: Worldwide Many Prophecies report.
+				if = {
+					limit = {
+						NOT = { date < 2028.12.13 }
+						date < 2028.12.14
+						NOT = { has_global_flag = endtimes_many_prophecies_announced }
+					}
+					set_global_flag = endtimes_many_prophecies_announced
+					if = {
+						limit = { SAU = { exists = yes } }
+						SAU = { news_event = { id = endtimes.61 } }
+					}
+					else = { news_event = { id = endtimes.61 } }
+				}
+				# December 10, 2028: FRC joins MeccaPact and Alex launches the global war.
+				if = {
+					limit = {
+						tag = SAU
+						NOT = { date < 2028.12.10 }
+						NOT = { has_global_flag = endtimes_global_war_announced }
+						is_subject = no
+						GER = { exists = yes is_subject = no }
+						NOT = { is_in_faction_with = GER }
+					}
+					endtimes_launch_global_war = yes
+					if = {
+						limit = { has_global_flag = endtimes_global_war_announced }
+						log = "[GetDateText]: Broadcasting Alex Launches Global War (endtimes.47)."
+						endtimes_broadcast_news_47 = yes
+					}
+				}
+				# December 5, 2028: Alex's ultimatum realigns the named countries.
+				if = {
+					limit = {
+						date > 2028.12.4
+						date < 2028.12.6
+						NOT = { has_global_flag = endtimes_join_or_war_offered }
+						NOT = { has_global_flag = endtimes_join_or_war_completed }
+						OR = {
+							SAU = { exists = yes is_subject = no }
+							any_country = { rev_is_meccapact_faction = yes is_faction_leader = yes }
+						}
+					}
+					endtimes_offer_join_or_war = yes
+				}
+				else_if = {
+					limit = {
+						has_global_flag = endtimes_join_or_war_offered
+						NOT = { has_global_flag = endtimes_join_or_war_completed }
+					}
+					endtimes_try_apply_join_or_war = yes
+				}
+				# November 30, 2028: Germany hosts the worldwide EU dissolution report.
+				if = {
+					limit = {
+						tag = GER
+						date > 2028.11.29
+						date < 2028.12.1
+						NOT = { has_global_flag = endtimes_eu_dissolved }
+					}
+					endtimes_dissolve_eu = yes
+					news_event = { id = endtimes.45 }
+				}
+				# Three days after the Global Ceasefire, a wartime USA faces the coup.
+				if = {
+					limit = {
+						tag = USA
+						has_global_flag = { flag = endtimes_global_ceasefire_occurred days > 2 }
+						has_country_flag = endtimes_usa_at_war_before_ceasefire
+						NOT = { has_country_flag = endtimes_usa_returns_to_normal }
+						NOT = { has_country_flag = endtimes_usa_post_ceasefire_choice_presented }
+					}
+					country_event = { id = endtimes.44 }
+				}
+				# Explain the military strike and coup after the restoration is applied.
+				if = {
+					limit = {
+						tag = USA
+						has_country_flag = endtimes_usa_normal_settlement_applied
+						NOT = { has_global_flag = endtimes_usa_military_coup_announced }
+					}
+					set_global_flag = endtimes_usa_military_coup_announced
+					news_event = { id = endtimes.48 }
+				}
+				# July 4, 2028: The military insists on an election if Trump still rules.
+				if = {
+					limit = {
+						tag = USA
+						NOT = { date < 2028.7.4 }
+						date < 2028.7.5
+						has_country_leader = { name = "Donald Trump" ruling_only = yes }
+						NOT = { has_country_flag = endtimes_usa_military_election_committed }
+					}
+					country_event = { id = endtimes.64 }
+				}
+				# November 10, 2028: Kelly takes office after the coup or the July announcement.
+				if = {
+					limit = {
+						tag = USA
+						OR = {
+							AND = {
+								has_country_flag = endtimes_usa_returns_to_normal
+								has_country_flag = rev_usa_cw_restoration_transition
+							}
+							has_country_flag = endtimes_usa_military_election_committed
+						}
+						NOT = { has_country_flag = rev_usa_cw_restoration_kelly_done }
+						date > 2028.11.9
+					}
+					country_event = { id = rev_usa_cw.43 }
+				}
+				# November 13, 2028: Iran dissolves its bloc and joins MeccaPact.
+				if = {
+					limit = {
+						tag = PER
+						date > 2028.11.12
+						date < 2028.11.14
+						is_subject = no
+						SAU = { exists = yes is_subject = no }
+						NOT = { has_country_flag = endtimes_iran_meccapact_completed }
+					}
+					country_event = { id = endtimes.26 }
+				}
+				# A separate worldwide report also catches an already-applied accession.
+				if = {
+					limit = { tag = PER has_country_flag = endtimes_iran_meccapact_completed }
+					endtimes_report_iran_meccapact = yes
+				}
+				# December 21, 2028: Christmas Consecration and California's separation.
+				if = {
+					limit = { endtimes_usa_christmas_reconciliation_ready = yes }
+					country_event = { id = endtimes.41 }
+				}
+				# October 7, 2028: government choice on both prior paths.
+				if = {
+					limit = {
+						tag = SOV
+						date > 2028.10.6
+						date < 2028.10.8
+						NOT = { has_country_flag = endtimes_russia_surrender_completed }
+						NOT = { has_country_flag = endtimes_russia_october_coup_completed }
+						NOT = { has_country_flag = endtimes_russia_october_elections_completed }
+					}
+					country_event = { id = endtimes.39 }
+				}
+				# Three days after the Miracle, apply peace and broadcast endtimes.38.
+				if = {
+					limit = {
+						has_global_flag = endtimes_news_4_dispatched
+						has_global_flag = { flag = endtimes_miracle_occurred days > 2 }
+						NOT = { has_global_flag = endtimes_global_ceasefire_occurred }
+					}
+					endtimes_apply_global_ceasefire = yes
+				}
+				if = {
+					limit = { endtimes_westnato_reunification_ready = yes }
+					country_event = { id = endtimes.73 }
+				}
+				if = {
+					limit = { endtimes_usa_nato_return_ready = yes }
+					country_event = { id = endtimes.74 }
+				}
+				# August 7, 2026: a defense pact, without creating an in-game faction.
+				if = {
+					limit = {
+						date > 2026.8.6
+						date < 2026.8.8
+						NOT = { has_global_flag = endtimes_regional_defense_pact_formed }
+						SAU = { exists = yes }
+						TUR = { exists = yes }
+						PAK = { exists = yes }
+					}
+					endtimes_form_regional_defense_pact = yes
+				}
+				# November 3, 2028: Israel's coup also broadcasts the global WNN report.
+				if = {
+					limit = {
+						tag = ISR
+						date > 2028.11.2
+						date < 2028.11.4
+						SAU = { exists = yes is_subject = no }
+						NOT = {
+							OR = {
+								has_faction_template = faction_template_aor
+								has_idea = faction_resistance_axis_member
+							}
+						}
+						NOT = { has_country_flag = endtimes_israel_coup_completed }
+					}
+					country_event = { id = endtimes.28 }
+				}
+				# November 5, 2028: worldwide WNN report, broadcast once.
+				if = {
+					limit = {
+						date > 2028.11.4
+						date < 2028.11.6
+						NOT = { has_global_flag = endtimes_moment_of_desolation_announced }
+					}
+					set_global_flag = endtimes_moment_of_desolation_announced
+					endtimes_broadcast_news_30 = yes
+				}
+				# endtimes.31 is temporarily disconnected: no China alliance transfer
+				# or scripted East Asian war declarations from this storyline event.
+				# November 16, 2028: The Philippines can join Japan's existing East Asian bloc.
+				if = {
+					limit = {
+						NOT = { date < 2028.11.16 }
+						date < 2028.11.17
+						NOT = { has_global_flag = endtimes_pacific_east_asian_realignment_completed }
+					}
+					endtimes_pacific_east_asian_realignment = yes
+				}
+				# Israeli nuclear response; the follow-up ceasefire is queued one day later.
+				if = {
+					limit = {
+						tag = ISR
+						has_war_with = PER
+						AND = {
+							NOT = { controls_province = 1201 }
+							NOT = { controls_province = 7107 }
+							NOT = { controls_province = 1065 }
+						}
+						NOT = { has_country_flag = endtimes_israel_khuzestan_strike_done }
+					}
+					country_event = { id = endtimes.34 }
+				}
+				# Broadcast each worldwide WNN announcement once; global flags prevent duplicates.
+				if = {
+					limit = {
+						date > 2027.11.23
+						date < 2027.11.25
+						NOT = { has_global_flag = endtimes_bad_harvest_occurred }
+					}
+					set_global_flag = endtimes_bad_harvest_occurred
+					endtimes_broadcast_news_13 = yes
+				}
+				if = {
+					limit = {
+						date > 2028.1.4
+						date < 2028.1.6
+						NOT = { has_global_flag = endtimes_jerusalem_dirty_bomb_occurred }
+						PER = {
+							exists = yes
+							controls_province = 16215 # Tehran
+						}
+					}
+					set_global_flag = endtimes_jerusalem_dirty_bomb_occurred
+					endtimes_broadcast_news_8 = yes
+				}
+				if = {
+					limit = {
+						tag = PER
+						date > 2028.1.11
+						date < 2028.1.13
+						has_global_flag = endtimes_jerusalem_dirty_bomb_occurred
+						NOT = { has_global_flag = endtimes_tehran_nuked }
+						controls_province = 16215
+						ISR = { exists = yes }
+					}
+					country_event = { id = endtimes.9 }
+				}
+				# January 13, 2028: worldwide report after the scripted Tehran strike.
+				if = {
+					limit = {
+						date > 2028.1.12
+						date < 2028.1.14
+						has_global_flag = endtimes_tehran_nuked
+						NOT = { has_global_flag = endtimes_tehran_strike_announced }
+					}
+					set_global_flag = endtimes_tehran_strike_announced
+					endtimes_broadcast_news_24 = yes
+				}
+				if = {
+					limit = {
+						endtimes_great_warning_date = yes
+						NOT = { has_global_flag = endtimes_great_warning_march_2028_dispatched }
+					}
+					# An older scheduler could consume the report in January. Reset the
+					# timestamp here so the three-day follow-up starts from the real Warning.
+					clr_global_flag = endtimes_great_warning_occurred
+					set_global_flag = endtimes_great_warning_occurred
+					set_global_flag = endtimes_great_warning_march_2028_dispatched
+					set_global_flag = endtimes_news_3_dispatched
+					endtimes_broadcast_news_3 = yes
+				}
+				if = {
+					limit = {
+						date > 2028.4.12
+						date < 2028.4.14
+						NOT = { has_global_flag = endtimes_news_4_dispatched }
+					}
+					set_global_flag = endtimes_miracle_occurred
+					set_global_flag = endtimes_news_4_dispatched
+					endtimes_broadcast_news_4 = yes
+				}
+				if = {
+					limit = {
+						date > 2028.5.5
+						date < 2028.5.7
+						has_global_flag = endtimes_miracle_occurred
+						NOT = { has_global_flag = endtimes_news_19_dispatched }
+					}
+					set_global_flag = endtimes_orthodox_reunion_occurred
+					set_global_flag = endtimes_news_19_dispatched
+					endtimes_broadcast_news_19 = yes
+				}
+				# June 3, 2028: WNN reports on the Two Witnesses in Jerusalem.
+				if = {
+					limit = {
+						date > 2028.6.2
+						date < 2028.6.4
+						NOT = { has_global_flag = endtimes_two_witnesses_dispatched }
+					}
+					set_global_flag = endtimes_two_witnesses_dispatched
+					if = {
+						limit = { ISR = { exists = yes } }
+						ISR = { news_event = { id = endtimes.70 } }
+					}
+					else = { news_event = { id = endtimes.70 } }
+				}
+				if = {
+					limit = {
+						date > 2028.6.5
+						date < 2028.6.7
+						NOT = { has_global_flag = endtimes_news_5_dispatched }
+					}
+					set_global_flag = endtimes_new_church_emerged
+					set_global_flag = endtimes_news_5_dispatched
+					endtimes_broadcast_news_5 = yes
+				}
+				if = {
+					limit = {
+						endtimes_prophets_announce_date = yes
+						NOT = { has_global_flag = endtimes_news_6_dispatched }
+					}
+					set_global_flag = endtimes_prophets_announce_occurred
+					set_global_flag = endtimes_news_6_dispatched
+					endtimes_broadcast_news_6 = yes
+				}
+				if = {
+					limit = {
+						endtimes_prophets_miracle_date = yes
+						NOT = { has_global_flag = endtimes_news_666_dispatched }
+					}
+					set_global_flag = endtimes_prophets_miracle_occurred
+					set_global_flag = endtimes_news_666_dispatched
+					endtimes_broadcast_news_666 = yes
+				}
+				if = {
+					limit = {
+						date > 2028.11.6
+						date < 2028.11.8
+						NOT = { has_global_flag = endtimes_news_20_dispatched }
+					}
+					set_global_flag = endtimes_one_faith_announced
+					set_global_flag = endtimes_news_20_dispatched
+					endtimes_install_pope_peter = yes
+					endtimes_broadcast_news_20 = yes
+				}
+				# October 4: all applicants leave first, then join the Saudi-led pact.
+				if = {
+					limit = {
+						NOT = { date < 2028.10.4 }
+						date < 2028.10.5
+						SAU = { exists = yes }
+						NOT = { has_global_flag = endtimes_meccapact_october4_dispatched }
+					}
+					# Also repairs founding when loading a save after the October 2 report.
+					endtimes_found_saudi_meccapact = yes
+					if = {
+						limit = { SAU = { rev_is_meccapact_faction = yes is_faction_leader = yes } }
+						set_global_flag = endtimes_meccapact_october4_dispatched
+						every_country = {
+							limit = {
+								exists = yes
+								endtimes_meccapact_realignment_country = yes
+								OR = {
+									NOT = { has_country_flag = endtimes_meccapact_realignment_completed }
+									NOT = { is_in_faction_with = SAU }
+								}
+							}
+							endtimes_prepare_meccapact_realignment = yes
+						}
+						every_country = {
+							limit = {
+								exists = yes
+								endtimes_meccapact_realignment_country = yes
+								OR = {
+									NOT = { has_country_flag = endtimes_meccapact_realignment_completed }
+									NOT = { is_in_faction_with = SAU }
+								}
+							}
+							country_event = { id = endtimes.16 }
+						}
+					}
+				}
+				if = {
+					limit = {
+						tag = HLS
+						date > 2028.10.30
+						date < 2028.11.1
+						NOT = { has_country_flag = endtimes_false_prophet_installed }
+					}
+					country_event = { id = endtimes.7 }
+				}
+				if = {
+					limit = {
+						date > 2028.11.19
+						date < 2028.11.21
+						NOT = { has_global_flag = endtimes_prophecy_fulfilled }
+					}
+					set_global_flag = endtimes_prophecy_fulfilled
+					endtimes_broadcast_news_12 = yes
+				}
+				# November 23, 2028: NATO's leader receives the withdrawal notices.
+				if = {
+					limit = {
+						date > 2028.11.22
+						date < 2028.11.24
+						rev_is_nato_faction = yes
+						is_faction_leader = yes
+						NOT = { has_global_flag = endtimes_nato_withdrawals_completed }
+					}
+					country_event = { id = endtimes.54 }
+				}
+				if = {
+					limit = {
+						date > 2028.11.16
+						date < 2028.11.19
+						NOT = { has_global_flag = endtimes_europe_realigned }
+					}
+					set_global_flag = endtimes_europe_realigned
+					endtimes_broadcast_news_10 = yes
+				}
+				if = {
+					limit = {
+						date > 2029.6.4
+						date < 2029.6.6
+						NOT = { has_global_flag = endtimes_famine_disasters_announced }
+					}
+					set_global_flag = endtimes_famine_disasters_announced
+					endtimes_broadcast_news_21 = yes
+				}
+				# June 5, 2029: Alex's supporters split from the Indian government.
+				if = {
+					limit = {
+						tag = RAJ
+						NOT = { date < 2029.6.5 }
+						date < 2029.6.6
+					}
+					country_event = { id = endtimes.77 }
+				}
+				# September 23, 2029: Cambodia joins China's alliance.
+				if = {
+					limit = {
+						tag = CBD
+						NOT = { date < 2029.9.23 }
+						date < 2029.9.24
+						is_subject = no
+						NOT = { is_in_faction_with = CHI }
+					}
+					country_event = { id = endtimes.78 hours = 8 }
+				}
+				if = {
+					limit = {
+						date > 2028.11.26
+						date < 2028.12.6
+						rev_fra_left_split_ready = yes
+					}
+					# The French civil-war chain starts on November 27.
+					country_event = { id = rev_fra_split.1 }
+				}
+				if = {
+					limit = {
+						tag = GER
+						date > 2028.11.26
+						date < 2028.11.28
+						NOT = { has_country_flag = endtimes_german_monarchy_restored }
+					}
+					country_event = { id = endtimes.14 }
+				}
+				if = {
+					limit = {
+						tag = GER
+						date > 2028.11.26
+						date < 2028.11.28
+						NOT = { country_exists = DDR }
+					}
+					endtimes_create_independent_east_germany = yes
+				}
+				if = {
+					limit = {
+						has_global_flag = endtimes_famine_disasters_announced
+						NOT = { has_country_flag = endtimes_famine_spirit_initialized }
+						OR = {
+							tag = MAD
+							tag = SUD
+							tag = ETH
+							tag = SOM
+						}
+					}
+					set_country_flag = endtimes_famine_spirit_initialized
+					add_ideas = endtimes_famine_and_disease
+				}
+				else_if = {
+					limit = { has_idea = endtimes_famine_and_disease }
+					endtimes_refresh_famine_consumption_floor = yes
+				}
+				if = {
+					limit = { has_idea = endtimes_cabal }
+					endtimes_refresh_support_floor = yes
 				}
 			}
 		}
 	}
 
-	on_daily = {
+	# The engine reunifies the territory and keeps the winner's government.
+	on_civil_war_end = {
 		effect = {
-			# January 3, 2029: Start the remaining French and Scottish wars.
 			if = {
 				limit = {
-					NOT = { date < 2029.1.3 }
-					date < 2029.1.4
-					OR = { tag = FRC tag = SCO }
-					NOT = { has_global_flag = endtimes_january_rebel_wars_checked }
+					endtimes_scenario_enabled = yes
+					ROOT = { original_tag = RAJ has_country_flag = endtimes_india_civil_war_side }
+					FROM = { original_tag = RAJ has_country_flag = endtimes_india_civil_war_side }
 				}
-				country_event = { id = endtimes.65 }
-			}
-			# After February 1, bring Poland, Finland and Romania into the war against SOV.
-			if = {
-				limit = {
-					OR = { tag = LIT tag = LAT tag = EST tag = UKR }
-					date > 2029.2.1
-					has_war_with = SOV
-				}
-				country_event = { id = endtimes.66 }
-			}
-			# February 15, 2029: Seven allies receive the Holy Monarchy spirit.
-			if = {
-				limit = {
-					NOT = { date < 2029.2.15 }
-					date < 2029.2.16
-					NOT = { has_country_flag = endtimes_holy_monarchy_vassals_received }
-					OR = { tag = POL tag = SPR tag = ITA tag = POR tag = CRO tag = UKR tag = ROM }
-				}
-				country_event = { id = endtimes.62 }
-			}
-			# March 2, 2029: Eleven countries return to NATO before the WNN report.
-			if = {
-				limit = {
-					NOT = { date < 2029.3.2 }
-					date < 2029.3.3
-					NOT = { has_global_flag = endtimes_nato_recovery_completed }
-				}
-				set_global_flag = endtimes_nato_recovery_completed
-				every_country = {
-					limit = {
-						exists = yes
-						OR = {
-							tag = POR
-							tag = BEL
-							tag = HOL
-							tag = ROM
-							tag = SLV
-							tag = ICE
-							tag = SWE
-							tag = DEN
-							tag = SPR
-							tag = USA
-							tag = CAN
-						}
+				ROOT = {
+					if = {
+						limit = { tag = RAJ }
+						drop_cosmetic_tag = yes
 					}
-					endtimes_ensure_nato_membership = yes
+					else = { set_cosmetic_tag = RAJ }
+					clr_country_flag = endtimes_india_civil_war_side
 				}
-				if = {
-					limit = { GER = { exists = yes } }
-					GER = { news_event = { id = endtimes.60 } }
-				}
-				else = { news_event = { id = endtimes.60 } }
-			}
-			if = {
-				limit = { endtimes_russia_surrender_ready = yes }
-				country_event = { id = endtimes.55 }
-			}
-			else_if = {
-				limit = {
-					tag = SOV
-					has_country_flag = endtimes_russia_surrender_completed
-					NOT = { has_country_flag = endtimes_russia_surrender_aftermath_completed }
-				}
-				endtimes_finalize_russia_surrender = yes
-			}
-			# Saves that already applied the settlement can still receive the WNN report.
-			if = {
-				limit = {
-					tag = SOV
-					has_country_flag = endtimes_russia_surrender_aftermath_completed
-					NOT = { has_global_flag = endtimes_russia_surrender_announced }
-				}
-				set_global_flag = endtimes_russia_surrender_announced
-				log = "[GetDateText]: Broadcasting worldwide WNN news endtimes.56: Russia Capitulates."
-				if = {
-					limit = { GER = { exists = yes } }
-					GER = { news_event = { id = endtimes.56 } }
-				}
-				else = { news_event = { id = endtimes.56 } }
-			}
-			# China annexes its Far Eastern puppet once Russia has a Western government.
-			if = {
-				limit = { endtimes_china_far_east_annexation_ready = yes }
-				country_event = { id = endtimes.67 }
-			}
-			if = {
-				limit = { endtimes_china_vietnam_war_pending = yes }
-				country_event = { id = endtimes.69 }
-			}
-			# October 26, 2028: Xi's death and China's leadership succession.
-			if = {
-				limit = {
-					tag = CHI
-					NOT = { date < 2028.10.26 }
-					date < 2028.10.27
-					NOT = { has_country_flag = endtimes_china_xi_succession_completed }
-				}
-				retire_country_leader = yes
-				set_politics = { ruling_party = communism elections_allowed = no }
-				clear_array = ruling_party
-				clear_array = gov_coalition_array
-				add_to_array = { ruling_party = 4 }
-				create_country_leader = {
-					name = "Li Wenhao"
-					picture = "gfx/leaders/generic_politicians/china_communist_1.dds"
-					ideology = Communist-State
-					expire = "2050.1.1"
-					traits = { emerging_Communist-State rational }
-				}
-				set_country_flag = endtimes_china_xi_succession_completed
-				set_global_flag = endtimes_china_xi_death_announced
-				log = "[GetDateText]: China: Xi succession applied; Li Wenhao installed, broadcasting WNN endtimes.52."
-				news_event = { id = endtimes.52 }
-			}
-			# October 6, 2028: Turkey makes its own local alliance choice.
-			if = {
-				limit = {
-					tag = TUR
-					NOT = { date < 2028.10.6 }
-					date < 2028.10.7
-					is_subject = no
-					NOT = { has_country_flag = endtimes_turkey_alex_alliance_completed }
-					OR = {
-						SAU = { exists = yes is_subject = no }
-						any_country = { rev_is_meccapact_faction = yes is_faction_leader = yes }
-					}
-				}
-				country_event = { id = endtimes.51 }
-			}
-			# December 13, 2028: Europe admits Ukraine into NATO.
-			if = {
-				limit = {
-					tag = UKR
-					date > 2028.12.12
-					date < 2028.12.14
-					is_subject = no
-					NOT = { has_country_flag = endtimes_ukraine_nato_accession_completed }
-					any_country = { rev_is_nato_faction = yes is_faction_leader = yes }
-				}
-				country_event = { id = endtimes.49 }
-			}
-			# December 13, 2028: Worldwide Many Prophecies report.
-			if = {
-				limit = {
-					NOT = { date < 2028.12.13 }
-					date < 2028.12.14
-					NOT = { has_global_flag = endtimes_many_prophecies_announced }
-				}
-				set_global_flag = endtimes_many_prophecies_announced
-				if = {
-					limit = { SAU = { exists = yes } }
-					SAU = { news_event = { id = endtimes.61 } }
-				}
-				else = { news_event = { id = endtimes.61 } }
-			}
-			# December 10, 2028: FRC joins MeccaPact and Alex launches the global war.
-			if = {
-				limit = {
-					date > 2028.12.9
-					date < 2028.12.11
-					NOT = { has_global_flag = endtimes_global_war_announced }
-					any_country = { rev_is_nato_faction = yes is_faction_leader = yes }
-					any_country = { rev_is_meccapact_faction = yes is_faction_leader = yes }
-				}
-				endtimes_launch_global_war = yes
-				endtimes_broadcast_news_47 = yes
-			}
-			# December 5, 2028: Alex's ultimatum realigns the named countries.
-			if = {
-				limit = {
-					date > 2028.12.4
-					date < 2028.12.6
-					NOT = { has_global_flag = endtimes_join_or_war_offered }
-					NOT = { has_global_flag = endtimes_join_or_war_completed }
-					OR = {
-						SAU = { exists = yes is_subject = no }
-						any_country = { rev_is_meccapact_faction = yes is_faction_leader = yes }
-					}
-				}
-				endtimes_offer_join_or_war = yes
-			}
-			else_if = {
-				limit = {
-					has_global_flag = endtimes_join_or_war_offered
-					NOT = { has_global_flag = endtimes_join_or_war_completed }
-				}
-				endtimes_try_apply_join_or_war = yes
-			}
-			# November 30, 2028: Germany hosts the worldwide EU dissolution report.
-			if = {
-				limit = {
-					tag = GER
-					date > 2028.11.29
-					date < 2028.12.1
-					NOT = { has_global_flag = endtimes_eu_dissolved }
-				}
-				endtimes_dissolve_eu = yes
-				news_event = { id = endtimes.45 }
-			}
-			# Three days after the Global Ceasefire, a wartime USA faces the coup.
-			if = {
-				limit = {
-					tag = USA
-					has_global_flag = { flag = endtimes_global_ceasefire_occurred days > 2 }
-					has_country_flag = endtimes_usa_at_war_before_ceasefire
-					NOT = { has_country_flag = endtimes_usa_returns_to_normal }
-					NOT = { has_country_flag = endtimes_usa_post_ceasefire_choice_presented }
-				}
-				country_event = { id = endtimes.44 }
-			}
-			# Explain the military strike and coup after the restoration is applied.
-			if = {
-				limit = {
-					tag = USA
-					has_country_flag = endtimes_usa_normal_settlement_applied
-					NOT = { has_global_flag = endtimes_usa_military_coup_announced }
-				}
-				set_global_flag = endtimes_usa_military_coup_announced
-				news_event = { id = endtimes.48 }
-			}
-			# July 4, 2028: The military insists on an election if Trump still rules.
-			if = {
-				limit = {
-					tag = USA
-					NOT = { date < 2028.7.4 }
-					date < 2028.7.5
-					has_country_leader = { name = "Donald Trump" ruling_only = yes }
-					NOT = { has_country_flag = endtimes_usa_military_election_committed }
-				}
-				country_event = { id = endtimes.64 }
-			}
-			# November 10, 2028: Kelly takes office after the coup or the July announcement.
-			if = {
-				limit = {
-					tag = USA
-					OR = {
-						AND = {
-							has_country_flag = endtimes_usa_returns_to_normal
-							has_country_flag = rev_usa_cw_restoration_transition
-						}
-						has_country_flag = endtimes_usa_military_election_committed
-					}
-					NOT = { has_country_flag = rev_usa_cw_restoration_kelly_done }
-					date > 2028.11.9
-				}
-				country_event = { id = rev_usa_cw.43 }
-			}
-			# November 13, 2028: Iran dissolves its bloc and joins MeccaPact.
-			if = {
-				limit = {
-					tag = PER
-					date > 2028.11.12
-					date < 2028.11.14
-					is_subject = no
-					SAU = { exists = yes is_subject = no }
-					NOT = { has_country_flag = endtimes_iran_meccapact_completed }
-				}
-				country_event = { id = endtimes.26 }
-			}
-			# A separate worldwide report also catches an already-applied accession.
-			if = {
-				limit = { tag = PER has_country_flag = endtimes_iran_meccapact_completed }
-				endtimes_report_iran_meccapact = yes
-			}
-			# December 21, 2028: Christmas Consecration and California's separation.
-			if = {
-				limit = { endtimes_usa_christmas_reconciliation_ready = yes }
-				country_event = { id = endtimes.41 }
-			}
-			# October 7, 2028: government choice on both prior paths.
-			if = {
-				limit = {
-					tag = SOV
-					date > 2028.10.6
-					date < 2028.10.8
-					NOT = { has_country_flag = endtimes_russia_surrender_completed }
-					NOT = { has_country_flag = endtimes_russia_october_coup_completed }
-					NOT = { has_country_flag = endtimes_russia_october_elections_completed }
-				}
-				country_event = { id = endtimes.39 }
-			}
-			# Three days after the Miracle, apply peace and broadcast endtimes.38.
-			if = {
-				limit = {
-					has_global_flag = endtimes_news_4_dispatched
-					has_global_flag = { flag = endtimes_miracle_occurred days > 2 }
-					NOT = { has_global_flag = endtimes_global_ceasefire_occurred }
-				}
-				endtimes_apply_global_ceasefire = yes
-			}
-			if = {
-				limit = { endtimes_westnato_reunification_ready = yes }
-				country_event = { id = endtimes.73 }
-			}
-			if = {
-				limit = { endtimes_usa_nato_return_ready = yes }
-				country_event = { id = endtimes.74 }
-			}
-			# August 7, 2026: a defense pact, without creating an in-game faction.
-			if = {
-				limit = {
-					date > 2026.8.6
-					date < 2026.8.8
-					NOT = { has_global_flag = endtimes_regional_defense_pact_formed }
-					SAU = { exists = yes }
-					TUR = { exists = yes }
-					PAK = { exists = yes }
-				}
-				endtimes_form_regional_defense_pact = yes
-			}
-			# November 3, 2028: Israel's coup also broadcasts the global WNN report.
-			if = {
-				limit = {
-					tag = ISR
-					date > 2028.11.2
-					date < 2028.11.4
-					SAU = { exists = yes is_subject = no }
-					NOT = {
-						OR = {
-							has_faction_template = faction_template_aor
-							has_idea = faction_resistance_axis_member
-						}
-					}
-					NOT = { has_country_flag = endtimes_israel_coup_completed }
-				}
-				country_event = { id = endtimes.28 }
-			}
-			# November 5, 2028: worldwide WNN report, broadcast once.
-			if = {
-				limit = {
-					date > 2028.11.4
-					date < 2028.11.6
-					NOT = { has_global_flag = endtimes_moment_of_desolation_announced }
-				}
-				set_global_flag = endtimes_moment_of_desolation_announced
-				endtimes_broadcast_news_30 = yes
-			}
-			# endtimes.31 is temporarily disconnected: no China alliance transfer
-			# or scripted East Asian war declarations from this storyline event.
-			# November 16, 2028: The Philippines can join Japan's existing East Asian bloc.
-			if = {
-				limit = {
-					NOT = { date < 2028.11.16 }
-					date < 2028.11.17
-					NOT = { has_global_flag = endtimes_pacific_east_asian_realignment_completed }
-				}
-				endtimes_pacific_east_asian_realignment = yes
-			}
-			# Israeli nuclear response; the follow-up ceasefire is queued one day later.
-			if = {
-				limit = {
-					tag = ISR
-					has_war_with = PER
-					AND = {
-						NOT = { controls_province = 1201 }
-						NOT = { controls_province = 7107 }
-						NOT = { controls_province = 1065 }
-					}
-					NOT = { has_country_flag = endtimes_israel_khuzestan_strike_done }
-				}
-				country_event = { id = endtimes.34 }
-			}
-			# Broadcast each worldwide WNN announcement once; global flags prevent duplicates.
-			if = {
-				limit = {
-					date > 2027.11.23
-					date < 2027.11.25
-					NOT = { has_global_flag = endtimes_bad_harvest_occurred }
-				}
-				set_global_flag = endtimes_bad_harvest_occurred
-				endtimes_broadcast_news_13 = yes
-			}
-			if = {
-				limit = {
-					date > 2028.1.4
-					date < 2028.1.6
-					NOT = { has_global_flag = endtimes_jerusalem_dirty_bomb_occurred }
-					PER = {
-						exists = yes
-						controls_province = 16215 # Tehran
-					}
-				}
-				set_global_flag = endtimes_jerusalem_dirty_bomb_occurred
-				endtimes_broadcast_news_8 = yes
-			}
-			if = {
-				limit = {
-					tag = PER
-					date > 2028.1.11
-					date < 2028.1.13
-					has_global_flag = endtimes_jerusalem_dirty_bomb_occurred
-					NOT = { has_global_flag = endtimes_tehran_nuked }
-					controls_province = 16215
-					ISR = { exists = yes }
-				}
-				country_event = { id = endtimes.9 }
-			}
-			# January 13, 2028: worldwide report after the scripted Tehran strike.
-			if = {
-				limit = {
-					date > 2028.1.12
-					date < 2028.1.14
-					has_global_flag = endtimes_tehran_nuked
-					NOT = { has_global_flag = endtimes_tehran_strike_announced }
-				}
-				set_global_flag = endtimes_tehran_strike_announced
-				endtimes_broadcast_news_24 = yes
-			}
-			if = {
-				limit = {
-					endtimes_great_warning_date = yes
-					NOT = { has_global_flag = endtimes_great_warning_march_2028_dispatched }
-				}
-				# An older scheduler could consume the report in January. Reset the
-				# timestamp here so the three-day follow-up starts from the real Warning.
-				clr_global_flag = endtimes_great_warning_occurred
-				set_global_flag = endtimes_great_warning_occurred
-				set_global_flag = endtimes_great_warning_march_2028_dispatched
-				set_global_flag = endtimes_news_3_dispatched
-				endtimes_broadcast_news_3 = yes
-			}
-			if = {
-				limit = {
-					date > 2028.4.12
-					date < 2028.4.14
-					NOT = { has_global_flag = endtimes_news_4_dispatched }
-				}
-				set_global_flag = endtimes_miracle_occurred
-				set_global_flag = endtimes_news_4_dispatched
-				endtimes_broadcast_news_4 = yes
-			}
-			if = {
-				limit = {
-					date > 2028.5.5
-					date < 2028.5.7
-					has_global_flag = endtimes_miracle_occurred
-					NOT = { has_global_flag = endtimes_news_19_dispatched }
-				}
-				set_global_flag = endtimes_orthodox_reunion_occurred
-				set_global_flag = endtimes_news_19_dispatched
-				endtimes_broadcast_news_19 = yes
-			}
-			# June 3, 2028: WNN reports on the Two Witnesses in Jerusalem.
-			if = {
-				limit = {
-					date > 2028.6.2
-					date < 2028.6.4
-					NOT = { has_global_flag = endtimes_two_witnesses_dispatched }
-				}
-				set_global_flag = endtimes_two_witnesses_dispatched
-				if = {
-					limit = { ISR = { exists = yes } }
-					ISR = { news_event = { id = endtimes.70 } }
-				}
-				else = { news_event = { id = endtimes.70 } }
-			}
-			if = {
-				limit = {
-					date > 2028.6.5
-					date < 2028.6.7
-					NOT = { has_global_flag = endtimes_news_5_dispatched }
-				}
-				set_global_flag = endtimes_new_church_emerged
-				set_global_flag = endtimes_news_5_dispatched
-				endtimes_broadcast_news_5 = yes
-			}
-			if = {
-				limit = {
-					endtimes_prophets_announce_date = yes
-					NOT = { has_global_flag = endtimes_news_6_dispatched }
-				}
-				set_global_flag = endtimes_prophets_announce_occurred
-				set_global_flag = endtimes_news_6_dispatched
-				endtimes_broadcast_news_6 = yes
-			}
-			if = {
-				limit = {
-					endtimes_prophets_miracle_date = yes
-					NOT = { has_global_flag = endtimes_news_666_dispatched }
-				}
-				set_global_flag = endtimes_prophets_miracle_occurred
-				set_global_flag = endtimes_news_666_dispatched
-				endtimes_broadcast_news_666 = yes
-			}
-			if = {
-				limit = {
-					date > 2028.11.6
-					date < 2028.11.8
-					NOT = { has_global_flag = endtimes_news_20_dispatched }
-				}
-				set_global_flag = endtimes_one_faith_announced
-				set_global_flag = endtimes_news_20_dispatched
-				endtimes_install_pope_peter = yes
-				endtimes_broadcast_news_20 = yes
-			}
-			# October 4: all applicants leave first, then join the Saudi-led pact.
-			if = {
-				limit = {
-					NOT = { date < 2028.10.4 }
-					date < 2028.10.5
-					SAU = { exists = yes }
-					NOT = { has_global_flag = endtimes_meccapact_october4_dispatched }
-				}
-				# Also repairs founding when loading a save after the October 2 report.
-				endtimes_found_saudi_meccapact = yes
-				if = {
-					limit = { SAU = { rev_is_meccapact_faction = yes is_faction_leader = yes } }
-					set_global_flag = endtimes_meccapact_october4_dispatched
-					every_country = {
-						limit = {
-							exists = yes
-							endtimes_meccapact_realignment_country = yes
-							OR = {
-								NOT = { has_country_flag = endtimes_meccapact_realignment_completed }
-								NOT = { is_in_faction_with = SAU }
-							}
-						}
-						endtimes_prepare_meccapact_realignment = yes
-					}
-					every_country = {
-						limit = {
-							exists = yes
-							endtimes_meccapact_realignment_country = yes
-							OR = {
-								NOT = { has_country_flag = endtimes_meccapact_realignment_completed }
-								NOT = { is_in_faction_with = SAU }
-							}
-						}
-						country_event = { id = endtimes.16 }
-					}
-				}
-			}
-			if = {
-				limit = {
-					tag = HLS
-					date > 2028.10.30
-					date < 2028.11.1
-					NOT = { has_country_flag = endtimes_false_prophet_installed }
-				}
-				country_event = { id = endtimes.7 }
-			}
-			if = {
-				limit = {
-					date > 2028.11.19
-					date < 2028.11.21
-					NOT = { has_global_flag = endtimes_prophecy_fulfilled }
-				}
-				set_global_flag = endtimes_prophecy_fulfilled
-				endtimes_broadcast_news_12 = yes
-			}
-			# November 23, 2028: NATO's leader receives the withdrawal notices.
-			if = {
-				limit = {
-					date > 2028.11.22
-					date < 2028.11.24
-					rev_is_nato_faction = yes
-					is_faction_leader = yes
-					NOT = { has_global_flag = endtimes_nato_withdrawals_completed }
-				}
-				country_event = { id = endtimes.54 }
-			}
-			if = {
-				limit = {
-					date > 2028.11.16
-					date < 2028.11.19
-					NOT = { has_global_flag = endtimes_europe_realigned }
-				}
-				set_global_flag = endtimes_europe_realigned
-				endtimes_broadcast_news_10 = yes
-			}
-			if = {
-				limit = {
-					date > 2029.6.4
-					date < 2029.6.6
-					NOT = { has_global_flag = endtimes_famine_disasters_announced }
-				}
-				set_global_flag = endtimes_famine_disasters_announced
-				endtimes_broadcast_news_21 = yes
-			}
-			if = {
-				limit = {
-					date > 2028.11.26
-					date < 2028.12.6
-					rev_fra_left_split_ready = yes
-				}
-				# The French civil-war chain starts on November 27.
-				country_event = { id = rev_fra_split.1 }
-			}
-			if = {
-				limit = {
-					tag = GER
-					date > 2028.11.26
-					date < 2028.11.28
-					NOT = { has_country_flag = endtimes_german_monarchy_restored }
-				}
-				country_event = { id = endtimes.14 }
-			}
-			if = {
-				limit = {
-					has_global_flag = endtimes_famine_disasters_announced
-					NOT = { has_country_flag = endtimes_famine_spirit_initialized }
-					OR = {
-						tag = MAD
-						tag = SUD
-						tag = ETH
-						tag = SOM
-					}
-				}
-				set_country_flag = endtimes_famine_spirit_initialized
-				add_ideas = endtimes_famine_and_disease
-			}
-			else_if = {
-				limit = { has_idea = endtimes_famine_and_disease }
-				endtimes_refresh_famine_consumption_floor = yes
-			}
-			if = {
-				limit = { has_idea = endtimes_cabal }
-				endtimes_refresh_support_floor = yes
+				FROM = { clr_country_flag = endtimes_india_civil_war_side }
 			}
 		}
 	}

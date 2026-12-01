@@ -1,5 +1,14 @@
 # Author(s): Angriest Bird
 on_actions = {
+	on_startup = {
+		effect = {
+			every_country = {
+				limit = { has_active_mission = NATO_CSTO_breach_mission }
+				remove_mission = NATO_CSTO_breach_mission
+			}
+		}
+	}
+
 	on_weekly = {
 		effect = {
 			# Random Energy On Weekly
@@ -348,15 +357,6 @@ on_actions = {
 					}
 					country_event = { id = jihadi.2 days = 3 random_days = 14 }
 				}
-			}
-
-			if = {
-				limit = {
-					has_global_flag = NATO_CSTO_treaty_ratified
-					NOT = { has_global_flag = NATO_CSTO_treaty_adandoned }
-				}
-
-				NATO_CSTO_calculate_number_of_batallions = yes
 			}
 
 			if = { limit = { is_ai = no }
