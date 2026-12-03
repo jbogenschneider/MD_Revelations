@@ -1,0 +1,10 @@
+on_actions = {
+	on_daily_GER = {
+		effect = {
+			if = {
+				limit = { rev_ger_democratic_restoration_ready = yes }
+				country_event = { id = rev_ger_democratic_restoration.1 }
+			}
+		}
+	}
+}

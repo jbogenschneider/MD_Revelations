@@ -56,34 +56,31 @@ endtimes_ensure_nato_membership = {
 	}
 }
 
-# Caller has already checked that a NATO leader exists.
+# Find the leader of NATO as it exists now, including generic factions in older saves.
 rev_nato_find_existing_leader = {
 	if = {
-		limit = { has_global_flag = rev_nato_lock_ger_leader }
-		GER = {
-			if = {
-				limit = { rev_is_nato_faction = yes is_faction_leader = yes }
-				save_event_target_as = rev_nato_destination
+		limit = {
+			POL = {
+				is_in_faction = yes
+				NOT = { is_in_faction_with = SAU }
+				OR = { is_in_faction_with = EST is_in_faction_with = LAT is_in_faction_with = LIT }
+				OR = { is_in_faction_with = GER is_in_faction_with = NOR is_in_faction_with = FIN is_in_faction_with = FRA }
 			}
 		}
-	}
-	else_if = {
-		limit = { USA = { rev_is_nato_faction = yes } }
 		random_country = {
-			limit = { is_faction_leader = yes OR = { tag = USA is_in_faction_with = USA } }
-			save_event_target_as = rev_nato_destination
-		}
-	}
-	else_if = {
-		limit = { GER = { rev_is_nato_faction = yes } }
-		random_country = {
-			limit = { is_faction_leader = yes OR = { tag = GER is_in_faction_with = GER } }
+			limit = {
+				is_faction_leader = yes
+				OR = { tag = POL is_in_faction_with = POL }
+			}
 			save_event_target_as = rev_nato_destination
 		}
 	}
 	else = {
 		random_country = {
-			limit = { rev_is_nato_faction = yes is_faction_leader = yes }
+			limit = {
+				is_faction_leader = yes
+				OR = { rev_is_nato_faction = yes has_faction_template = faction_template_nato }
+			}
 			save_event_target_as = rev_nato_destination
 		}
 	}
@@ -379,5 +376,53 @@ rev_nato_clear_accession_application = {
 			PREV = { remove_opinion_modifier = { target = PREV modifier = NATO_aspirant } }
 			clr_country_flag = NATO_Ratified_@PREV
 		}
+	}
+}
+
+# Execute once during the withdrawal window, independent of the timer country.
+endtimes_apply_nato_withdrawals = {
+	log = "[GetDateText]: End Times NATO withdrawal started."
+	set_global_flag = endtimes_nato_tag_withdrawals_done
+	set_global_flag = endtimes_nato_withdrawals_completed
+	BEL = { endtimes_withdraw_nato_country = yes }
+	HOL = { endtimes_withdraw_nato_country = yes }
+	HUN = { endtimes_withdraw_nato_country = yes }
+	CZE = { endtimes_withdraw_nato_country = yes }
+	BUL = { endtimes_withdraw_nato_country = yes }
+	ROM = { endtimes_withdraw_nato_country = yes }
+	LUX = { endtimes_withdraw_nato_country = yes }
+	SLO = { endtimes_withdraw_nato_country = yes }
+	POR = { endtimes_withdraw_nato_country = yes }
+	ICE = { endtimes_withdraw_nato_country = yes }
+	SWE = { endtimes_withdraw_nato_country = yes }
+	DEN = { endtimes_withdraw_nato_country = yes }
+	SPR = { endtimes_withdraw_nato_country = yes }
+	USA = { endtimes_withdraw_nato_country = yes }
+	CAN = { endtimes_withdraw_nato_country = yes }
+	log = "[GetDateText]: End Times NATO withdrawal finished."
+}
+
+# The scenario roster determines who leaves, even when the faction has no NATO records.
+endtimes_withdraw_nato_country = {
+	if = {
+		limit = { exists = yes is_in_faction = yes }
+		rev_nato_leave_without_news = yes
+		if = {
+			limit = { is_in_faction = yes is_faction_leader = no }
+			faction_leader = { remove_from_faction = PREV }
+		}
+		clr_country_flag = rev_nato_preserve_during_split
+		rev_nato_clear_accession_application = yes
+		if = {
+			limit = { is_in_faction = no }
+			log = "[GetDateText]: [This.GetName]: Left NATO in the End Times withdrawal."
+		}
+		else = { log = "[GetDateText]: [This.GetName]: End Times NATO withdrawal could not remove faction membership." }
+	}
+	else_if = {
+		limit = { exists = yes }
+		clr_country_flag = rev_nato_preserve_during_split
+		rev_nato_clear_accession_application = yes
+		log = "[GetDateText]: [This.GetName]: Already outside a faction at the End Times NATO withdrawal."
 	}
 }

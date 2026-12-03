@@ -11003,6 +11003,7 @@ defined_text = {
 # Reactionary
 defined_text = {
 	name = Conservative_L
+	text = { trigger = { original_tag = ENG has_country_flag = rev_sco_reunification_completed } localization_key = SCO.Conservative }
 	text = { trigger = { has_country_flag = USoE_political_parties date < 2017.1.1 } localization_key = USoE.Conservative }
 	text = { trigger = { has_country_flag = USoE_political_parties date > 2017.1.1 } localization_key = USoE.Conservative_2017 }
 	text = { trigger = { original_tag = ABK } localization_key = ABK.Conservative }
@@ -11161,6 +11162,7 @@ defined_text = {
 # Autocracy
 defined_text = {
 	name = Autocracy_L
+	text = { trigger = { original_tag = GER has_country_flag = rev_ddr_reunification_completed } localization_key = GER.Nat_Populism_afd }
 	text = { trigger = { original_tag = DDR has_country_flag = GER_afd_cum has_government = communism } localization_key = GER.Nat_Populism_afd }
 	text = { trigger = { original_tag = SAU has_country_flag = endtimes_meccapact_saudi_emerging } localization_key = SAU.Kingdom }
 	text = { trigger = { has_country_flag = USoE_political_parties } localization_key = USoE.Autocracy }
@@ -13841,6 +13843,7 @@ defined_text = {
 # Reactionary
 defined_text = {
 	name = Conservative_L_desc
+	text = { trigger = { original_tag = ENG has_country_flag = rev_sco_reunification_completed } localization_key = SCO.Conservative_desc }
 	text = { trigger = { has_country_flag = USoE_political_parties date < 2017.1.1 } localization_key = USoE.Conservative_desc }
 	text = { trigger = { has_country_flag = USoE_political_parties date > 2017.1.1 } localization_key = USoE.Conservative_2017_desc }
 	text = { trigger = { original_tag = AFG } localization_key = AFG.Conservative_desc }
@@ -13905,6 +13908,7 @@ defined_text = {
 # Autocracy
 defined_text = {
 	name = Autocracy_L_desc
+	text = { trigger = { original_tag = GER has_country_flag = rev_ddr_reunification_completed } localization_key = GER.Nat_Populism_afd_desc }
 	text = { trigger = { original_tag = DDR has_country_flag = GER_afd_cum has_government = communism } localization_key = GER.Nat_Populism_afd_desc }
 	text = { trigger = { original_tag = SAU has_country_flag = endtimes_meccapact_saudi_emerging } localization_key = endtimes_sau_emerging_desc }
 	text = { trigger = { has_country_flag = USoE_political_parties date < 2017.1.1 } localization_key = USoE.Autocracy_desc }
@@ -15636,6 +15640,7 @@ defined_text = {
 
 defined_text = {
 	name = Conservative_L_icon
+	text = { trigger = { original_tag = ENG has_country_flag = rev_sco_reunification_completed } localization_key = generic.Conservative_icon }
 	text = { trigger = { original_tag = ABK } localization_key = ABK.Conservative_icon }
 	text = { trigger = { original_tag = ADY has_country_flag = SUB_united_russia } localization_key = ADY.Conservative_icon }
 	text = { trigger = { original_tag = ADY NOT = { has_country_flag = SUB_united_russia } } localization_key = SOV.oligarchism_icon }
@@ -15765,6 +15770,7 @@ defined_text = {
 
 defined_text = {
 	name = Autocracy_L_icon
+	text = { trigger = { original_tag = GER has_country_flag = rev_ddr_reunification_completed } localization_key = GER.Nat_Populism_afd_icon }
 	text = { trigger = { original_tag = DDR has_country_flag = GER_afd_cum has_government = communism } localization_key = GER.Nat_Populism_afd_icon }
 	text = { trigger = { original_tag = SAU has_country_flag = endtimes_meccapact_saudi_emerging } localization_key = SAU.Kingdom_icon }
 	text = { trigger = { OR = { original_tag = SYR original_tag = FSA original_tag = NUS } } localization_key = SYR.Autocracy_icon }

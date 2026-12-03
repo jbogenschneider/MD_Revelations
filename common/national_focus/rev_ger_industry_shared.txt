@@ -1,0 +1,5668 @@
+# German industry focuses used by both German trees.
+shared_focus = {
+	id = GER_deutschland_industrie
+	icon = industrialization
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	x = 90
+	y = 10
+	offset = {
+		x = 7
+		y = -10
+		trigger = { has_focus_tree = REV_GER_nato_default_focus }
+	}
+	cost = 2.3
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_deutschland_industrie"
+		set_temp_variable = { temp_opinion = 5 }
+		change_industrial_conglomerates_opinion = yes
+		add_stability = 0.05
+	}
+	ai_will_do = {
+		base = 1
+		modifier = {
+			factor = 0.02
+			has_focus_tree = REV_GER_nato_default_focus
+		}
+	}
+}
+
+shared_focus = {
+	id = GER_expand_oil_gas
+	icon = generic_gas
+
+	x = -3
+	y = 1
+	relative_position_id = GER_deutschland_industrie
+
+	cost = 2.3
+
+	prerequisite = { focus = GER_deutschland_industrie }
+
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ECONOMY }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_expand_oil_gas"
+		set_temp_variable = { temp_opinion = 5 }
+		change_industrial_conglomerates_opinion = yes
+		add_tech_bonus = {
+			name = CAT_fuel_oil
+			bonus = 0.10
+			uses = 1
+			category = CAT_fuel_oil
+		}
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = { #DOMESTIC OIL PRODUCTION
+	id = GER_domestic_oil
+	icon = oil_green
+
+	x = 4
+	y = 1
+	relative_position_id = GER_expand_oil_gas
+
+	cost = 8
+
+	prerequisite = { focus = GER_expand_oil_gas }
+
+	mutually_exclusive = { focus = GER_foreign_investors }
+
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ECONOMY }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_domestic_oil"
+		set_temp_variable = { percent_change = 5 }
+		change_domestic_influence_percentage = yes
+		add_tech_bonus = {
+			name = CAT_fuel_oil
+			bonus = 1
+			uses = 2
+			category = CAT_fuel_oil
+		}
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = { #INCREASE NATIONAL OIL RESERVES
+	id = GER_increase_oil_reserves
+	icon = oil_production2
+
+	x = 0
+	y = 1
+	relative_position_id = GER_domestic_oil
+
+	cost = 5.15
+
+	prerequisite = { focus = GER_domestic_oil }
+
+	available = {
+		45 = {
+			is_owned_and_controlled_by = GER
+		}
+	}
+
+	bypass = {
+		NOT = {
+			45 = {
+				is_owned_and_controlled_by = GER
+			}
+		}
+		has_civil_war = no
+	}
+
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ECONOMY }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_increase_oil_reserves"
+		45 = {
+			add_building_construction = {
+				type = fuel_silo
+				level = 2
+				instant_build = yes
+			}
+		}
+		set_temp_variable = { treasury_change = -6.00 }
+		modify_treasury_effect = yes
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = { #GERMAN OILRIG DESIGNS
+	id = GER_german_oilrig_designs
+	icon = oilrig_design
+
+	x = -1
+	y = 1
+	relative_position_id = GER_increase_oil_reserves
+
+	cost = 3.72
+
+	prerequisite = { focus = GER_increase_oil_reserves }
+
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ECONOMY }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_german_oilrig_designs"
+		set_temp_variable = { percent_change = 5 }
+		change_domestic_influence_percentage = yes
+		two_random_industrial_complex = yes
+		add_tech_bonus = {
+			name = GER_german_oilrig_designs_bonus
+			category = CAT_excavation_tech
+			category = CAT_fuel_oil
+			uses = 2
+			bonus = 0.5
+		}
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = { #ALTERNATIVE FUEL OPTIONS
+	id = GER_alternative_fuel_options
+	icon = oil_trade
+
+	x = 0
+	y = 2
+	relative_position_id = GER_increase_oil_reserves
+
+	cost = 2.3
+
+	prerequisite = { focus = GER_increase_oil_reserves }
+
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ECONOMY }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_alternative_fuel_options"
+		39 = {
+			add_resource = {
+				type = oil
+				amount = 2
+			}
+			two_state_fossil_fuel_powerplant = yes
+		}
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = { #BIO-DIESEL REFINERY
+	id = GER_bio_options
+	icon = agrarwende
+
+	x = -2
+	y = 1
+	relative_position_id = GER_alternative_fuel_options
+
+	cost = 6.6
+
+	prerequisite = { focus = GER_alternative_fuel_options }
+
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ECONOMY }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_bio_options"
+		two_random_synthetic_refinery = yes
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = { #BIO-DIESEL PRODUCTION
+	id = GER_bio_diesel_production
+	icon = agriculture2
+
+	x = -1
+	y = 1
+	relative_position_id = GER_bio_options
+
+	cost = 6.6
+
+	prerequisite = { focus = GER_bio_options }
+
+	available = {
+		39 = {
+			is_owned_and_controlled_by = GER
+		}
+	}
+
+	bypass = {
+		NOT = {
+			39 = {
+				is_owned_and_controlled_by = GER
+			}
+		}
+		has_civil_war = no
+	}
+
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ECONOMY }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_bio_diesel_production"
+		39 = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = fossil_powerplant
+				level = 1
+				instant_build = yes
+			}
+			add_resource = {
+				type = oil
+				amount = 2
+			}
+		}
+		newline = yes
+		set_temp_variable = { treasury_change = -8.00 }
+		modify_treasury_effect = yes
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = { #BIO-DIESEL REFINERY
+	id = GER_ethanol_power
+	icon = champagne_green
+
+	x = 1
+	y = 1
+	relative_position_id = GER_bio_options
+
+	cost = 6.6
+
+	prerequisite = { focus = GER_bio_options }
+
+	available = {
+		545 = {
+			is_owned_and_controlled_by = GER
+		}
+	}
+
+	bypass = {
+		NOT = {
+			545 = {
+				is_owned_and_controlled_by = GER
+			}
+		}
+		has_civil_war = no
+	}
+
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ECONOMY }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_ethanol_power"
+		545 = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = fossil_powerplant
+				level = 1
+				instant_build = yes
+			}
+			add_resource = {
+				type = oil
+				amount = 2
+			}
+		}
+		newline = yes
+		set_temp_variable = { treasury_change = -8.00 }
+		modify_treasury_effect = yes
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = { #LIFT THE FRACKING BAN
+	id = GER_lift_fracking_ban
+	icon = oil_companies
+
+	x = 1
+	y = 2
+	relative_position_id = GER_alternative_fuel_options
+
+	cost = 8
+
+	prerequisite = { focus = GER_alternative_fuel_options }
+	prerequisite = { focus = GER_modernise_mining_equipment }
+
+	available = {
+		custom_trigger_tooltip = {
+			tooltip = 40_percent_government_coalition_strength_tt
+			check_variable = { government_coalition_strength > 0.399 }
+		}
+		neutrality_neutral_green_not_in_power_or_coalition = yes
+		has_stability > 0.65
+		has_political_power > 100
+		NOT = {
+			has_completed_focus = GER_committed_to_green_power
+		}
+	}
+
+	select_effect = {
+		add_political_power = -100
+		set_temp_variable = { party_popularity_increase = -0.05 }
+		set_party_index_to_ruling_party = yes
+		add_relative_party_popularity = yes
+	}
+
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ECONOMY }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_lift_fracking_ban"
+		random_owned_state = {
+			random_list = {
+				50 = {
+					add_resource = {
+						type = oil
+						amount = 6
+					}
+				}
+				35 = {
+					add_resource = {
+						type = oil
+						amount = 10
+					}
+				}
+				15 = {
+					add_resource = {
+						type = oil
+						amount = 15
+					}
+				}
+			}
+		}
+		random_owned_state = {
+			random_list = {
+				50 = {
+					add_resource = {
+						type = oil
+						amount = 6
+					}
+				}
+				35 = {
+					add_resource = {
+						type = oil
+						amount = 10
+					}
+				}
+				15 = {
+					add_resource = {
+						type = oil
+						amount = 15
+					}
+				}
+			}
+		}
+		random_owned_state = {
+			random_list = {
+				50 = {
+					add_resource = {
+						type = oil
+						amount = 6
+					}
+				}
+				35 = {
+					add_resource = {
+						type = oil
+						amount = 10
+					}
+				}
+				15 = {
+					add_resource = {
+						type = oil
+						amount = 15
+					}
+				}
+			}
+		}
+		if = {
+			limit = { has_idea = fossil_fuel_industry }
+			set_temp_variable = { temp_opinion = 5 }
+			change_fossil_fuel_industry_opinion = yes
+		}
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_expand_mainstream_industry
+	icon = industry2
+
+	x = 15
+	y = 1
+	relative_position_id = GER_deutschland_industrie
+
+	cost = 2.3
+
+	prerequisite = { focus = GER_deutschland_industrie }
+
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ECONOMY }
+
+	bypass = {
+		NOT = { has_idea = industrial_conglomerates }
+		NOT = { has_idea = defense_industry }
+		NOT = { has_idea = international_bankers }
+		NOT = { has_idea = maritime_industry }
+		NOT = { has_idea = farmers }
+	}
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_expand_mainstream_industry"
+		custom_effect_tooltip = GER_expand_mainstream_industry_tt1
+		effect_tooltip = {
+			two_random_industrial_complex = yes
+			set_temp_variable = { temp_opinion = 5 }
+			change_industrial_conglomerates_opinion = yes
+		}
+		custom_effect_tooltip = GER_expand_mainstream_industry_tt2
+		effect_tooltip = {
+			two_random_arms_factory = yes
+			set_temp_variable = { temp_opinion = 5 }
+			change_defense_industry_opinion = yes
+		}
+		custom_effect_tooltip = GER_expand_mainstream_industry_tt3
+		effect_tooltip = {
+			random_owned_state = {
+				add_building_construction = {
+					type = offices
+					level = 1
+					instant_build = yes
+				}
+				add_extra_state_shared_building_slots = 1
+			}
+			random_owned_state = {
+				add_building_construction = {
+					type = offices
+					level = 1
+					instant_build = yes
+				}
+				add_extra_state_shared_building_slots = 1
+			}
+			set_temp_variable = { treasury_change = -26.00 }
+			modify_treasury_effect = yes
+			set_temp_variable = { temp_opinion = 5 }
+			change_international_bankers_opinion = yes
+		}
+		custom_effect_tooltip = GER_expand_mainstream_industry_tt4
+		effect_tooltip = {
+			two_random_dockyards = yes
+			set_temp_variable = { temp_opinion = 5 }
+			change_maritime_industry_opinion = yes
+		}
+		custom_effect_tooltip = GER_expand_mainstream_industry_tt5
+		effect_tooltip = {
+			two_random_agriculture_district = yes
+			set_temp_variable = { temp_opinion = 5 }
+			change_farmers_opinion = yes
+		}
+		newline = yes
+		custom_effect_tooltip = current_effect_tooltip
+		if = {
+			limit = { has_idea = industrial_conglomerates }
+			two_random_industrial_complex = yes
+			set_temp_variable = { temp_opinion = 5 }
+			change_industrial_conglomerates_opinion = yes
+		}
+		if = {
+			limit = { has_idea = defense_industry }
+			two_random_arms_factory = yes
+			set_temp_variable = { temp_opinion = 5 }
+			change_defense_industry_opinion = yes
+		}
+		if = {
+			limit = { has_idea = international_bankers }
+			random_owned_state = {
+				add_building_construction = {
+					type = offices
+					level = 1
+					instant_build = yes
+				}
+				add_extra_state_shared_building_slots = 1
+			}
+			random_owned_state = {
+				add_building_construction = {
+					type = offices
+					level = 1
+					instant_build = yes
+				}
+				add_extra_state_shared_building_slots = 1
+			}
+			set_temp_variable = { treasury_change = -26.00 }
+			modify_treasury_effect = yes
+			set_temp_variable = { temp_opinion = 5 }
+			change_international_bankers_opinion = yes
+		}
+		if = {
+			limit = { has_idea = maritime_industry }
+			two_random_dockyards = yes
+			set_temp_variable = { temp_opinion = 5 }
+			change_maritime_industry_opinion = yes
+		}
+		if = {
+			limit = { has_idea = farmers }
+			two_random_agriculture_district = yes
+			set_temp_variable = { temp_opinion = 5 }
+			change_farmers_opinion = yes
+		}
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = { #APPEASE THE WORKFORCE
+	id = GER_appease_the_workforce
+	icon = Generic_Working_Class_Family
+
+	x = -1
+	y = 1
+	relative_position_id = GER_expand_mainstream_industry
+
+	cost = 5.15
+
+	prerequisite = { focus = GER_expand_mainstream_industry }
+
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ECONOMY }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_appease_the_workforce"
+		if = {
+			limit = {
+				OR = {
+					has_idea = social_01
+					has_idea = social_02
+					has_idea = social_03
+				}
+			}
+			add_ideas = social_04
+		}
+
+		set_temp_variable = { temp_opinion = 5 }
+		change_labour_unions_opinion = yes
+		custom_effect_tooltip = GER_change_public_budget
+		set_temp_variable = { GER_welfare_cost_change = 0.02 }
+		update_GER_welfare_cost = yes
+
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = { #CORPORATE SECTOR TAX CUT
+	id = GER_corporate_tax_cut
+	icon = GENERIC_austerity_measures
+
+	x = 1
+	y = 1
+	relative_position_id = GER_expand_mainstream_industry
+
+	cost = 2.3
+	prerequisite = { focus = GER_expand_mainstream_industry }
+
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ECONOMY }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_corporate_tax_cut"
+		set_temp_variable = { corp_change = -5 }
+		modify_corporate_tax_rate_effect = yes
+		two_office_construction = yes
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = { #REVIVE THE GERMAN WORKSHOP
+	id = GER_revive_the_german_workshop
+	icon = industry_civilian
+
+	x = 0
+	y = 3
+	relative_position_id = GER_expand_mainstream_industry
+
+	cost = 5.15
+
+	prerequisite = {
+		focus = GER_corporate_tax_cut
+		focus = GER_appease_the_workforce
+	}
+
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ECONOMY }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_revive_the_german_workshop"
+		45 = {
+			add_dynamic_modifier = { modifier = GER_industrial_complex }
+		}
+		set_temp_variable = { temp_opinion = 2 }
+		change_small_medium_business_owners_opinion = yes
+		set_temp_variable = { temp_opinion = 2 }
+		change_industrial_conglomerates_opinion = yes
+		set_temp_variable = { temp_opinion = 2 }
+		change_labour_unions_opinion = yes
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_the_divide
+	icon = german_confederation
+
+	x = -4
+	y = 1
+	relative_position_id = GER_revive_the_german_workshop
+
+	cost = 8
+
+	prerequisite = { focus = GER_revive_the_german_workshop }
+
+	available = {
+		OR = {
+			NOT = {
+				emerging_communist_state_are_in_power = yes
+				neutrality_neutral_communism_are_in_power = yes
+				emerging_anarchist_communism_are_in_power = yes
+			}
+		}
+	}
+
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ECONOMY }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_the_divide"
+		539 = {
+			add_dynamic_modifier = {
+				modifier = DEN_local_construction_initiatives_modifier
+				days = 365
+			}
+		}
+		1079 = {
+			add_dynamic_modifier = {
+				modifier = DEN_local_construction_initiatives_modifier
+				days = 365
+			}
+		}
+		44 = {
+			add_dynamic_modifier = {
+				modifier = DEN_local_construction_initiatives_modifier
+				days = 365
+			}
+		}
+		972 = {
+			add_dynamic_modifier = {
+				modifier = DEN_local_construction_initiatives_modifier
+				days = 365
+			}
+		}
+		545 = {
+			add_dynamic_modifier = {
+				modifier = DEN_local_construction_initiatives_modifier
+				days = 365
+			}
+		}
+		custom_effect_tooltip = GER_east_increase_opinion3
+		add_to_variable = { GER_east_opinion = 3 }
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = { #CONSTRUCT MORE OILRIGS
+	id = GER_construct_more_oilrigs
+	icon = oil
+
+	x = -2
+	y = 1
+	relative_position_id = GER_german_oilrig_designs
+
+	cost = 5.9
+
+	prerequisite = {
+		focus = GER_german_oilrig_designs
+		focus = GER_northsea_steel_oilrigs
+	}
+
+	available = {
+		38 = {
+			is_owned_and_controlled_by = GER
+		}
+		37 = {
+			is_owned_and_controlled_by = GER
+		}
+	}
+
+	bypass = {
+		NOT = {
+			38 = {
+				is_owned_and_controlled_by = GER
+			}
+			37 = {
+				is_owned_and_controlled_by = GER
+			}
+		}
+		has_civil_war = no
+	}
+
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ECONOMY }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_construct_more_oilrigs"
+		add_resource = {
+			type = oil
+			amount = 3
+			state = 38
+		}
+		newline = yes
+		add_resource = {
+			type = oil
+			amount = 3
+			state = 37
+		}
+		set_temp_variable = { treasury_change = -8.00 }
+		modify_treasury_effect = yes
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = { #INVITE FOREIGN INVESTORS
+	id = GER_foreign_investors
+	icon = hans_eichel_euro
+
+	x = -4
+	y = 1
+	relative_position_id = GER_expand_oil_gas
+
+	cost = 2.3
+
+	prerequisite = { focus = GER_expand_oil_gas }
+
+	mutually_exclusive = { focus = GER_domestic_oil }
+
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ECONOMY }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_foreign_investors"
+		set_temp_variable = { temp_opinion = 5 }
+		change_industrial_conglomerates_opinion = yes
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = { #EXPAND EXXON OPERATIONS
+	id = GER_exxon_ops
+	icon = exxonmobil_two
+
+	x = -3
+	y = 1
+	relative_position_id = GER_foreign_investors
+
+	cost = 5.9
+
+	prerequisite = { focus = GER_foreign_investors }
+
+	mutually_exclusive = { focus = GER_shell_ops }
+
+	available = {
+		45 = {
+			is_owned_and_controlled_by = GER
+		}
+		NOT = {
+			has_government = communism
+		}
+		USA = {
+			has_opinion = {
+				target = GER
+				value > 59
+			}
+		}
+	}
+
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ECONOMY }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_exxon_ops"
+		add_resource = {
+			type = oil
+			amount = 5
+			state = 45
+		}
+		set_temp_variable = { percent_change = 4 }
+		set_temp_variable = { tag_index = USA }
+		set_temp_variable = { influence_target = GER }
+		change_influence_percentage = yes
+		if = {
+			limit = { has_western_aligned_government = yes }
+			USA = {
+				add_opinion_modifier = {
+					target = ROOT
+					modifier = great_trade_positive
+				}
+			}
+			SOV = {
+				add_opinion_modifier = {
+					target = ROOT
+					modifier = great_trade_negative
+				}
+			}
+		}
+		else = {
+			set_temp_variable = { treasury_change = -8.00 }
+			modify_treasury_effect = yes
+		}
+		set_temp_variable = { treasury_change = -6.00 }
+		modify_treasury_effect = yes
+		custom_effect_tooltip = GER_russian_relations_harmed_tt
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = { #EXPAND SHELL OPERATIONS
+	id = GER_shell_ops
+	icon = royal_dutch_shell
+
+	x = 3
+	y = 1
+	relative_position_id = GER_foreign_investors
+
+	cost = 5.9
+
+	prerequisite = { focus = GER_foreign_investors }
+
+	mutually_exclusive = { focus = GER_exxon_ops }
+
+	available = {
+		38 = {
+			is_owned_and_controlled_by = GER
+		}
+		NOT = {
+			has_government = communism
+		}
+		ENG = {
+			has_opinion = {
+				target = GER
+				value > 59
+			}
+		}
+	}
+
+	bypass = {
+		NOT = {
+			38 = {
+				is_owned_and_controlled_by = GER
+			}
+		}
+		has_civil_war = no
+	}
+
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ECONOMY }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_shell_ops"
+		add_offsite_building = { level = 2 type = industrial_complex }
+		add_resource = {
+			type = oil
+			amount = 3
+			state = 38
+		}
+		newline = yes
+		set_temp_variable = { percent_change = 4 }
+		set_temp_variable = { tag_index = ENG }
+		set_temp_variable = { influence_target = GER }
+		change_influence_percentage = yes
+		if = {
+			limit = { has_western_aligned_government = yes }
+			ENG = {
+				add_opinion_modifier = {
+					target = ROOT
+					modifier = great_trade_positive
+				}
+			}
+		}
+		newline = yes
+		set_temp_variable = { treasury_change = -20.00 }
+		modify_treasury_effect = yes
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = { #CONSTRUCT KARLSRUHE PLANT
+	id = GER_construct_karlsruhe_plant
+	icon = baku_supsa
+
+	x = 1
+	y = 1
+	relative_position_id = GER_exxon_ops
+
+	cost = 8
+
+	prerequisite = { focus = GER_exxon_ops }
+
+	available = {
+		42 = {
+			is_owned_and_controlled_by = GER
+		}
+		USA = {
+			has_opinion = {
+				target = GER
+				value > 79
+			}
+		}
+	}
+
+	bypass = {
+		NOT = {
+			42 = {
+				is_owned_and_controlled_by = GER
+			}
+		}
+		has_civil_war = no
+	}
+
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ECONOMY }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_construct_karlsruhe_plant"
+		add_offsite_building = { level = 1 type = industrial_complex }
+		42 = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = fossil_powerplant
+				level = 1
+				instant_build = yes
+			}
+			add_resource = {
+				type = oil
+				amount = 2
+			}
+		}
+		set_temp_variable = { percent_change = 1 }
+		set_temp_variable = { tag_index = USA }
+		set_temp_variable = { influence_target = GER }
+		change_influence_percentage = yes
+		set_temp_variable = { treasury_change = -12 }
+		modify_treasury_effect = yes
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = { #CONSTRUCT COLOGNE PLANT
+	id = GER_construct_cologne_plant
+	icon = baku_erzurum
+
+	x = -1
+	y = 1
+	relative_position_id = GER_exxon_ops
+
+	cost = 8
+
+	prerequisite = { focus = GER_exxon_ops }
+
+	available = {
+		966 = {
+			is_owned_and_controlled_by = GER
+		}
+		USA = {
+			has_opinion = {
+				target = GER
+				value > 79
+			}
+		}
+	}
+
+	bypass = {
+		NOT = {
+			966 = {
+				is_owned_and_controlled_by = GER
+			}
+		}
+		has_civil_war = no
+	}
+
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ECONOMY }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_construct_cologne_plant"
+		add_offsite_building = { level = 1 type = industrial_complex }
+		966 = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = fossil_powerplant
+				level = 1
+				instant_build = yes
+			}
+			add_resource = {
+				type = oil
+				amount = 2
+			}
+		}
+		set_temp_variable = { percent_change = 1 }
+		set_temp_variable = { tag_index = USA }
+		set_temp_variable = { influence_target = GER }
+		change_influence_percentage = yes
+		set_temp_variable = { treasury_change = -12.00 }
+		modify_treasury_effect = yes
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = { #PROVIDE STEEL FOR NORTH SEA OILRIGS
+	id = GER_northsea_steel_oilrigs
+	icon = north_sea_oilrig
+
+	x = 0
+	y = 1
+	relative_position_id = GER_shell_ops
+
+	cost = 8.0
+
+	prerequisite = { focus = GER_shell_ops }
+
+	available = {
+		38 = {
+			is_owned_and_controlled_by = GER
+		}
+	}
+
+	bypass = {
+		NOT = {
+			38 = {
+				is_owned_and_controlled_by = GER
+			}
+		}
+		has_civil_war = no
+	}
+
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_northsea_steel_oilrigs"
+		add_offsite_building = { level = 2 type = industrial_complex }
+		add_resource = {
+			type = oil
+			amount = 9
+			state = 38
+		}
+		newline = yes
+		set_temp_variable = { percent_change = 2 }
+		set_temp_variable = { tag_index = ENG }
+		set_temp_variable = { influence_target = GER }
+		change_influence_percentage = yes
+		newline = yes
+
+		add_resource = {
+			type = steel
+			amount = -7
+			state = 966
+		}
+		set_temp_variable = { treasury_change = -35.00 }
+		modify_treasury_effect = yes
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = { #BERGBAU IN DEUTSCHLAND
+	id = GER_mining_in_germany
+	icon = PB_Generic_Mining_Industry
+
+	x = 6
+	y = 1
+	relative_position_id = GER_deutschland_industrie
+
+	cost = 4.5
+
+	prerequisite = { focus = GER_deutschland_industrie }
+
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ECONOMY }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_mining_in_germany"
+		add_tech_bonus = {
+			name = CAT_artillery
+			bonus = 0.20
+			uses = 1
+			category = CAT_excavation_tech
+		}
+		if = {
+			limit = { has_idea = fossil_fuel_industry }
+			set_temp_variable = { temp_opinion = 5 }
+			change_fossil_fuel_industry_opinion = yes
+		}
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = { #INCREASE NATIONAL MINING FUNDS
+	id = GER_increase_mining_funds
+	icon = money
+
+	x = -1
+	y = 1
+	relative_position_id = GER_mining_in_germany
+
+	cost = 2.3
+
+	prerequisite = { focus = GER_mining_in_germany }
+
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ECONOMY }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_increase_mining_funds"
+		set_temp_variable = { party_popularity_increase = 0.02 }
+		set_party_index_to_ruling_party = yes
+		add_relative_party_popularity = yes
+		if = {
+			limit = { has_idea = fossil_fuel_industry }
+			set_temp_variable = { temp_opinion = 5 }
+			change_fossil_fuel_industry_opinion = yes
+		}
+		newline = yes
+		set_temp_variable = { treasury_change = -10.00 }
+		modify_treasury_effect = yes
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = { #UPGRADE MINING EQUIPMENT
+	id = GER_miner_advertisement_campaign
+	icon = construction_engineering
+
+	x = 1
+	y = 1
+	relative_position_id = GER_mining_in_germany
+
+	cost = 4.5
+
+	prerequisite = { focus = GER_mining_in_germany }
+
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ECONOMY }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_miner_advertisement_campaign"
+		40 = { add_manpower = 2210 }
+		43 = { add_manpower = 1670 }
+		966 = { add_manpower = 3560 }
+		967 = { add_manpower = 1980 }
+		39 = { add_manpower = 5420 }
+		set_temp_variable = { temp_opinion = 2 }
+		change_small_medium_business_owners_opinion = yes
+		if = {
+			limit = { has_idea = fossil_fuel_industry }
+			set_temp_variable = { temp_opinion = 5 }
+			change_fossil_fuel_industry_opinion = yes
+		}
+		newline = yes
+		set_temp_variable = { treasury_change = -4.00 }
+		modify_treasury_effect = yes
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = { #INCREASE MINING OUTPUT
+	id = GER_increase_mining_output
+	icon = mining
+	x = 0
+	y = 2
+	relative_position_id = GER_mining_in_germany
+
+	cost = 4.5
+
+	prerequisite = {
+		focus = GER_increase_mining_funds
+		focus = GER_miner_advertisement_campaign
+	}
+
+	available = {
+		has_tech = excavation1
+	}
+
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ECONOMY }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_increase_mining_output"
+		add_tech_bonus = {
+			name = CAT_excavation_tech
+			bonus = 0.40
+			uses = 1
+			category = CAT_excavation_tech
+		}
+		if = {
+			limit = { has_idea = fossil_fuel_industry }
+			set_temp_variable = { temp_opinion = 5 }
+			change_fossil_fuel_industry_opinion = yes
+		}
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = { #SAMSON PIT (SILVER)
+	id = GER_samson_pit
+	icon = GER_lower_saxony_mining
+
+	x = -2
+	y = 1
+	relative_position_id = GER_increase_mining_output
+
+	cost = 6.6
+
+	prerequisite = { focus = GER_increase_mining_output }
+
+	available = {
+		38 = {
+			is_owned_and_controlled_by = GER
+		}
+	}
+
+	bypass = {
+		NOT = {
+			38 = {
+				is_owned_and_controlled_by = GER
+			}
+		}
+		has_civil_war = no
+	}
+
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ECONOMY }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_samson_pit"
+		38 = {
+			add_dynamic_modifier = { modifier = GER_mines }
+			add_resource = {
+				type = tungsten
+				amount = 5
+			}
+		}
+		newline = yes
+		if = {
+			limit = { has_idea = fossil_fuel_industry }
+			set_temp_variable = { temp_opinion = 5 }
+			change_fossil_fuel_industry_opinion = yes
+		}
+		set_temp_variable = { treasury_change = -8.00 }
+		modify_treasury_effect = yes
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = { #GLASEBACH MINE (SILVER)
+	id = GER_glasebach_mine
+	icon = GER_lower_saxony_anhalt_mining
+
+	x = 0
+	y = 1
+	relative_position_id = GER_samson_pit
+
+	cost = 6.6
+
+	prerequisite = { focus = GER_samson_pit }
+
+	available = {
+		972 = {
+			is_owned_and_controlled_by = GER
+		}
+	}
+
+	bypass = {
+		NOT = {
+			972 = {
+				is_owned_and_controlled_by = GER
+			}
+		}
+		has_civil_war = no
+	}
+
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ECONOMY }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_glasebach_mine"
+		972 = {
+			add_dynamic_modifier = { modifier = GER_mines }
+			add_resource = {
+				type = tungsten
+				amount = 5
+			}
+		}
+		if = {
+			limit = { has_idea = fossil_fuel_industry }
+			set_temp_variable = { temp_opinion = 5 }
+			change_fossil_fuel_industry_opinion = yes
+		}
+		newline = yes
+		set_temp_variable = { treasury_change = -8.00 }
+		modify_treasury_effect = yes
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = { #rammelsberg MINE (COPPER)
+	id = GER_rammelsberg_mine
+	icon = GER_ruhr_mining
+
+	x = 0
+	y = 1
+	relative_position_id = GER_increase_mining_output
+
+	cost = 6.6
+
+	prerequisite = { focus = GER_increase_mining_output }
+
+	available = {
+		39 = {
+			is_owned_and_controlled_by = GER
+		}
+	}
+
+	bypass = {
+		NOT = {
+			39 = {
+				is_owned_and_controlled_by = GER
+			}
+		}
+		has_civil_war = no
+	}
+
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ECONOMY }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_rammelsberg_mine"
+		39 = {
+			add_dynamic_modifier = { modifier = GER_mines }
+			add_resource = {
+				type = chromium
+				amount = 5
+			}
+		}
+		if = {
+			limit = { has_idea = fossil_fuel_industry }
+			set_temp_variable = { temp_opinion = 5 }
+			change_fossil_fuel_industry_opinion = yes
+		}
+		newline = yes
+		set_temp_variable = { treasury_change = -7.50 }
+		modify_treasury_effect = yes
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = { #rammelsberg MINE LEAD DEPOSITS (LEAD)
+	id = GER_rammelsberg_mine_expanded
+	icon = GER_thuringa_mining
+
+	x = 0
+	y = 1
+	relative_position_id = GER_rammelsberg_mine
+
+	cost = 6.6
+
+	prerequisite = { focus = GER_rammelsberg_mine }
+
+	available = {
+		545 = {
+			is_owned_and_controlled_by = GER
+		}
+	}
+
+	bypass = {
+		NOT = {
+			545 = {
+				is_owned_and_controlled_by = GER
+			}
+		}
+		has_civil_war = no
+	}
+
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ECONOMY }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_rammelsberg_mine_expanded"
+		545 = {
+			add_dynamic_modifier = { modifier = GER_mines }
+			add_resource = {
+				type = chromium
+				amount = 5
+			}
+		}
+		newline = yes
+		if = {
+			limit = { has_idea = fossil_fuel_industry }
+			set_temp_variable = { temp_opinion = 5 }
+			change_fossil_fuel_industry_opinion = yes
+		}
+		set_temp_variable = { treasury_change = -7.50 }
+		modify_treasury_effect = yes
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = { #GRÜNTEN MINE (STEEL)
+	id = GER_grunten_mine
+	icon = GER_bayern_mining
+
+	x = 2
+	y = 1
+	relative_position_id = GER_increase_mining_output
+
+	cost = 5.9
+
+	prerequisite = { focus = GER_increase_mining_output }
+
+
+	available = {
+		43 = {
+			is_owned_and_controlled_by = GER
+		}
+	}
+
+	bypass = {
+		NOT = {
+			43 = {
+				is_owned_and_controlled_by = GER
+			}
+		}
+		has_civil_war = no
+	}
+
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ECONOMY }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_grunten_mine"
+		43 = {
+			add_dynamic_modifier = { modifier = GER_mines }
+			add_resource = {
+				type = steel
+				amount = 8
+			}
+		}
+		newline = yes
+		if = {
+			limit = { has_idea = fossil_fuel_industry }
+			set_temp_variable = { temp_opinion = 5 }
+			change_fossil_fuel_industry_opinion = yes
+		}
+		set_temp_variable = { treasury_change = -8.50 }
+		modify_treasury_effect = yes
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = { #RUHR MINE (STEEL)
+	id = GER_ruhr_mine
+	icon = GER_ruhr_mining
+
+	x = 0
+	y = 1
+	relative_position_id = GER_grunten_mine
+
+	cost = 6.6
+
+	prerequisite = { focus = GER_grunten_mine }
+
+	available = {
+		966 = {
+			is_owned_and_controlled_by = GER
+		}
+	}
+
+	bypass = {
+		NOT = {
+			966 = {
+				is_owned_and_controlled_by = GER
+			}
+		}
+		has_civil_war = no
+	}
+
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ECONOMY }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_ruhr_mine"
+		966 = {
+			add_dynamic_modifier = { modifier = GER_mines }
+			add_resource = {
+				type = steel
+				amount = 9
+			}
+			add_resource = {
+				type = aluminium
+				amount = 6
+			}
+		}
+		newline = yes
+		if = {
+			limit = { has_idea = fossil_fuel_industry }
+			set_temp_variable = { temp_opinion = 5 }
+			change_fossil_fuel_industry_opinion = yes
+		}
+		set_temp_variable = { treasury_change = -10.00 }
+		modify_treasury_effect = yes
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = { #MODERNISE MINING EQUIPMENT
+	id = GER_modernise_mining_equipment
+	icon = radical_tax_reform
+
+	x = 2
+	y = 1
+	relative_position_id = GER_glasebach_mine
+
+	cost = 4.5
+
+	prerequisite = {
+		focus = GER_glasebach_mine
+		focus = GER_rammelsberg_mine_expanded
+		focus = GER_ruhr_mine
+	}
+
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ECONOMY }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_modernise_mining_equipment"
+		add_tech_bonus = {
+			name = CAT_artillery
+			bonus = 0.40
+			uses = 1
+			category = CAT_construction_tech
+		}
+		newline = yes
+		if = {
+			limit = { has_idea = fossil_fuel_industry }
+			set_temp_variable = { temp_opinion = 5 }
+			change_fossil_fuel_industry_opinion = yes
+		}
+		set_temp_variable = { treasury_change = -10.00 }
+		modify_treasury_effect = yes
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = { #EXPAND THE WEST
+	id = GER_expand_west
+	icon = expand_west_germany
+
+	x = -2
+	y = 1
+	relative_position_id = GER_the_divide
+
+	cost = 5.15
+
+	prerequisite = { focus = GER_the_divide }
+
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ECONOMY }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_expand_west"
+		set_party_index_to_ruling_party = yes
+		set_temp_variable = { party_popularity_increase = 0.05 }
+		add_relative_party_popularity = yes
+		add_stability = 0.02
+		38 = {
+			add_dynamic_modifier = {
+				modifier = DEN_local_construction_initiatives_modifier
+				days = 365
+			}
+		}
+		39 = {
+			add_dynamic_modifier = {
+				modifier = DEN_local_construction_initiatives_modifier
+				days = 365
+			}
+		}
+		41 = {
+			add_dynamic_modifier = {
+				modifier = DEN_local_construction_initiatives_modifier
+				days = 365
+			}
+		}
+		40 = {
+			add_dynamic_modifier = {
+				modifier = DEN_local_construction_initiatives_modifier
+				days = 365
+			}
+		}
+		966 = {
+			add_dynamic_modifier = {
+				modifier = DEN_local_construction_initiatives_modifier
+				days = 365
+			}
+		}
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = { #REAL STEEL
+	id = GER_real_steel
+	icon = thyssenkrupp_factory
+
+	x = -1
+	y = 1
+	relative_position_id = GER_expand_west
+
+	cost = 6.6
+
+	prerequisite = { focus = GER_expand_west }
+	prerequisite = { focus = GER_ruhr_mine }
+	prerequisite = { focus = GER_modernise_mining_equipment }
+
+	available = {
+		39 = {
+			is_owned_and_controlled_by = GER
+		}
+	}
+
+	bypass = {
+		NOT = {
+			39 = {
+				is_owned_and_controlled_by = GER
+			}
+		}
+		has_civil_war = no
+	}
+
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ECONOMY }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_real_steel"
+		39 = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = industrial_complex
+				level = 1
+				instant_build = yes
+			}
+			add_resource = {
+				type = steel
+				amount = 6
+			}
+		}
+		newline = yes
+		set_temp_variable = { treasury_change = -10.00 }
+		modify_treasury_effect = yes
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = { #REVIVE THE RHINE
+	id = GER_revive_the_rhine
+	icon = revive_rhineland
+
+	x = 1
+	y = 1
+	relative_position_id = GER_expand_west
+
+	cost = 5.9
+
+	prerequisite = { focus = GER_expand_west }
+
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ECONOMY }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_revive_the_rhine"
+		add_ideas = GER_idea_rhineland_industry
+		newline = yes
+		39 = {
+			remove_dynamic_modifier = {
+				modifier = GER_downfall_of_heavy_industrie
+			}
+		}
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = { #CONSTRUCT NEW SPEIRA GmbH PLANT
+	id = GER_new_speira_plant
+	icon = focus_generic_aluminum
+
+	x = -1
+	y = 1
+	relative_position_id = GER_real_steel
+
+	cost = 6.6
+
+	prerequisite = {
+		focus = GER_real_steel
+	}
+
+	available = {
+		1080 = {
+			is_owned_and_controlled_by = GER
+		}
+	}
+
+	bypass = {
+		NOT = {
+			1080 = {
+				is_owned_and_controlled_by = GER
+			}
+		}
+		has_civil_war = no
+	}
+
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ECONOMY }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_new_speira_plant"
+		1080 = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = industrial_complex
+				level = 1
+				instant_build = yes
+			}
+			add_resource = {
+				type = aluminium
+				amount = 6
+			}
+		}
+		newline = yes
+		set_temp_variable = { treasury_change = -12.00 }
+		modify_treasury_effect = yes
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = { #CONSTRUCT NEW DOCKS AT PORT OF HAMBURG
+	id = GER_new_docks_port_hamburg
+	icon = trieste_port
+
+	x = 1
+	y = 1
+	relative_position_id = GER_real_steel
+
+	cost = 5.15
+
+	prerequisite = {
+		focus = GER_real_steel focus = GER_revive_the_rhine
+	}
+
+	available = {
+		1080 = {
+			is_owned_and_controlled_by = GER
+		}
+	}
+
+	bypass = {
+		NOT = {
+			1080 = {
+				is_owned_and_controlled_by = GER
+			}
+		}
+		has_civil_war = no
+	}
+
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ECONOMY }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_new_docks_port_hamburg"
+		1080 = {
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = {
+				type = dockyard
+				level = 2
+				instant_build = yes
+			}
+		}
+		if = {
+			limit = {
+				has_idea = maritime_industry
+			}
+			set_temp_variable = { temp_opinion = 10 }
+			change_maritime_industry_opinion = yes
+			newline = yes
+			set_temp_variable = { treasury_change = -10.00 }
+			modify_treasury_effect = yes
+		}
+		else = {
+			newline = yes
+			set_temp_variable = { treasury_change = -15.00 }
+			modify_treasury_effect = yes
+		}
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = { #EXPAND THE EAST
+	id = GER_expand_east
+	icon = expand_east_germany3
+
+	x = 2
+	y = 1
+	relative_position_id = GER_the_divide
+
+	cost = 5.15
+
+	prerequisite = { focus = GER_the_divide }
+
+	available = {
+		has_completed_focus = GER_german_politics
+	}
+
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ECONOMY }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_expand_east"
+		custom_effect_tooltip = GER_east_increase_opinion2
+		add_to_variable = { GER_east_opinion = 2 }
+		newline = yes
+		custom_effect_tooltip = GER_change_public_budget
+		set_temp_variable = { GER_police_cost_change = -0.03 }
+		update_GER_police_cost = yes
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = { #DRESDEN PROJECTS
+	id = GER_dresden_projects
+	icon = dresden_projects
+
+	x = -1
+	y = 1
+	relative_position_id = GER_expand_east
+
+	cost = 4.5
+
+	prerequisite = { focus = GER_expand_east }
+
+	available = {
+		44 = {
+			is_owned_and_controlled_by = GER
+		}
+	}
+
+	bypass = {
+		OR = {
+			AND = {
+				NOT = {
+					44 = {
+						is_owned_and_controlled_by = GER
+					}
+				}
+				has_civil_war = no
+			}
+			44 = {
+				infrastructure > 4
+			}
+		}
+	}
+
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ECONOMY }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_dresden_projects"
+		44 = {
+			add_building_construction = {
+				type = infrastructure
+				level = 1
+				instant_build = yes
+			}
+			add_dynamic_modifier = { modifier = GER_industrial_complex }
+		}
+		newline = yes
+		set_temp_variable = { treasury_change = -4.00 }
+		modify_treasury_effect = yes
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = { #BRANDENBURG PROJECTS
+	id = GER_brandenburg_projects
+	icon = brandenburg_projects
+
+	x = 1
+	y = 1
+	relative_position_id = GER_expand_east
+
+	cost = 4.5
+
+	prerequisite = { focus = GER_expand_east }
+
+	available = {
+		1079 = {
+			is_owned_and_controlled_by = GER
+		}
+	}
+
+	bypass = {
+		OR = {
+			AND = {
+				NOT = {
+					1079 = {
+						is_owned_and_controlled_by = GER
+					}
+				}
+				has_civil_war = no
+			}
+			1079 = {
+				infrastructure > 4
+			}
+		}
+	}
+
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ECONOMY }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_brandenburg_projects"
+		set_temp_variable = { treasury_change = -7.00 }
+		modify_treasury_effect = yes
+		1079 = {
+			add_building_construction = {
+				type = infrastructure
+				level = 2
+				instant_build = yes
+			}
+			add_dynamic_modifier = { modifier = GER_industrial_complex }
+		}
+		newline = yes
+		set_temp_variable = { treasury_change = -8.00 }
+		modify_treasury_effect = yes
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = { #EAST-BERLIN PROJECTS
+	id = GER_berlin_projects
+	icon = berlin_projects
+
+	x = 0
+	y = 2
+	relative_position_id = GER_expand_east
+
+	cost = 8
+
+	prerequisite = {
+		focus = GER_dresden_projects
+	}
+
+	prerequisite = {
+		focus = GER_brandenburg_projects
+	}
+
+	available = {
+		45 = {
+			is_owned_and_controlled_by = GER
+		}
+	}
+
+	bypass = {
+		NOT = {
+			45 = {
+				is_owned_and_controlled_by = GER
+			}
+		}
+		has_civil_war = no
+	}
+
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ECONOMY }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_berlin_projects"
+		45 = {
+			add_building_construction = {
+				type = offices
+				level = 1
+				instant_build = yes
+			}
+			add_extra_state_shared_building_slots = 1
+		}
+		newline = yes
+		set_temp_variable = { treasury_change = -12.00 }
+		modify_treasury_effect = yes
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = { #BRINGING GERMANY CLOSER TOGETHER
+	id = GER_bringing_germany_closer_together
+	icon = GER_unified
+
+	x = 0
+	y = 4
+	relative_position_id = GER_the_divide
+
+	cost = 8.0
+
+	prerequisite = { focus = GER_berlin_projects }
+	prerequisite = { focus = GER_new_docks_port_hamburg }
+
+	available = {
+		539 = {
+			infrastructure > 4
+			custom_trigger_tooltip = { tooltip = STATE_productivity_higher_than_999_tt }
+			check_variable = { 539.productivity_state_var > 999 }
+		}
+		1079 = {
+			infrastructure > 4
+			custom_trigger_tooltip = { tooltip = STATE_productivity_higher_than_999_tt }
+			check_variable = { 1079.productivity_state_var > 999 }
+		}
+		44 = {
+			infrastructure > 4
+			custom_trigger_tooltip = { tooltip = STATE_productivity_higher_than_999_tt }
+			check_variable = { 44.productivity_state_var > 999 }
+		}
+		972 = {
+			infrastructure > 4
+			custom_trigger_tooltip = { tooltip = STATE_productivity_higher_than_999_tt }
+			check_variable = { 972.productivity_state_var > 999 }
+		}
+		545 = {
+			infrastructure > 4
+			custom_trigger_tooltip = { tooltip = STATE_productivity_higher_than_999_tt }
+			check_variable = { 545.productivity_state_var > 999 }
+		}
+	}
+
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ECONOMY }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_bringing_germany_closer_together"
+		custom_effect_tooltip = GER_united_truly_TT
+		newline = yes
+		remove_ideas = GER_idea_germany_divided
+		set_country_flag = GER_united
+		hidden_effect = {
+			remove_ideas = GER_idea_east_german_debuff2
+			remove_ideas = GER_idea_east_german_debuff4
+			remove_ideas = GER_idea_east_german_debuff3
+			remove_ideas = GER_idea_east_german_debuff1
+		}
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = { #EXPAND THE AUTOMOBILE INDUSTRY
+	id = GER_expand_automobile
+	icon = rubber_production
+
+	x = 4
+	y = 2
+	relative_position_id = GER_revive_the_german_workshop
+
+	cost = 4.5
+
+	prerequisite = { focus = GER_revive_the_german_workshop }
+
+
+	available = {
+		has_completed_focus = GER_real_steel
+		45 = {
+			is_owned_and_controlled_by = GER
+		}
+	}
+
+	bypass = {
+		NOT = {
+			45 = {
+				is_owned_and_controlled_by = GER
+			}
+		}
+		has_civil_war = no
+	}
+
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ECONOMY }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_expand_automobile"
+		45 = {
+			add_resource = {
+				type = rubber
+				amount = 4
+			}
+		}
+		two_random_industrial_complex = yes
+		newline = yes
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = { #ALTERNATIVE POWER
+	id = GER_alt_energy
+	icon = BRA_renewable_energy_funds
+
+	x = -21
+	y = 1
+	relative_position_id = GER_deutschland_industrie
+
+	cost = 2.3
+
+	prerequisite = { focus = GER_deutschland_industrie }
+
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ECONOMY }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_alt_energy"
+		add_tech_bonus = {
+			name = CAT_3d
+			bonus = 0.50
+			uses = 1
+			category = CAT_3d
+		}
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = { #HEALTH AND SAFETY REFORMS
+	id = GER_shaking_up_the_system
+	icon = medicine
+
+	x = 4
+	y = 1
+	relative_position_id = GER_expand_mainstream_industry
+
+	cost = 3.72
+
+	prerequisite = { focus = GER_expand_mainstream_industry }
+
+	search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_EXPENDITURE }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_shaking_up_the_system"
+		add_stability = 0.05
+		newline = yes
+		custom_effect_tooltip = GER_change_public_budget
+		set_temp_variable = { GER_health_cost_change = -0.05 }
+		update_GER_healthcare_cost = yes
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = { #BIGGER PHARMA
+	id = GER_bigger_pharma
+	icon = pharma_drugs
+
+	x = 3
+	y = 1
+	relative_position_id = GER_shaking_up_the_system
+
+	cost = 4.5
+
+	prerequisite = { focus = GER_shaking_up_the_system }
+
+	available = {
+		has_completed_focus = GER_revive_the_german_workshop
+	}
+
+	search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_EXPENDITURE }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_bigger_pharma"
+		custom_effect_tooltip = GER_change_public_budget
+		set_temp_variable = { GER_health_cost_change = -0.015 }
+		update_GER_healthcare_cost = yes
+		newline = yes
+		SWI = {
+			add_opinion_modifier = {
+				target = ROOT
+				modifier = trade_positive
+			}
+		}
+		BEL = {
+			add_opinion_modifier = {
+				target = ROOT
+				modifier = trade_positive
+			}
+		}
+		FRA = {
+			add_opinion_modifier = {
+				target = ROOT
+				modifier = trade_positive
+			}
+		}
+		ITA = {
+			add_opinion_modifier = {
+				target = ROOT
+				modifier = trade_positive
+			}
+		}
+		USA = {
+			add_opinion_modifier = {
+				target = ROOT
+				modifier = trade_positive
+			}
+		}
+		newline = yes
+		set_temp_variable = { treasury_change = -10.00 }
+		modify_treasury_effect = yes
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_asian_persuasion
+	icon = asian_persuasion
+
+	x = -1
+	y = 1
+	relative_position_id = GER_bigger_pharma
+	cost = 5.9
+
+	prerequisite = { focus = GER_bigger_pharma }
+
+	mutually_exclusive = { focus = GER_more_pfizer_contracts }
+
+	search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_EXPENDITURE }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_asian_persuasion"
+		set_temp_variable = { percent_change = 2 }
+		set_temp_variable = { tag_index = CHI }
+		set_temp_variable = { influence_target = GER }
+		change_influence_percentage = yes
+		set_temp_variable = { percent_change = 2 }
+		set_temp_variable = { tag_index = GER }
+		set_temp_variable = { influence_target = CHI }
+		change_influence_percentage = yes
+		CHI = {
+			add_opinion_modifier = {
+				target = ROOT
+				modifier = great_trade_positive
+			}
+		}
+		newline = yes
+		custom_effect_tooltip = GER_change_public_budget
+		set_temp_variable = { GER_health_cost_change = -0.05 }
+		update_GER_healthcare_cost = yes
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_chinas_policy
+	icon = communist_china
+
+	x = -1
+	y = 2
+	relative_position_id = GER_bigger_pharma
+
+	cost = 8
+
+	prerequisite = { focus = GER_asian_persuasion }
+
+	search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_EXPENDITURE }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_chinas_policy"
+		swap_ideas = {
+			remove_idea = GER_idea_aging_population
+			add_idea = GER_idea_decreased_population_growth
+		}
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = { #MORE PFIZER CONTRACTS
+	id = GER_more_pfizer_contracts
+	icon = pfizer
+
+	x = 1
+	y = 1
+	relative_position_id = GER_bigger_pharma
+
+	cost = 2.3
+
+	prerequisite = { focus = GER_bigger_pharma }
+
+	mutually_exclusive = { focus = GER_asian_persuasion }
+
+	search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_EXPENDITURE }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_more_pfizer_contracts"
+		set_temp_variable = { percent_change = 2 }
+		change_domestic_influence_percentage = yes
+		add_political_power = 75
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = { #'STIFF COMPETITION'
+	id = GER_stiff_competition
+	icon = blue_pill
+
+	x = 0
+	y = 1
+	relative_position_id = GER_more_pfizer_contracts
+
+	cost = 8
+
+	prerequisite = { focus = GER_more_pfizer_contracts }
+
+	search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_EXPENDITURE }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_stiff_competition"
+		custom_effect_tooltip = GER_man_satisfaction_increase_tt
+		newline = yes
+		swap_ideas = {
+			remove_idea = GER_idea_aging_population
+			add_idea = GER_idea_increased_population_growth
+		}
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = { #MORE FUNDING FOR HEALTHCARE
+	id = GER_more_healthcare_funding
+	icon = money
+
+	x = -1
+	y = 1
+	relative_position_id = GER_shaking_up_the_system
+
+	cost = 5.15
+
+	prerequisite = { focus = GER_shaking_up_the_system }
+
+	search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_EXPENDITURE }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_more_healthcare_funding"
+		add_ideas = GER_idea_health_reforms
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = { #CONSTRUCT MORE HEALTHCARE CENTRES
+	id = GER_construct_more_healthcare_centres
+	icon = generic_hospital
+
+	x = -1
+	y = 1
+	relative_position_id = GER_more_healthcare_funding
+
+	cost = 5.15
+
+	prerequisite = { focus = GER_more_healthcare_funding }
+
+	available = {
+		custom_trigger_tooltip = {
+			tooltip = GER_30_treasury_TT
+			check_variable = { treasury > 30 }
+		}
+	}
+
+	select_effect = {
+		custom_effect_tooltip = GER_change_public_budget
+		set_temp_variable = { GER_health_cost_change = -0.1 }
+		update_GER_healthcare_cost = yes
+	}
+
+	search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_EXPENDITURE }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_construct_more_healthcare_centres"
+		custom_effect_tooltip = focus_select_effect_tt
+		effect_tooltip = {
+			custom_effect_tooltip = GER_change_public_budget
+			set_temp_variable = { GER_health_cost_change = -0.1 }
+			update_GER_healthcare_cost = yes
+		}
+		newline = yes
+		swap_ideas = {
+			remove_idea = GER_idea_health_reforms
+			add_idea = GER_idea_health_reforms2
+		}
+		set_temp_variable = { treasury_change = -30 }
+		modify_treasury_effect = yes
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = { #EXPAND laboratories
+	id = GER_expand_laboratories
+	icon = research3
+
+	x = 1
+	y = 1
+	relative_position_id = GER_more_healthcare_funding
+
+	cost = 3.72
+
+	prerequisite = { focus = GER_more_healthcare_funding }
+
+	search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_EXPENDITURE }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_expand_laboratories"
+		add_tech_bonus = {
+			name = CAT_genes
+			bonus = 0.10
+			uses = 2
+			category = CAT_genes
+		}
+		newline = yes
+		set_temp_variable = { treasury_change = -5.00 }
+		modify_treasury_effect = yes
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = { #A NUCLEAR GERMANY
+	id = GER_a_nuclear_germany
+	icon = nuclear_energy
+
+	x = 2
+	y = 1
+	relative_position_id = GER_alt_energy
+
+	cost = 4.5
+
+	prerequisite = { focus = GER_alt_energy }
+	mutually_exclusive = { focus = GER_a_greener_germany }
+
+	available = {
+		neutrality_neutral_green_not_in_power_or_coalition = yes
+		OR = {
+			has_idea = nuclear_energy
+			has_idea = nuclear_power_def
+			has_idea = nuclear_power_off
+		}
+		NOT = {
+			has_completed_focus = GER_move_from_nuclear_energy
+			has_completed_focus = GER_shutdown_plants
+			has_completed_focus = GER_halt_nuclear_expansion
+			has_completed_focus = GER_committed_to_green_power
+		}
+	}
+
+	search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_EXPENDITURE }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_a_nuclear_germany"
+		add_ideas = GER_idea_nuclear_expansion1
+		newline = yes
+		custom_effect_tooltip = GER_nuclear_path_TT
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = { #THE POWER OF THE ATOM
+	id = GER_the_power_of_the_atom
+	icon = nuclear_science
+
+	x = 0
+	y = 1
+	relative_position_id = GER_a_nuclear_germany
+
+	cost = 8.0
+
+	prerequisite = { focus = GER_a_nuclear_germany }
+
+	available = {
+		has_completed_focus = GER_the_glowing_one
+		neutrality_neutral_green_not_in_power_or_coalition = yes
+		OR = {
+			has_idea = nuclear_energy
+			has_idea = nuclear_power_def
+			has_idea = nuclear_power_off
+		}
+		NOT = {
+			has_completed_focus = GER_move_from_nuclear_energy
+			has_completed_focus = GER_shutdown_plants
+			has_completed_focus = GER_halt_nuclear_expansion
+		}
+	}
+
+	search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_EXPENDITURE }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_the_power_of_the_atom"
+		add_ideas = GER_idea_nuclear_power_country
+		swap_ideas = {
+			remove_idea = GER_idea_nuclear_expansion4
+			add_idea = GER_idea_nuclear_expansion5
+		}
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = { #A GREENER GERMANY
+	id = GER_a_greener_germany
+	icon = atomausstieg
+
+	x = -2
+	y = 1
+	relative_position_id = GER_alt_energy
+
+	cost = 2.3
+
+	prerequisite = { focus = GER_alt_energy }
+	mutually_exclusive = { focus = GER_a_nuclear_germany }
+
+	available = {
+		neutrality_neutral_green_in_power_or_coalition = yes
+		NOT = {
+			has_completed_focus = GER_nuclear_lifeline
+			has_idea = nuclear_energy
+		}
+	}
+
+	search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_RENEWABLE_ENERGY_INFRASTRUCTURE }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_a_greener_germany"
+		add_stability = 0.05
+		set_temp_variable = { party_popularity_increase = 0.02 }
+		set_party_index_to_ruling_party = yes
+		add_relative_party_popularity = yes
+		newline = yes
+		custom_effect_tooltip = GER_non_nuclear_path_TT
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = { #BEGIN RENEWABLE ENERGY PROJECTS
+	id = GER_renewable_energy_projects
+	icon = green_projects
+
+	x = -6
+	y = 1
+	relative_position_id = GER_alt_energy
+
+	cost = 2.3
+
+	prerequisite = { focus = GER_alt_energy }
+
+	search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_RENEWABLE_ENERGY_INFRASTRUCTURE }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_renewable_energy_projects"
+		add_stability = 0.05
+		add_tech_bonus = {
+			name = CAT_3d
+			bonus = 0.10
+			uses = 1
+			category = CAT_3d
+		}
+
+		add_tech_bonus = {
+			name = CAT_construction_tech
+			bonus = 0.10
+			uses = 1
+			category = CAT_construction_tech
+		}
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = { #BIOMASS PLANTS
+	id = GER_biomass_plants
+	icon = green_biomass_plant
+
+	x = -2
+	y = 1
+	relative_position_id = GER_renewable_energy_projects
+
+	cost = 5.9
+
+	prerequisite = { focus = GER_renewable_energy_projects }
+
+	available = {
+		38 = {
+			is_owned_and_controlled_by = GER
+		}
+	}
+
+	bypass = {
+		NOT = {
+			38 = {
+				is_owned_and_controlled_by = GER
+			}
+		}
+		has_civil_war = no
+	}
+
+	search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_RENEWABLE_ENERGY_INFRASTRUCTURE }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_biomass_plants"
+		38 = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = synthetic_refinery
+				level = 1
+				instant_build = yes
+			}
+		}
+		newline = yes
+		set_temp_variable = { treasury_change = -9.00 }
+		modify_treasury_effect = yes
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = { #WIND POWER
+	id = GER_wind_power
+	icon = windmills
+
+	x = 2
+	y = 1
+	relative_position_id = GER_renewable_energy_projects
+
+	cost = 5.9
+
+	prerequisite = { focus = GER_renewable_energy_projects }
+
+	available = {
+		972 = {
+			is_owned_and_controlled_by = GER
+		}
+		37 = {
+			is_owned_and_controlled_by = GER
+		}
+	}
+
+	bypass = {
+		NOT = {
+			OR = {
+				972 = {
+					is_owned_and_controlled_by = GER
+				}
+				37 = {
+					is_owned_and_controlled_by = GER
+				}
+			}
+		}
+		has_civil_war = no
+	}
+
+	search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_RENEWABLE_ENERGY_INFRASTRUCTURE }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_wind_power"
+		972 = {
+			add_dynamic_modifier = { modifier = GER_wind_farms }
+		}
+		37 = {
+			add_dynamic_modifier = { modifier = GER_wind_farms }
+		}
+		newline = yes
+		972 = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = synthetic_refinery
+				level = 1
+				instant_build = yes
+			}
+		}
+		37 = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = synthetic_refinery
+				level = 1
+				instant_build = yes
+			}
+		}
+		newline = yes
+		set_temp_variable = { treasury_change = -18.00 }
+		modify_treasury_effect = yes
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = { #SOLAR FARMS
+	id = GER_large_solar_farms
+	icon = generic_solar
+
+	x = 0
+	y = 1
+	relative_position_id = GER_renewable_energy_projects
+	cost = 5.9
+
+	prerequisite = {
+		focus = GER_renewable_energy_projects
+	}
+
+	available = {
+		41 = {
+			is_owned_and_controlled_by = GER
+		}
+		42 = {
+			is_owned_and_controlled_by = GER
+		}
+		964 = {
+			is_owned_and_controlled_by = GER
+		}
+	}
+
+	bypass = {
+		NOT = {
+			OR = {
+				41 = {
+					is_owned_and_controlled_by = GER
+				}
+				42 = {
+					is_owned_and_controlled_by = GER
+				}
+				964 = {
+					is_owned_and_controlled_by = GER
+				}
+			}
+		}
+		has_civil_war = no
+	}
+
+	search_filters = { FOCUS_FILTER_RENEWABLE_ENERGY_INFRASTRUCTURE }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_large_solar_farms"
+		41 = {
+			add_dynamic_modifier = { modifier = GER_solar_farms }
+		}
+		42 = {
+			add_dynamic_modifier = { modifier = GER_solar_farms }
+		}
+		964 = {
+			add_dynamic_modifier = { modifier = GER_solar_farms }
+		}
+		newline = yes
+		41 = {
+			add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+				type = synthetic_refinery
+				level = 1
+				instant_build = yes
+			}
+		}
+		42 = {
+			add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+				type = synthetic_refinery
+				level = 1
+				instant_build = yes
+			}
+		}
+		964 = {
+			add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+				type = synthetic_refinery
+				level = 1
+				instant_build = yes
+			}
+		}
+		newline = yes
+		set_temp_variable = { treasury_change = -25.50 }
+		modify_treasury_effect = yes
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = { #COMMITED TO GREEN POWER
+	id = GER_committed_to_green_power
+	icon = appease_greens
+
+	x = 1
+	y = 1
+	relative_position_id = GER_biomass_plants
+
+	cost = 2.3
+
+	prerequisite = { focus = GER_biomass_plants }
+	prerequisite = { focus = GER_large_solar_farms }
+	prerequisite = { focus = GER_wind_power }
+
+	available = {
+		has_completed_focus = GER_a_greener_germany
+		has_completed_focus = GER_complete_phase_one
+		neutrality_neutral_green_in_power_or_coalition = yes
+		NOT = {
+			has_completed_focus = GER_nuclear_lifeline
+			has_idea = nuclear_energy
+		}
+	}
+
+	search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_RENEWABLE_ENERGY_INFRASTRUCTURE }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_committed_to_green_power"
+		add_stability = 0.05
+		set_temp_variable = { party_popularity_increase = 0.02 }
+		set_party_index_to_ruling_party = yes
+		add_relative_party_popularity = yes
+		newline = yes
+		custom_effect_tooltip = GER_non_nuclear_path_TT
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = { #MORE BIOMASS PLANTS
+	id = GER_more_biomass_plants
+	icon = green_biomass_plant
+
+	x = -2
+	y = 1
+	relative_position_id = GER_committed_to_green_power
+
+	cost = 5.9
+
+	prerequisite = { focus = GER_committed_to_green_power }
+	prerequisite = { focus = GER_complete_phase_one }
+
+	available = {
+		neutrality_neutral_green_in_power_or_coalition = yes
+		NOT = {
+			has_completed_focus = GER_nuclear_lifeline
+			has_idea = nuclear_energy
+		}
+		38 = {
+			is_owned_and_controlled_by = GER
+		}
+	}
+
+	bypass = {
+		NOT = {
+			38 = {
+				is_owned_and_controlled_by = GER
+			}
+		}
+		has_civil_war = no
+	}
+
+	search_filters = { FOCUS_FILTER_RENEWABLE_ENERGY_INFRASTRUCTURE }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_more_biomass_plants"
+		38 = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = synthetic_refinery
+				level = 1
+				instant_build = yes
+			}
+		}
+		newline = yes
+		set_temp_variable = { treasury_change = -9.00 }
+		modify_treasury_effect = yes
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = { #COMPLETE PHASE 1
+	id = GER_complete_phase_one
+	icon = factory_planning
+
+	x = 1
+	y = 1
+	relative_position_id = GER_large_solar_farms
+
+	cost = 6.6
+
+	prerequisite = { focus = GER_wind_power }
+	prerequisite = { focus = GER_large_solar_farms }
+	prerequisite = { focus = GER_biomass_plants }
+
+	search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_RENEWABLE_ENERGY_INFRASTRUCTURE }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_complete_phase_one"
+		add_ideas = GER_idea_renewable_energy_projects_phase_one
+		newline = yes
+		set_temp_variable = { treasury_change = -5 }
+		modify_treasury_effect = yes
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = { #NATIONAL SOLAR ENERGY SCHEME
+	id = GER_national_solar_energy_scheme
+	icon = generic_solar
+
+	x = 0
+	y = 1
+	relative_position_id = GER_committed_to_green_power
+
+	cost = 5.9
+
+	prerequisite = { focus = GER_committed_to_green_power }
+	prerequisite = { focus = GER_complete_phase_one }
+
+	search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_RENEWABLE_ENERGY_INFRASTRUCTURE }
+
+	available = {
+		neutrality_neutral_green_in_power_or_coalition = yes
+		NOT = {
+			has_completed_focus = GER_nuclear_lifeline
+			has_idea = nuclear_energy
+		}
+		39 = {
+			is_owned_and_controlled_by = GER
+		}
+		38 = {
+			is_owned_and_controlled_by = GER
+		}
+		37 = {
+			is_owned_and_controlled_by = GER
+		}
+		1080 = {
+			is_owned_and_controlled_by = GER
+		}
+	}
+	bypass = {
+		NOT = {
+			OR = {
+				39 = {
+					is_owned_and_controlled_by = GER
+				}
+				38 = {
+					is_owned_and_controlled_by = GER
+				}
+				37 = {
+					is_owned_and_controlled_by = GER
+				}
+				1080 = {
+					is_owned_and_controlled_by = GER
+				}
+			}
+		}
+		has_civil_war = no
+	}
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_national_solar_energy_scheme"
+		39 = {
+			add_dynamic_modifier = { modifier = GER_solar_panels }
+		}
+		38 = {
+			add_dynamic_modifier = { modifier = GER_solar_panels }
+		}
+		37 = {
+			add_dynamic_modifier = { modifier = GER_solar_panels }
+		}
+		1080 = {
+			add_dynamic_modifier = { modifier = GER_solar_panels }
+		}
+		newline = yes
+		set_temp_variable = { treasury_change = -6.00 }
+		modify_treasury_effect = yes
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = { #COMPLETE RENEWABLE ENERGY PROJECTS
+	id = GER_complete_renewable_energy_projects
+	icon = tree_focus
+
+	x = 0
+	y = 1
+	relative_position_id = GER_national_solar_energy_scheme
+
+	cost = 4.5
+
+	prerequisite = { focus = GER_more_biomass_plants }
+	prerequisite = { focus = GER_national_solar_energy_scheme }
+	prerequisite = { focus = GER_offshore_windfarms }
+
+	available = {
+		neutrality_neutral_green_in_power_or_coalition = yes
+		NOT = {
+			has_completed_focus = GER_nuclear_lifeline
+			has_idea = nuclear_energy
+		}
+	}
+
+	search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_RENEWABLE_ENERGY_INFRASTRUCTURE }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_complete_renewable_energy_projects"
+		swap_ideas = {
+			remove_idea = GER_idea_renewable_energy_projects_phase_one
+			add_idea = GER_idea_renewable_energy_projects_complete
+		}
+		set_temp_variable = { treasury_change = -14.23 }
+		modify_treasury_effect = yes
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = { #CARBON NEUTRAL
+	id = GER_carbon_neutral
+	icon = carbon_neutral
+
+	x = 0
+	y = 1
+	relative_position_id = GER_a_greener_germany
+
+	cost = 8
+
+	prerequisite = { focus = GER_a_greener_germany }
+
+	available = {
+		has_completed_focus = GER_complete_renewable_energy_projects
+		NOT = {
+			has_completed_focus = GER_nuclear_lifeline
+			#has_idea = nuclear_energy
+		}
+	}
+
+	search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_RENEWABLE_ENERGY_INFRASTRUCTURE }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_carbon_neutral"
+		if = {
+			limit = { has_idea = nuclear_energy }
+			swap_ideas = { remove_idea = nuclear_energy add_idea = non_nuclear_power }
+		}
+		else_if = {
+			limit = { has_idea = nuclear_power_def }
+			swap_ideas = { remove_idea = nuclear_power_def add_idea = non_nuclear_power }
+		}
+		else_if = {
+			limit = { has_idea = nuclear_power_off }
+			swap_ideas = { remove_idea = nuclear_power_off add_idea = non_nuclear_power }
+		}
+		swap_ideas = {
+			remove_idea = GER_idea_renewable_energy_projects_complete
+			add_idea = GER_idea_carbon_neutral
+		}
+		set_temp_variable = { party_popularity_increase = 0.05 }
+		set_party_index_to_ruling_party = yes
+		add_relative_party_popularity = yes
+		set_temp_variable = { temp_opinion = 10 }
+		change_industrial_conglomerates_opinion = yes
+		set_temp_variable = { temp_opinion = 10 }
+		change_small_medium_business_owners_opinion = yes
+		set_temp_variable = { temp_opinion = 10 }
+		change_labour_unions_opinion = yes
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = { #EXPAND URANIUM MINING
+	id = GER_expand_uranium_mining
+	icon = uranium_processing
+
+	x = 5
+	y = 1
+	relative_position_id = GER_a_nuclear_germany
+
+	cost = 4.5
+
+	prerequisite = { focus = GER_a_nuclear_germany }
+
+	available = {
+		neutrality_neutral_green_not_in_power_or_coalition = yes
+		OR = {
+			has_idea = nuclear_energy
+			has_idea = nuclear_power_def
+			has_idea = nuclear_power_off
+		}
+		NOT = {
+			has_completed_focus = GER_move_from_nuclear_energy
+			has_completed_focus = GER_shutdown_plants
+			has_completed_focus = GER_halt_nuclear_expansion
+		}
+	}
+
+	search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_RENEWABLE_ENERGY_INFRASTRUCTURE }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_expand_uranium_mining"
+		swap_ideas = {
+			remove_idea = GER_idea_nuclear_expansion1
+			add_idea = GER_idea_nuclear_expansion2
+		}
+		random_core_state = {
+			add_resource = {
+				type = chromium
+				amount = 4
+			}
+		}
+		set_temp_variable = { treasury_change = -5.50 }
+		modify_treasury_effect = yes
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = { #REDUCE COAL CONSUMPTION
+	id = GER_less_coal_more_nuclear
+	icon = less_coal
+
+	x = 2
+	y = 1
+	relative_position_id = GER_a_nuclear_germany
+
+	cost = 2.3
+
+	prerequisite = { focus = GER_a_nuclear_germany }
+
+	available = {
+		neutrality_neutral_green_not_in_power_or_coalition = yes
+		OR = {
+			has_idea = nuclear_energy
+			has_idea = nuclear_power_def
+			has_idea = nuclear_power_off
+		}
+		NOT = {
+			has_completed_focus = GER_move_from_nuclear_energy
+			has_completed_focus = GER_shutdown_plants
+			has_completed_focus = GER_halt_nuclear_expansion
+		}
+	}
+
+	search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_RENEWABLE_ENERGY_INFRASTRUCTURE }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_less_coal_more_nuclear"
+		add_tech_bonus = {
+			name = CAT_construction_tech
+			bonus = 0.15
+			uses = 1
+			category = CAT_nuclear_reactors
+		}
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = { #REVIVE GREIFSWALD POWERPLANT
+	id = GER_revive_greifswald
+	icon = Kernkraftwerk_Nord_Greifswald
+
+	x = 0
+	y = 1
+	relative_position_id = GER_less_coal_more_nuclear
+
+	cost = 5.15
+
+	prerequisite = { focus = GER_less_coal_more_nuclear }
+
+	available = {
+		has_stability > 0.60
+		has_completed_focus = GER_expand_east
+		539 = {
+			is_owned_and_controlled_by = GER
+		}
+		neutrality_neutral_green_not_in_power_or_coalition = yes
+		OR = {
+			has_idea = nuclear_energy
+			has_idea = nuclear_power_def
+			has_idea = nuclear_power_off
+		}
+		NOT = {
+			has_completed_focus = GER_move_from_nuclear_energy
+			has_completed_focus = GER_shutdown_plants
+			has_completed_focus = GER_halt_nuclear_expansion
+		}
+	}
+
+	bypass = {
+		NOT = {
+			539 = {
+				is_owned_and_controlled_by = GER
+			}
+		}
+		has_civil_war = no
+	}
+
+	search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_RENEWABLE_ENERGY_INFRASTRUCTURE }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_revive_greifswald"
+		539 = {
+			add_building_construction = {
+				type = nuclear_reactor
+				level = 1
+				instant_build = yes
+			}
+		}
+		newline = yes
+		set_temp_variable = { treasury_change = -12.00 }
+		modify_treasury_effect = yes
+
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = { #ENRICHMENT FACILITIES
+	id = GER_enrichment_facilities
+	icon = superconductors
+
+	x = 1
+	y = 2
+	relative_position_id = GER_less_coal_more_nuclear
+
+	cost = 5.15
+
+	prerequisite = { focus = GER_upgrade_nuclear_fuel_processing }
+	prerequisite = { focus = GER_revive_greifswald }
+	prerequisite = { focus = GER_nuclear_waste_recycling }
+
+	available = {
+		neutrality_neutral_green_not_in_power_or_coalition = yes
+		OR = {
+			has_idea = nuclear_energy
+			has_idea = nuclear_power_def
+			has_idea = nuclear_power_off
+		}
+		NOT = {
+			has_completed_focus = GER_move_from_nuclear_energy
+			has_completed_focus = GER_shutdown_plants
+			has_completed_focus = GER_halt_nuclear_expansion
+		}
+	}
+
+	search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_RENEWABLE_ENERGY_INFRASTRUCTURE }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_enrichment_facilities"
+		set_temp_variable = {
+			temp_change = 2
+		}
+		build_enrichment_facilities_effect = yes
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = { #UPGRADE NUCLEAR FUEL PROCESSING
+	id = GER_upgrade_nuclear_fuel_processing
+	icon = power_plant
+
+	x = -1
+	y = 1
+	relative_position_id = GER_expand_uranium_mining
+
+	cost = 4.5
+
+	prerequisite = {
+		focus = GER_expand_uranium_mining
+		focus = GER_less_coal_more_nuclear
+	}
+
+	available = {
+		neutrality_neutral_green_not_in_power_or_coalition = yes
+		OR = {
+			has_idea = nuclear_energy
+			has_idea = nuclear_power_def
+			has_idea = nuclear_power_off
+		}
+		NOT = {
+			has_completed_focus = GER_move_from_nuclear_energy
+			has_completed_focus = GER_shutdown_plants
+			has_completed_focus = GER_halt_nuclear_expansion
+		}
+	}
+
+	search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_RENEWABLE_ENERGY_INFRASTRUCTURE }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_upgrade_nuclear_fuel_processing"
+		add_tech_bonus = {
+			name = CAT_nuclear_reactors
+			bonus = 0.15
+			uses = 2
+			category = CAT_nuclear_reactors
+		}
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = { #IMPROVED NUCLEAR WASTE RECYCLING
+	id = GER_nuclear_waste_recycling
+	icon = recycle_waste
+
+	x = 1
+	y = 1
+	relative_position_id = GER_expand_uranium_mining
+
+	cost = 5.9
+
+	prerequisite = {
+		focus = GER_expand_uranium_mining
+		focus = GER_less_coal_more_nuclear
+	}
+
+	available = {
+		neutrality_neutral_green_not_in_power_or_coalition = yes
+		OR = {
+			has_idea = nuclear_energy
+			has_idea = nuclear_power_def
+			has_idea = nuclear_power_off
+		}
+		NOT = {
+			has_completed_focus = GER_move_from_nuclear_energy
+			has_completed_focus = GER_shutdown_plants
+			has_completed_focus = GER_halt_nuclear_expansion
+		}
+	}
+
+	search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_RENEWABLE_ENERGY_INFRASTRUCTURE }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_nuclear_waste_recycling"
+		swap_ideas = {
+			remove_idea = GER_idea_nuclear_expansion2
+			add_idea = GER_idea_nuclear_expansion3
+		}
+		newline = yes
+		set_temp_variable = { party_popularity_increase = 0.02 }
+		set_party_index_to_ruling_party = yes
+		add_relative_party_popularity = yes
+		newline = yes
+		set_temp_variable = { treasury_change = -4.00 }
+		modify_treasury_effect = yes
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = { #'THE GLOWING ONE'
+	id = GER_the_glowing_one
+	icon = glowing_vault_boy
+
+	x = 1
+	y = 1
+	relative_position_id = GER_upgrade_nuclear_fuel_processing
+
+	cost = 6.6
+
+	prerequisite = { focus = GER_upgrade_nuclear_fuel_processing }
+	prerequisite = { focus = GER_nuclear_waste_recycling }
+
+	available = {
+		has_political_power > 150
+		OR = {
+			AND = {
+				has_idea = edu_04
+			}
+			AND = {
+				has_idea = edu_05
+			}
+		}
+		has_tech = reactor4
+		neutrality_neutral_green_not_in_power_or_coalition = yes
+		OR = {
+			has_idea = nuclear_energy
+			has_idea = nuclear_power_def
+			has_idea = nuclear_power_off
+		}
+		NOT = {
+			has_completed_focus = GER_move_from_nuclear_energy
+			has_completed_focus = GER_shutdown_plants
+			has_completed_focus = GER_halt_nuclear_expansion
+		}
+	}
+
+	continue_if_invalid = yes
+
+	select_effect = {
+		add_political_power = -150
+	}
+
+	search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_RENEWABLE_ENERGY_INFRASTRUCTURE }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_the_glowing_one"
+		custom_effect_tooltip =  focus_select_effect_tt
+		effect_tooltip = {
+			add_political_power = -150
+		}
+		newline = yes
+		swap_ideas = {
+			remove_idea = GER_idea_nuclear_expansion3
+			add_idea = GER_idea_nuclear_expansion4
+		}
+		random_core_state = {
+			add_resource = {
+				type = chromium
+				amount = 10
+			}
+		}
+		set_temp_variable = { treasury_change = -16.00 }
+		modify_treasury_effect = yes
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = { #EXPAND THE NATIONAL GRID
+	id = GER_national_grid
+	icon = national_grid
+
+	x = 0
+	y = 3
+	relative_position_id = GER_alt_energy
+
+	cost = 5.15
+
+	prerequisite = {
+		focus = GER_carbon_neutral
+		focus = GER_the_power_of_the_atom
+	}
+
+	available = {
+		has_tech = utility_scale_battery_storage
+	}
+
+	search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_RENEWABLE_ENERGY_INFRASTRUCTURE }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_national_grid"
+		add_tech_bonus = {
+			name = CAT_construction_tech
+			bonus = 0.15
+			uses = 1
+			category = CAT_construction_tech
+		}
+		set_temp_variable = { temp_change = 1 }
+		build_battery_park_effect = yes
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = { #ACQUIRE EnBW ENERGY
+	id = GER_acquire_enbw_energy
+	icon = enbw_energy
+
+	x = -2
+	y = 1
+	relative_position_id = GER_national_grid
+
+	cost = 2.3
+
+	prerequisite = { focus = GER_national_grid }
+
+	available = {
+		41 = {
+			is_owned_and_controlled_by = GER
+		}
+		if = { limit = { has_idea = industrial_conglomerates }
+			custom_trigger_tooltip = {
+				tooltip = GER_industrial_conglomerates_slightly_positive_TT
+				check_variable = { industrial_conglomerates_opinion > 49 }
+			}
+		}
+		has_political_power > 20
+	}
+
+	continue_if_invalid = yes
+
+	select_effect = {
+		add_political_power = -20
+	}
+
+	bypass = {
+		NOT = {
+			41 = {
+				is_owned_and_controlled_by = GER
+			}
+		}
+		has_civil_war = no
+	}
+
+	search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_RENEWABLE_ENERGY_INFRASTRUCTURE }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_acquire_enbw_energy"
+		custom_effect_tooltip =  focus_select_effect_tt
+		effect_tooltip = {
+			add_political_power = -20
+		}
+		newline = yes
+		41 = {
+			add_building_construction = {
+				type = offices
+				level = 1
+				instant_build = yes
+			}
+			add_extra_state_shared_building_slots = 1
+		}
+		newline = yes
+		set_temp_variable = { treasury_change = -12.00 }
+		modify_treasury_effect = yes
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = { #ACQUIRE RWE ENERGY
+	id = GER_acquire_rwe_energy
+	icon = rwe_energy
+
+	x = 2
+	y = 1
+	relative_position_id = GER_national_grid
+
+	prerequisite = { focus = GER_national_grid }
+
+	cost = 2.3
+
+	available = {
+		37 = {
+			is_owned_and_controlled_by = GER
+		}
+		if = { limit = { has_idea = industrial_conglomerates }
+			custom_trigger_tooltip = {
+				tooltip = GER_industrial_conglomerates_slightly_positive_TT
+				check_variable = { industrial_conglomerates_opinion > 49 }
+			}
+		}
+		has_political_power > 20
+	}
+
+	bypass = {
+		NOT = {
+			37 = {
+				is_owned_and_controlled_by = GER
+			}
+		}
+		has_civil_war = no
+	}
+
+	continue_if_invalid = yes
+
+	select_effect = {
+		add_political_power = -20
+	}
+
+
+	search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_RENEWABLE_ENERGY_INFRASTRUCTURE }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_acquire_rwe_energy"
+		custom_effect_tooltip =  focus_select_effect_tt
+		effect_tooltip = {
+			add_political_power = -20
+		}
+		newline = yes
+		37 = {
+			add_building_construction = {
+				type = offices
+				level = 1
+				instant_build = yes
+			}
+			add_extra_state_shared_building_slots = 1
+		}
+		newline = yes
+		set_temp_variable = { treasury_change = -12.00 }
+		modify_treasury_effect = yes
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = { #ACQUIRE E.ON ENERGY
+	id = GER_acquire_eon_energy
+	icon = eon_logo
+
+	x = 0
+	y = 1
+	relative_position_id = GER_national_grid
+
+	cost = 2.3
+
+	prerequisite = { focus = GER_national_grid }
+
+	available = {
+		43 = {
+			is_owned_and_controlled_by = GER
+		}
+		if = { limit = { has_idea = industrial_conglomerates }
+			custom_trigger_tooltip = {
+				tooltip = GER_industrial_conglomerates_slightly_positive_TT
+				check_variable = { industrial_conglomerates_opinion > 49 }
+			}
+		}
+		has_political_power > 20
+	}
+
+	continue_if_invalid = yes
+
+	select_effect = {
+		add_political_power = -20
+	}
+
+	bypass = {
+		NOT = {
+			43 = {
+				is_owned_and_controlled_by = GER
+			}
+		}
+		has_civil_war = no
+	}
+
+	search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_RENEWABLE_ENERGY_INFRASTRUCTURE }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_acquire_eon_energy"
+		custom_effect_tooltip =  focus_select_effect_tt
+		effect_tooltip = {
+			add_political_power = -20
+		}
+		newline = yes
+		43 = {
+			add_building_construction = {
+				type = offices
+				level = 1
+				instant_build = yes
+			}
+			add_extra_state_shared_building_slots = 1
+		}
+		newline = yes
+		set_temp_variable = { treasury_change = -12.00 }
+		modify_treasury_effect = yes
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = { #NATIONALISE GERMAN ENERGY COMPANIES
+	id = GER_nationalise_german_energy_companies
+	icon = nationalization
+
+	x = 0
+	y = 2
+	relative_position_id = GER_national_grid
+
+	cost = 6.6
+
+	search_filters = { FOCUS_FILTER_ECONOMY FOCUS_FILTER_RENEWABLE_ENERGY_INFRASTRUCTURE }
+
+	prerequisite = { focus = GER_acquire_rwe_energy }
+	prerequisite = { focus = GER_acquire_eon_energy }
+	prerequisite = { focus = GER_acquire_enbw_energy }
+
+	available = {
+		if = { limit = { has_idea = industrial_conglomerates }
+			custom_trigger_tooltip = {
+				tooltip = GER_industrial_conglomerates_slightly_positive_TT
+				check_variable = { industrial_conglomerates_opinion > 49 }
+			}
+		}
+		has_political_power > 500
+	}
+
+	continue_if_invalid = yes
+
+	select_effect = {
+		add_political_power = -500
+	}
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_nationalise_german_energy_companies"
+		custom_effect_tooltip =  focus_select_effect_tt
+		effect_tooltip = {
+			add_political_power = -500
+		}
+		newline = yes
+		add_ideas = GER_idea_nationalised_energy_companies
+		newline = yes
+		if = {
+			limit = { has_completed_focus = GER_complete_renewable_energy_projects }
+			set_temp_variable = { treasury_change = -12.00 }
+			modify_treasury_effect = yes
+		}
+		else = {
+			set_temp_variable = { treasury_change = -15.00 }
+			modify_treasury_effect = yes
+		}
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = { #OFFSHORE WINDFARMS
+	id = GER_offshore_windfarms
+	icon = windmills
+
+	x = 2
+	y = 1
+	relative_position_id = GER_committed_to_green_power
+
+	cost = 5.9
+
+	prerequisite = { focus = GER_committed_to_green_power }
+	prerequisite = { focus = GER_complete_phase_one }
+
+	available = {
+		neutrality_neutral_green_in_power_or_coalition = yes
+		has_tech = advanced_renewables
+		NOT = {
+			has_completed_focus = GER_nuclear_lifeline
+			has_idea = nuclear_energy
+		}
+		38 = {
+			is_owned_and_controlled_by = GER
+		}
+		539 = {
+			is_owned_and_controlled_by = GER
+		}
+	}
+
+	bypass = {
+		NOT = {
+			OR = {
+				38 = {
+					is_owned_and_controlled_by = GER
+				}
+				539 = {
+					is_owned_and_controlled_by = GER
+				}
+			}
+		}
+		has_civil_war = no
+	}
+
+	search_filters = { FOCUS_FILTER_RENEWABLE_ENERGY_INFRASTRUCTURE }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_offshore_windfarms"
+		38 = {
+			add_dynamic_modifier = { modifier = GER_offshore_wind_farms }
+		}
+		539 = {
+			add_dynamic_modifier = { modifier = GER_offshore_wind_farms }
+		}
+		newline = yes
+		set_temp_variable = { treasury_change = -14.00 }
+		modify_treasury_effect = yes
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_unemployment_crisis
+	icon = RUS_State_Construction
+
+	x = 32
+	y = 1
+	relative_position_id = GER_deutschland_industrie
+
+	cost = 5
+
+	prerequisite = { focus = GER_deutschland_industrie }
+
+	search_filters = { FOCUS_FILTER_ECONOMY }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_unemployment_crisis"
+		add_stability = 0.02
+		two_random_industrial_complex = yes
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_control_over_the_market
+	icon = control_judiciary
+
+	x = -4
+	y = 1
+	relative_position_id = GER_unemployment_crisis
+
+	cost = 5.2
+
+	prerequisite = { focus = GER_unemployment_crisis }
+
+	mutually_exclusive = {
+		focus = GER_free_market_approach
+	}
+
+	search_filters = { FOCUS_FILTER_ECONOMY }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_control_over_the_market"
+		decrease_exports = yes
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_prop_up_tourists
+	icon = Tourism_is_our_oil
+
+	x = 2
+	y = 1
+	relative_position_id = GER_control_over_the_market
+	cost = 4.5
+	search_filters = { FOCUS_FILTER_ECONOMY }
+	prerequisite = { focus = GER_control_over_the_market }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_prop_up_tourists"
+		swap_ideas = {
+			remove_idea = GER_idea_unemployment_crisis
+			add_idea = GER_idea_unemployment_crisis2
+		}
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_tourism_in_bayern
+	icon = bavaria_map
+
+	x = 1
+	y = 1
+	relative_position_id = GER_prop_up_tourists
+
+	cost = 4.5
+
+	prerequisite = { focus = GER_prop_up_tourists }
+
+	available = {
+		964 = {
+			is_owned_and_controlled_by = GER
+		}
+	}
+
+	bypass = {
+		NOT = {
+			964 = {
+				is_owned_and_controlled_by = GER
+			}
+		}
+		has_civil_war = no
+	}
+
+	search_filters = { FOCUS_FILTER_ECONOMY }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_tourism_in_bayern"
+		964 = {
+			add_building_construction = {
+				type = infrastructure
+				level = 1
+			}
+		}
+		newline = yes
+		custom_effect_tooltip = GER_bavarian_nationalism_decrease_1
+		add_to_variable = { GER_bavarian_nationalism_var = -1 }
+		set_temp_variable = { treasury_change = -4.00 }
+		modify_treasury_effect = yes
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_tourism_in_hamburg
+	icon = family
+
+	x = 1
+	y = 2
+	relative_position_id = GER_prop_up_tourists
+
+	cost = 4.5
+
+	prerequisite = { focus = GER_tourism_in_bayern }
+
+	available = {
+		1080 = {
+			is_owned_and_controlled_by = GER
+		}
+	}
+
+	bypass = {
+		NOT = {
+			1080 = {
+				is_owned_and_controlled_by = GER
+			}
+		}
+		has_civil_war = no
+	}
+
+	search_filters = { FOCUS_FILTER_ECONOMY }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_tourism_in_hamburg"
+		1080 = {
+			add_building_construction = {
+				type = infrastructure
+				level = 1
+			}
+		}
+		1080 = {
+			add_building_construction = {
+				type = internet_station
+				level = 1
+			}
+		}
+		newline = yes
+		set_temp_variable = { treasury_change = -5.50 }
+		modify_treasury_effect = yes
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_expand_visa_acceptance
+	icon = refuges_welcome
+
+	x = -1
+	y = 1
+	relative_position_id = GER_prop_up_tourists
+
+	cost = 2.3
+
+	prerequisite = { focus = GER_prop_up_tourists }
+
+	search_filters = { FOCUS_FILTER_ECONOMY }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_expand_visa_acceptance"
+		country_event = {
+			id = germany.19
+		}
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_more_hotels
+	icon = Generic_Loadsamoney
+
+	x = -1
+	y = 2
+	relative_position_id = GER_prop_up_tourists
+
+	cost = 4.5
+
+	prerequisite = { focus = GER_expand_visa_acceptance }
+
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ECONOMY }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_more_hotels"
+		add_ideas = GER_idea_hotels
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_an_active_germany
+	icon = neutrality
+
+	x = 0
+	y = 4
+	relative_position_id = GER_control_over_the_market
+
+	cost = 8
+
+	prerequisite = { focus = GER_more_hotels }
+	prerequisite = { focus = GER_federal_employment_agency }
+	prerequisite = { focus = GER_unions_compromise }
+	prerequisite = { focus = GER_tourism_in_hamburg }
+
+	search_filters = { FOCUS_FILTER_ECONOMY }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_an_active_germany"
+		remove_ideas = GER_idea_unemployment_crisis2
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_manage_workers
+	icon = Focus_Socialist_Worker
+
+	x = -2
+	y = 1
+	relative_position_id = GER_control_over_the_market
+
+	cost = 5.15
+
+	prerequisite = { focus = GER_control_over_the_market }
+
+	search_filters = { FOCUS_FILTER_ECONOMY }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_manage_workers"
+		custom_effect_tooltip = GER_change_public_budget
+		set_temp_variable = { GER_welfare_cost_change = -0.01 }
+		update_GER_welfare_cost = yes
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_stabilize_government_income
+	icon = balance_buget
+
+	x = -1
+	y = 1
+	relative_position_id = GER_manage_workers
+
+	cost = 5.9
+
+	prerequisite = { focus = GER_manage_workers }
+
+	search_filters = { FOCUS_FILTER_ECONOMY }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_stabilize_government_income"
+		increase_centralization = yes
+		newline = yes
+		custom_effect_tooltip = GER_change_public_budget
+		set_temp_variable = { GER_interest_cost_change = 0.001 }
+		update_GER_interest_cost = yes
+		if = {
+			limit = {
+				has_idea = bureau_04
+			}
+			custom_effect_tooltip = GER_change_public_budget
+			set_temp_variable = { GER_centralization_cost_change = -0.03 }
+			update_GER_centralization_cost = yes
+		}
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_unions_compromise
+	icon = labor_unions
+
+	x = -1
+	y = 2
+	relative_position_id = GER_manage_workers
+
+	cost = 5.15
+
+	prerequisite = { focus = GER_stabilize_government_income }
+
+	search_filters = { FOCUS_FILTER_ECONOMY }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_unions_compromise"
+		set_temp_variable = { temp_opinion = 5 }
+		change_labour_unions_opinion = yes
+		add_stability = 0.03
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_increase_government_jobs
+	icon = focus_generic_improve_the_administration
+
+	x = 1
+	y = 1
+	relative_position_id = GER_manage_workers
+
+	cost = 4.5
+
+	prerequisite = { focus = GER_manage_workers }
+
+	search_filters = { FOCUS_FILTER_ECONOMY }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_increase_government_jobs"
+		increase_policing_budget = yes
+		block_police_decrease = yes
+		if = {
+			limit = {
+				has_idea = police_05
+			}
+			custom_effect_tooltip = GER_change_public_budget
+			set_temp_variable = { GER_police_cost_change = -0.03 }
+			update_GER_police_cost = yes
+		}
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_federal_employment_agency
+	icon = government_beu
+
+	x = 1
+	y = 2
+	relative_position_id = GER_manage_workers
+
+	cost = 8.0
+
+	prerequisite = { focus = GER_increase_government_jobs }
+
+	available = {
+		43 = {
+			is_owned_and_controlled_by = GER
+		}
+		45 = {
+			is_owned_and_controlled_by = GER
+		}
+		38 = {
+			is_owned_and_controlled_by = GER
+		}
+	}
+
+	bypass = {
+		NOT = {
+			OR = {
+				43 = {
+					is_owned_and_controlled_by = GER
+				}
+				45 = {
+					is_owned_and_controlled_by = GER
+				}
+				38 = {
+					is_owned_and_controlled_by = GER
+				}
+			}
+		}
+		has_civil_war = no
+	}
+
+	search_filters = { FOCUS_FILTER_ECONOMY }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_federal_employment_agency"
+		43 = {
+			add_building_construction = {
+				type = offices
+				level = 1
+				instant_build = yes
+			}
+			add_extra_state_shared_building_slots = 1
+		}
+		45 = {
+			add_building_construction = {
+				type = offices
+				level = 1
+				instant_build = yes
+			}
+			add_extra_state_shared_building_slots = 1
+		}
+		38 = {
+			add_building_construction = {
+				type = offices
+				level = 1
+				instant_build = yes
+			}
+			add_extra_state_shared_building_slots = 1
+		}
+		newline = yes
+		set_temp_variable = { treasury_change = -36.00 }
+		modify_treasury_effect = yes
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_free_market_approach
+	icon = market_economy
+
+	x = 4
+	y = 1
+	relative_position_id = GER_unemployment_crisis
+
+	cost = 5.2
+
+	prerequisite = { focus = GER_unemployment_crisis }
+
+	mutually_exclusive = {
+		focus = GER_control_over_the_market
+	}
+
+	search_filters = { FOCUS_FILTER_ECONOMY }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_free_market_approach"
+		increase_economic_growth = yes
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_foreign_policy_dedication
+	icon = treaty
+
+	x = 2
+	y = 1
+	relative_position_id = GER_free_market_approach
+
+	cost = 3
+
+	prerequisite = { focus = GER_free_market_approach }
+
+	search_filters = { FOCUS_FILTER_ECONOMY }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_foreign_policy_dedication"
+		increase_exports = yes
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_Investments_cologne
+	icon = factory_facto
+
+	x = 3
+	y = 2
+	relative_position_id = GER_free_market_approach
+
+	cost = 5.9
+
+	prerequisite = { focus = GER_foreign_policy_dedication }
+
+	available = {
+		966 = {
+			is_owned_and_controlled_by = GER
+		}
+	}
+
+	bypass = {
+		NOT = {
+			966 = {
+				is_owned_and_controlled_by = GER
+			}
+		}
+		has_civil_war = no
+	}
+
+	search_filters = { FOCUS_FILTER_ECONOMY }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_Investments_cologne"
+		set_temp_variable = { percent_change = 1.5 }
+		set_temp_variable = { tag_index = SOV }
+		set_temp_variable = { influence_target = GER }
+		change_influence_percentage = yes
+		966 = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = industrial_complex
+				level = 1
+				instant_build = yes
+			}
+		}
+		newline = yes
+		set_temp_variable = { treasury_change = -7.50 }
+		modify_treasury_effect = yes
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_Investments_stuggart
+	icon = infrastructure_investments
+
+	x = 1
+	y = 2
+	relative_position_id = GER_free_market_approach
+
+	cost = 5.9
+
+	prerequisite = { focus = GER_foreign_policy_dedication }
+
+	available = {
+		42 = {
+			is_owned_and_controlled_by = GER
+		}
+	}
+
+	bypass = {
+		NOT = {
+			42 = {
+				is_owned_and_controlled_by = GER
+			}
+		}
+		has_civil_war = no
+	}
+
+	search_filters = { FOCUS_FILTER_ECONOMY }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_Investments_stuggart"
+		set_temp_variable = { percent_change = 1.5 }
+		set_temp_variable = { tag_index = USA }
+		set_temp_variable = { influence_target = GER }
+		change_influence_percentage = yes
+		42 = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = industrial_complex
+				level = 1
+				instant_build = yes
+			}
+		}
+		newline = yes
+		set_temp_variable = { treasury_change = -7.50 }
+		modify_treasury_effect = yes
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_foreign_investment_opportunities
+	icon = accept_treaty
+
+	x = 2
+	y = 3
+	relative_position_id = GER_free_market_approach
+
+	cost = 4.5
+	search_filters = { FOCUS_FILTER_ECONOMY }
+	prerequisite = { focus = GER_Investments_cologne }
+	prerequisite = { focus = GER_Investments_stuggart }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_foreign_investment_opportunities"
+		set_temp_variable = { treasury_change = gdp_total }
+		multiply_temp_variable = { treasury_change = -0.05 }
+		modify_treasury_effect = yes
+		set_temp_variable = { int_investment_change = treasury_change }
+		multiply_temp_variable = { int_investment_change = -1.25 }
+		modify_international_investment_effect = yes
+		set_temp_variable = { debt_change = debt }
+		multiply_temp_variable = { debt_change = -0.02 }
+		modify_debt_effect = yes
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_International_business
+	icon = internationalism
+
+	x = -2
+	y = 1
+	relative_position_id = GER_free_market_approach
+	cost = 5.15
+	search_filters = { FOCUS_FILTER_ECONOMY }
+	prerequisite = { focus = GER_free_market_approach }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_International_business"
+		swap_ideas = {
+			remove_idea = GER_idea_unemployment_crisis
+			add_idea = GER_idea_unemployment_crisis2
+		}
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_scientific_exchanges
+	icon = scientific_exchange
+
+	x = -3
+	y = 2
+	relative_position_id = GER_free_market_approach
+	cost = 4.5
+	search_filters = { FOCUS_FILTER_ECONOMY }
+	prerequisite = { focus = GER_International_business }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_scientific_exchanges"
+		set_temp_variable = { percent_change = 1.5 }
+		set_temp_variable = { tag_index = JAP }
+		set_temp_variable = { influence_target = GER }
+		change_influence_percentage = yes
+		set_temp_variable = { percent_change = 1.5 }
+		set_temp_variable = { tag_index = GER }
+		set_temp_variable = { influence_target = JAP }
+		change_influence_percentage = yes
+		add_tech_bonus = {
+			name = GER_foreign_exchange
+			bonus = 0.5
+			uses = 2
+			category = CAT_internet_tech
+		}
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_promote_german_startups
+	icon = better_money
+
+	x = -3
+	y = 3
+	relative_position_id = GER_free_market_approach
+	cost = 5.9
+	search_filters = { FOCUS_FILTER_ECONOMY }
+	prerequisite = { focus = GER_scientific_exchanges }
+
+	available = {
+		37 = {
+			is_owned_and_controlled_by = GER
+		}
+	}
+
+	bypass = {
+		NOT = {
+			37 = {
+				is_owned_and_controlled_by = GER
+			}
+		}
+		has_civil_war = no
+	}
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_promote_german_startups"
+		37 = {
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = {
+				type = dockyard
+				level = 2
+				instant_build = yes
+			}
+		}
+		set_temp_variable = { temp_opinion = 5 }
+		change_small_medium_business_owners_opinion = yes
+		newline = yes
+		set_temp_variable = { treasury_change = -15.00 }
+		modify_treasury_effect = yes
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_education_investments
+	icon = money
+
+	x = -1
+	y = 2
+	relative_position_id = GER_free_market_approach
+	cost = 4.5
+	search_filters = { FOCUS_FILTER_ECONOMY }
+	prerequisite = { focus = GER_International_business }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_education_investments"
+		if = {
+			limit = {
+				NOT = {
+					has_idea = edu_05
+				}
+			}
+			increase_education_budget = yes
+		}
+		if = {
+			limit = {
+				has_idea = edu_05
+			}
+			custom_effect_tooltip = GER_change_public_budget
+			set_temp_variable = { GER_education_cost_change = -0.05 }
+			update_GER_education_cost = yes
+		}
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_International_schools
+	icon = education_reform
+
+	x = -1
+	y = 3
+	relative_position_id = GER_free_market_approach
+	cost = 2.3
+	search_filters = { FOCUS_FILTER_ECONOMY }
+	prerequisite = { focus = GER_education_investments }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_International_schools"
+		custom_effect_tooltip = GER_change_public_budget
+		set_temp_variable = { GER_education_cost_change = -0.01 }
+		update_GER_education_cost = yes
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_a_digital_germany
+	icon = computer
+
+	x = 0
+	y = 4
+	relative_position_id = GER_free_market_approach
+	cost = 6.6
+	search_filters = { FOCUS_FILTER_ECONOMY }
+	prerequisite = { focus = GER_International_schools }
+	prerequisite = { focus = GER_promote_german_startups }
+	prerequisite = { focus = GER_foreign_investment_opportunities }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_a_digital_germany"
+		remove_ideas = GER_idea_unemployment_crisis2
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = { #Mercedes
+	id = GER_Form_Daimler_Chrysler_AG
+	icon = mercedes_logo2
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ECONOMY }
+	x = -2
+	y = 1
+	relative_position_id = GER_expand_automobile
+
+	cost = 6.6
+	prerequisite = { focus = GER_expand_automobile }
+
+
+	cancel_if_invalid = no
+	continue_if_invalid = yes
+	available = {
+		42 = {
+			is_owned_and_controlled_by = GER
+		}
+	}
+
+	bypass = {
+		NOT = {
+			42 = {
+				is_owned_and_controlled_by = GER
+			}
+		}
+		has_civil_war = no
+	}
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_Form_Daimler_Chrysler_AG"
+		42 = {
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = {
+				type = offices
+				level = 2
+				instant_build = yes
+			}
+		}
+		newline = yes
+		set_temp_variable = { treasury_change = -35 }
+		modify_treasury_effect = yes
+	}
+
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_Fujian_Benz_Automotive
+	icon = mercedes_logo2
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ECONOMY }
+	x = 0
+	y = 1
+	relative_position_id = GER_Form_Daimler_Chrysler_AG
+
+	cost = 5.9
+	prerequisite = { focus = GER_Form_Daimler_Chrysler_AG }
+
+
+	cancel_if_invalid = no
+	continue_if_invalid = yes
+	available = {
+		42 = {
+			is_owned_and_controlled_by = GER
+		}
+	}
+
+	bypass = {
+		NOT = {
+			42 = {
+				is_owned_and_controlled_by = GER
+			}
+		}
+		has_civil_war = no
+	}
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_Fujian_Benz_Automotive"
+		42 = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = industrial_complex
+				level = 1
+				instant_build = yes
+			}
+			add_resource = {
+				type = rubber
+				amount = 7
+			}
+		}
+		set_temp_variable = { percent_change = 0.6 }
+		set_temp_variable = { tag_index = GER }
+		set_temp_variable = { influence_target = CHI }
+		change_influence_percentage = yes
+		newline = yes
+		set_temp_variable = { treasury_change = -7.5 }
+		modify_treasury_effect = yes
+	}
+
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_Volkswagen_Crisis
+	icon = volkswagen
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ECONOMY }
+	x = 0
+	y = 1
+	relative_position_id = GER_expand_automobile
+
+	cost = 8.0
+	prerequisite = { focus = GER_expand_automobile }
+
+	available = {
+		38 = {
+			is_owned_and_controlled_by = GER
+		}
+	}
+
+	bypass = {
+		NOT = {
+			38 = {
+				is_owned_and_controlled_by = GER
+			}
+		}
+		has_civil_war = no
+	}
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_Volkswagen_Crisis"
+		set_temp_variable = { temp_opinion = 5 }
+		change_labour_unions_opinion = yes
+		38 = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = industrial_complex
+				level = 1
+				instant_build = yes
+			}
+		}
+		38 = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = offices
+				level = 1
+				instant_build = yes
+			}
+		}
+		newline = yes
+		add_political_power = -50
+		set_temp_variable = { treasury_change = -40 }
+		modify_treasury_effect = yes
+	}
+
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_Expand_Volkswagen_Nutzfahrzeuge
+	icon = volkswagen
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ECONOMY }
+	x = 0
+	y = 1
+	relative_position_id = GER_Volkswagen_Crisis
+
+	cost = 5.9
+	prerequisite = { focus = GER_Volkswagen_Crisis }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_Expand_Volkswagen_Nutzfahrzeuge"
+		add_offsite_building = { type = industrial_complex level = 1 }
+		set_temp_variable = { percent_change = 0.6 }
+		set_temp_variable = { tag_index = GER }
+		set_temp_variable = { influence_target = MEX }
+		change_influence_percentage = yes
+		newline = yes
+		set_temp_variable = { treasury_change = -7.5 }
+		modify_treasury_effect = yes
+	}
+
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_BMW_Focus
+	icon = bmw_logo2
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ECONOMY }
+	x = 2
+	y = 1
+	relative_position_id = GER_expand_automobile
+
+	cost = 3
+	prerequisite = { focus = GER_expand_automobile }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_BMW_Focus"
+		set_temp_variable = { temp_opinion = 5 }
+		change_industrial_conglomerates_opinion = yes
+		44 = {
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = {
+				type = industrial_complex
+				level = 2
+				instant_build = yes
+			}
+		}
+		if = {
+			limit = { has_dlc = "Arms Against Tyranny" }
+			newline = yes
+			custom_effect_tooltip = GER_BMW_Focus_tt
+			hidden_effect = {
+				country_event = {
+					id = germany.66
+					days = 180
+				}
+			}
+		}
+	}
+
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_BMW_CKD_System
+	icon = bmw_logo2
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ECONOMY }
+	x = 0
+	y = 1
+	relative_position_id = GER_BMW_Focus
+
+	cost = 5.9
+	prerequisite = { focus = GER_BMW_Focus }
+
+	available = {
+		43 = {
+			is_owned_and_controlled_by = GER
+		}
+	}
+
+	bypass = {
+		NOT = {
+			43 = {
+				is_owned_and_controlled_by = GER
+			}
+		}
+		has_civil_war = no
+	}
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_BMW_CKD_System"
+		set_temp_variable = { temp_opinion = 5 }
+		change_labour_unions_opinion = yes
+		43 = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = offices
+				level = 1
+				instant_build = yes
+			}
+		}
+		newline = yes
+		set_temp_variable = { treasury_change = -35 }
+		modify_treasury_effect = yes
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_Restructure_Infrastructure
+	icon = brick_laying
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ECONOMY }
+	x = 47
+	y = 1
+	relative_position_id = GER_deutschland_industrie
+
+	cost = 5.15
+
+	prerequisite = { focus = GER_deutschland_industrie }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_Restructure_Infrastructure"
+		add_timed_idea = {
+			idea = GER_idea_restructure_Infrastructure
+			years = 1
+		}
+	}
+
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_Deutsche_Post
+	icon = generic_mail
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ECONOMY }
+	x = -4
+	y = 1
+	relative_position_id = GER_Restructure_Infrastructure
+	cost = 3.72
+	prerequisite = { focus = GER_Restructure_Infrastructure }
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_Deutsche_Post"
+		add_ideas = GER_idea_Privatisation_Post
+	}
+
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_UMTS_License_auction
+	icon = money
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ECONOMY }
+	x = 0
+	y = 1
+	relative_position_id = GER_Deutsche_Post
+
+	cost = 5.15
+	prerequisite = { focus = GER_Deutsche_Post }
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_UMTS_License_auction"
+		set_temp_variable = { temp_opinion = 5 }
+		change_industrial_conglomerates_opinion = yes
+		newline = yes
+		set_temp_variable = { treasury_change = 45.80 }
+		modify_treasury_effect = yes
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_Schulen_ans_Netz
+	icon = autonomy
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ECONOMY }
+	x = -2
+	y = 1
+	relative_position_id = GER_UMTS_License_auction
+	cost = 3.8
+	prerequisite = { focus = GER_UMTS_License_auction }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_Schulen_ans_Netz"
+		add_ideas = GER_idea_german_education_reforms
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_Digitale_Agenda
+	icon = computer
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ECONOMY }
+	x = 0
+	y = 2
+	relative_position_id = GER_Schulen_ans_Netz
+
+	cost = 5.15
+	prerequisite = { focus = GER_Regional_Innovation_Center }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_Digitale_Agenda"
+		swap_ideas = {
+			remove_idea = GER_idea_german_education_reforms1
+			add_idea = GER_idea_german_education_reforms2
+		}
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_duetches_telekom
+	icon = telekom_german
+
+	x = 1
+	y = 1
+	relative_position_id = GER_Digitale_Agenda
+	cost = 5.15
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ECONOMY }
+	prerequisite = { focus = GER_Digitale_Agenda }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_duetches_telekom"
+		add_ideas = GER_idea_deutsche_telekom
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_Network_Infrastructure
+	icon = free_internet
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ECONOMY }
+	x = -3
+	y = 6
+	relative_position_id = GER_Deutsche_Post
+	cost = 3.72
+	prerequisite = { focus = GER_duetches_telekom }
+	prerequisite = { focus = GER_Deutsche_Post_AG }
+	available = {
+		has_tech = internet3
+	}
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_Network_Infrastructure"
+		custom_effect_tooltip = GER_unlock_Network_Infrastructure_decision_TT
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_Regional_Innovation_Center
+	icon = research
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ECONOMY }
+	x = 0
+	y = 1
+	relative_position_id = GER_Schulen_ans_Netz
+
+	cost = 3.8
+	prerequisite = { focus = GER_Schulen_ans_Netz }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_Regional_Innovation_Center"
+		swap_ideas = {
+			remove_idea = GER_idea_german_education_reforms
+			add_idea = GER_idea_german_education_reforms1
+		}
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_Startup_Investments
+	icon = focus_trade_republic
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ECONOMY FOCUS_FILTER_FOREIGN_INVESTMENTS }
+	x = 1
+	y = 1
+	relative_position_id = GER_UMTS_License_auction
+	cost = 5.15
+	prerequisite = { focus = GER_UMTS_License_auction }
+	available = {
+		45 = {
+			is_owned_and_controlled_by = GER
+		}
+	}
+	bypass = {
+		NOT = {
+			45 = {
+				is_owned_and_controlled_by = GER
+			}
+		}
+	}
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_Startup_Investments"
+		45 = {
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = {
+				type = offices
+				level = 2
+				instant_build = yes
+			}
+		}
+		newline = yes
+		set_temp_variable = { treasury_change = -24.00 }
+		modify_treasury_effect = yes
+	}
+
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_Neuer_Markt
+	icon = generic_bank
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ECONOMY FOCUS_FILTER_POLITICAL }
+	x = 0
+	y = 1
+	relative_position_id = GER_Startup_Investments
+	cost = 2.3
+	prerequisite = { focus = GER_Startup_Investments }
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_Startup_Investments"
+		if = {
+			limit = { has_idea = GER_neuer_markt_idea }
+			swap_ideas = {
+				remove_idea = GER_neuer_markt_idea
+				add_idea = GER_neuer_markt_idea2
+			}
+		}
+		else_if = {
+			limit = { has_idea = GER_neuer_markt_colapse_I }
+			swap_ideas = {
+				remove_idea = GER_neuer_markt_colapse_I
+				add_idea = GER_neuer_markt_idea2
+			}
+		}
+		else_if = {
+			limit = { has_idea = GER_neuer_markt_colapse_II }
+			swap_ideas = {
+				remove_idea = GER_neuer_markt_colapse_II
+				add_idea = GER_neuer_markt_idea2
+			}
+		}
+		else = {
+			add_ideas = GER_neuer_markt_idea2
+		}
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_home_Grown_Software
+	icon = production
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ECONOMY FOCUS_FILTER_RESEARCH }
+	x = -1
+	y = 1
+	relative_position_id = GER_Neuer_Markt
+	cost = 3.72
+	prerequisite = { focus = GER_Neuer_Markt }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_home_Grown_Software"
+		add_tech_bonus = {
+			name = GER_foreign_exchange
+			bonus = 0.5
+			uses = 2
+			category = CAT_ai
+			category = CAT_computing_tech
+			category = CAT_internet_tech
+		}
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_Tech_DAX
+	icon = goal_JAP_valueeven
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ECONOMY FOCUS_FILTER_RESEARCH }
+	x = 1
+	y = 2
+	relative_position_id = GER_Startup_Investments
+	cost = 5.15
+	prerequisite = {
+		focus = GER_Neuer_Markt
+	}
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_Startup_Investments"
+		random_owned_state = {
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = {
+				type = offices
+				level = 2
+				instant_build = yes
+			}
+		}
+		newline = yes
+		set_temp_variable = { treasury_change = -24.00 }
+		modify_treasury_effect = yes
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_Bergbaufolgelandschaften
+	icon = construction_buldozer
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ECONOMY FOCUS_FILTER_RESEARCH }
+	x = 0
+	y = 1
+	relative_position_id = GER_Restructure_Infrastructure
+	cost = 5.15
+	prerequisite = { focus = GER_Restructure_Infrastructure }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_Bergbaufolgelandschaften"
+		add_ideas = GER_idea_Bergbaufolgelandschaften
+		newline = yes
+		set_temp_variable = { treasury_change = -20 }
+		modify_treasury_effect = yes
+
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_forestry
+	icon = protect_parks
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ECONOMY }
+	x = 0
+	y = 1
+	relative_position_id = GER_Bergbaufolgelandschaften
+	cost = 5.15
+	prerequisite = { focus = GER_Bergbaufolgelandschaften }
+
+	available = {
+		43 = {
+			is_owned_and_controlled_by = GER
+		}
+	}
+
+	bypass = {
+		NOT = {
+			43 = {
+				is_owned_and_controlled_by = GER
+			}
+		}
+		has_civil_war = no
+	}
+
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_forestry"
+		random_owned_state = {
+			add_resource = {
+				type = rubber
+				amount = 4
+			}
+		}
+		newline = yes
+		set_temp_variable = { treasury_change = -8.00 }
+		modify_treasury_effect = yes
+	}
+
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_Nature_reserve
+	icon = protect_parks
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ECONOMY }
+	x = 1
+	y = 1
+	relative_position_id = GER_forestry
+	cost = 2.3
+	prerequisite = { focus = GER_forestry }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_Nature_reserve"
+		add_tech_bonus = {
+			name = GER_resource_excavation_research
+			bonus = 0.25
+			uses = 2
+			category = CAT_excavation_tech
+		}
+	}
+
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_Military_trainings_area
+	icon = German_Specialist
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ECONOMY }
+	x = -1
+	y = 1
+	relative_position_id = GER_forestry
+	cost = 3.72
+	prerequisite = { focus = GER_forestry }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_Military_trainings_area"
+		army_experience = 15
+		set_party_index_to_ruling_party = yes
+		set_temp_variable = { party_popularity_increase = 0.05 }
+		set_temp_variable = { temp_outlook_increase = 0.05 }
+		add_relative_party_popularity = yes
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_Deutsche_Bahn
+	icon = deutsche_bahn
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ECONOMY }
+	x = 4
+	y = 1
+	relative_position_id = GER_Restructure_Infrastructure
+	cost = 5.15
+
+	prerequisite = { focus = GER_Restructure_Infrastructure }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_Deutsche_Bahn_AG"
+		add_tech_bonus = {
+				name = GER_resource_excavation_research
+				bonus = 0.30
+				uses = 1
+				technology = early_high_speed_rail
+			}
+		add_timed_idea = {
+				idea = GER_idea_deutsche_bahn_investments
+				years = 1
+			}
+		hidden_effect = {
+			add_dynamic_modifier = { modifier = GER_Deutsch_Bahn_mod }
+		}
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_Deutsche_Post_AG
+	icon = IND_silkroad
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ECONOMY }
+	x = -1
+	y = 1
+	relative_position_id = GER_Digitale_Agenda
+	cost = 5.15
+	prerequisite = { focus = GER_Digitale_Agenda }
+	available = {
+		has_completed_focus = GER_Deutsche_Post
+	}
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_Deutsche_Post_AG"
+		swap_ideas = {
+			remove_idea = GER_idea_Privatisation_Post
+			add_idea = GER_idea_Privatisation_Post_II
+		}
+	}
+
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_DHL
+	icon = focus_airline
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ECONOMY }
+	x = -1
+	y = 6
+	relative_position_id = GER_Deutsche_Post
+	cost = 5.15
+	prerequisite = { focus = GER_duetches_telekom }
+	prerequisite = { focus = GER_Deutsche_Post_AG }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_DHL"
+		remove_ideas = GER_idea_Privatisation_Post_II
+		newline = yes
+		swap_ideas = {
+			remove_idea = GER_idea_deutsche_telekom
+			add_idea = GER_idea_DHL
+		}
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_Deutsche_Bahn_AG
+	icon = construction2
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ECONOMY }
+	x = 0
+	y = 1
+	relative_position_id = GER_Deutsche_Bahn
+	cost = 3.72
+	prerequisite = { focus = GER_Deutsche_Bahn }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_Deutsche_Bahn"
+		add_timed_idea = {
+			idea = GER_idea_duetch_reichsban
+			days = 500
+		}
+		newline = yes
+		custom_effect_tooltip = GER_change_db
+		set_temp_variable = { GER_mil_factory_workforce_change = -0.02 }
+		update_GER_mil_factory_workforce = yes
+		set_temp_variable = { GER_office_workforce_change = -0.03 }
+		update_GER_office_workforce = yes
+		newline = yes
+		set_temp_variable = { treasury_change = -3.50 }
+		modify_treasury_effect = yes
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_DB_Fernverkehr_AG
+	icon = support_rail
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ECONOMY }
+	x = -2
+	y = 1
+	relative_position_id = GER_Deutsche_Bahn
+	cost = 3.72
+	prerequisite = { focus = GER_Deutsche_Bahn }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_DB_Fernverkehr_AG"
+		custom_effect_tooltip = GER_change_db
+		set_temp_variable = { GER_population_energy_consumption_change = -0.02 }
+		update_GER_population_energy_consumption = yes
+		newline = yes
+		set_temp_variable = { treasury_change = -3.50 }
+		modify_treasury_effect = yes
+	}
+
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_DB_Regio
+	icon = construction
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ECONOMY }
+	x = 1
+	y = 1
+	relative_position_id = GER_DB_Fernverkehr_AG
+	cost = 3.72
+	prerequisite = { focus = GER_Deutsche_Bahn_AG }
+	prerequisite = { focus = GER_DB_Fernverkehr_AG }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_DB_Regio"
+		custom_effect_tooltip = GER_change_db
+		set_temp_variable = { GER_population_energy_consumption_change = -0.02 }
+		update_GER_population_energy_consumption = yes
+		newline = yes
+		set_temp_variable = { treasury_change = -3.50 }
+		modify_treasury_effect = yes
+	}
+
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_DB_Cargo
+	icon = construction3
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ECONOMY }
+	x = 1
+	y = 2
+	relative_position_id = GER_Deutsche_Bahn
+	cost = 3.72
+	prerequisite = { focus = GER_DB_Netz_AG }
+	prerequisite = { focus = GER_Deutsche_Bahn_AG }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_DB_Cargo"
+		custom_effect_tooltip = GER_change_db
+		set_temp_variable = { GER_supply_consumption_factor_change = -0.05 }
+		update_GER_supply_consumption_factor = yes
+		newline = yes
+		set_temp_variable = { treasury_change = -3.50 }
+		modify_treasury_effect = yes
+	}
+
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_DB_Schenker
+	icon = Generic_Railroads
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ECONOMY }
+	x = -1
+	y = 1
+	relative_position_id = GER_DB_Cargo
+	cost = 5.15
+	prerequisite = { focus = GER_DB_Regio }
+	prerequisite = { focus = GER_DB_Cargo }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_DB_Schenker"
+		custom_effect_tooltip = GER_change_db
+		set_temp_variable = { GER_offices_contruction_speed_change = 0.03 }
+		update_GER_offices_contruction_speed = yes
+		set_temp_variable = { GER_arms_factory_contruction_speed_change = 0.02 }
+		update_GER_arms_factory_contruction_speed = yes
+		set_temp_variable = { GER_civ_construction_speed_change = 0.03 }
+		update_GER_civ_construction_speed = yes
+		newline = yes
+		add_tech_bonus = {
+			name = GER_resource_excavation_research
+			bonus = 0.15
+			uses = 1
+			category = CAT_infrastructure
+		}
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_DB_Netz_AG
+	icon = construction4
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ECONOMY }
+	x = 2
+	y = 1
+	relative_position_id = GER_Deutsche_Bahn
+	cost = 3.72
+	prerequisite = { focus = GER_Deutsche_Bahn }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_DB_Netz_AG"
+		custom_effect_tooltip = GER_change_db
+		set_temp_variable = { GER_offices_contruction_speed_change = 0.03 }
+		update_GER_offices_contruction_speed = yes
+		set_temp_variable = { GER_arms_factory_contruction_speed_change = 0.02 }
+		update_GER_arms_factory_contruction_speed = yes
+		set_temp_variable = { GER_civ_construction_speed_change = 0.03 }
+		update_GER_civ_construction_speed = yes
+		newline = yes
+		set_temp_variable = { treasury_change = -3.50 }
+		modify_treasury_effect = yes
+	}
+	ai_will_do = {
+		base = 1
+	}
+}

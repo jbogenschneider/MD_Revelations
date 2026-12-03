@@ -1,0 +1,1073 @@
+# German research and foreign cooperation focuses used by both German trees.
+shared_focus = {
+	id = GER_Alexander_von_humboldt_Institutes_Strengthen_reswarch_cooperations
+	icon = peace
+
+	x = 132
+	y = 1
+	offset = {
+		x = -76
+		y = -1
+		trigger = { has_focus_tree = REV_GER_nato_default_focus }
+	}
+
+	cost = 6.7
+
+	search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
+
+	available = {
+		has_government = democratic
+	}
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_Alexander_von_humboldt_Institutes_Strengthen_reswarch_cooperations"
+		add_dynamic_modifier = { modifier = GER_Diplomatic }
+		set_temp_variable = { int_investment_change = GER.gdp_per_capita }
+				multiply_temp_variable = { int_investment_change = 0.34 }
+				modify_international_investment_effect = yes
+				set_temp_variable = { debt_change = GER.gdp_per_capita }
+				multiply_temp_variable = { debt_change = 0.31 }
+				modify_debt_effect = yes
+		set_country_flag = GER_Humbold_foundation
+		newline = yes
+		add_to_tech_sharing_group = Humbold_foundation_sharing_group
+		newline = yes
+		add_ideas = GER_wandel_durch_handel
+	}
+	ai_will_do = {
+		base = 1
+		modifier = {
+			factor = 0.01
+			has_focus_tree = REV_GER_nato_default_focus
+		}
+	}
+}
+shared_focus = {
+	id = GER_KFW_Restructure
+	icon = improve_relations
+
+	x = -6
+	y = 1
+	relative_position_id = GER_Alexander_von_humboldt_Institutes_Strengthen_reswarch_cooperations
+
+	cost = 4.5
+
+	prerequisite = { focus = GER_Alexander_von_humboldt_Institutes_Strengthen_reswarch_cooperations }
+
+	search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
+
+	available = {
+		has_government = democratic
+	}
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_KFW_Restructure"
+		custom_effect_tooltip = GER_change_diplomatic
+		set_temp_variable = { GER_dip_productivity_growth_modifier_change = 0.02 }
+		update_GER_dip_productivity_growth_modifier = yes
+		newline = yes
+		41 = {
+			add_dynamic_modifier = { modifier = GER_KfW_IPEX_Bank }
+		}
+	}
+	ai_will_do = {
+		factor = 1
+	}
+}
+shared_focus = {
+	id = GER_global_infrastructure_projects
+	icon = infrastructure1
+
+	x = -1
+	y = 1
+	relative_position_id = GER_KFW_Restructure
+
+	cost = 4.5
+
+	prerequisite = { focus = GER_KFW_Restructure }
+
+	available = {
+		has_government = democratic
+	}
+
+	search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_global_infrastructure_projects"
+		custom_effect_tooltip = GER_global_infrastructure_projects_tt
+		PRU = {
+			country_event = {
+				id = GER_Diplomacy.1 days = 1
+			}
+		}
+		GAH = {
+			country_event = {
+				id = GER_Diplomacy.1 days = 3
+			}
+		}
+		IND = {
+			country_event = {
+				id = GER_Diplomacy.1 days = 5
+			}
+		}
+		newline = yes
+		custom_effect_tooltip = GER_change_diplomatic
+		set_temp_variable = { GER_dip_production_speed_infrastructure_factor_change = 0.05 }
+		update_GER_dip_production_speed_infrastructure_factor = yes
+	}
+	ai_will_do = {
+		factor = 1
+	}
+}
+shared_focus = {
+	id = GER_Green_finance_initiative
+	icon = focus_generic_hydroelectric_energy
+
+	x = 1
+	y = 1
+	relative_position_id = GER_KFW_Restructure
+
+	cost = 4.5
+
+	prerequisite = { focus = GER_KFW_Restructure }
+
+	available = {
+		has_government = democratic
+	}
+
+	search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_Green_finance_initiative"
+		custom_effect_tooltip = GER_global_infrastructure_projects_tt
+		MOR = {
+			country_event = {
+				id = GER_Diplomacy.2 days = 1
+			}
+		}
+		JOR = {
+			country_event = {
+				id = GER_Diplomacy.2 days = 3
+			}
+		}
+		BAN = {
+			country_event = {
+				id = GER_Diplomacy.2 days = 5
+			}
+		}
+		newline = yes
+		custom_effect_tooltip = GER_change_diplomatic
+		set_temp_variable = { GER_dip_renewable_energy_gain_multiplier_change = 0.05 }
+		update_GER_dip_renewable_energy_gain_multiplier = yes
+	}
+	ai_will_do = {
+		factor = 1
+	}
+}
+shared_focus = {
+	id = GER_Strategic_Partnership_India
+	icon = align_to_india
+
+	x = 0
+	y = 2
+	relative_position_id = GER_KFW_Restructure
+
+	cost = 6.7
+
+	prerequisite = {
+		focus = GER_Green_finance_initiative
+		focus = GER_global_infrastructure_projects
+	}
+	available = {
+		has_government = democratic
+	}
+
+	search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_Strategic_Partnership_India"
+		custom_effect_tooltip = GER_Strategic_Partnership_tt
+		RAJ = {
+			country_event = {
+				id = GER_Diplomacy.3 days = 1
+			}
+		}
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+shared_focus = {
+	id = GER_found_Bundesagentur_fur_Aussenwirtschaft
+	icon = improve_relations
+
+	x = 0
+	y = 4
+	relative_position_id = GER_Alexander_von_humboldt_Institutes_Strengthen_reswarch_cooperations
+
+	cost = 4.5
+
+	available = {
+		has_government = democratic
+	}
+
+	prerequisite = { focus = GER_Alexander_von_humboldt_Institutes_Strengthen_reswarch_cooperations }
+
+	search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_found_Bundesagentur_fur_Aussenwirtschaft"
+		swap_ideas = {
+			remove_idea = GER_wandel_durch_handel
+			add_idea = GER_wandel_durch_handel_2
+		}
+		newline = yes
+		CHL = {
+			country_event = {
+				id = GER_Diplomacy.10 days = 1
+			}
+		}
+		SOV = {
+			country_event = {
+				id = GER_Diplomacy.10 days = 3
+			}
+		}
+		PER = {
+			country_event = {
+				id = GER_Diplomacy.10 days = 5
+			}
+		}
+	}
+
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_Securing_acces_to_Key_Ressources
+	icon = treasure_chest
+
+	x = -1
+	y = 1
+	relative_position_id = GER_found_Bundesagentur_fur_Aussenwirtschaft
+
+	cost = 4.5
+
+	available = {
+		has_government = democratic
+	}
+
+	prerequisite = { focus = GER_found_Bundesagentur_fur_Aussenwirtschaft }
+
+	search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_Securing_acces_to_Key_Ressources"
+		NOR = {
+			country_event = {
+				id = GER_Diplomacy.11 days = 1
+			}
+		}
+		CAN = {
+			country_event = {
+				id = GER_Diplomacy.11 days = 3
+			}
+		}
+		SAF = {
+			country_event = {
+				id = GER_Diplomacy.11 days = 5
+			}
+		}
+		CHL = {
+			country_event = {
+				id = GER_Diplomacy.11 days = 7
+			}
+		}
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+shared_focus = {
+	id = GER_Reform_the_DED
+	icon = treaty4
+
+	x = 4
+	y = 4
+	relative_position_id = GER_Alexander_von_humboldt_Institutes_Strengthen_reswarch_cooperations
+
+	cost = 4.5
+
+	available = {
+		has_government = democratic
+	}
+
+	prerequisite = { focus = GER_Alexander_von_humboldt_Institutes_Strengthen_reswarch_cooperations }
+
+	search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_Reform_the_DED"
+		custom_effect_tooltip = GER_change_diplomatic
+		set_temp_variable = { GER_dip_productivity_growth_modifier_change = 0.02 }
+		update_GER_dip_productivity_growth_modifier = yes
+		set_temp_variable = { GER_dip_industrial_capacity_factory_change = 0.02 }
+		update_GER_dip_industrial_capacity_factory = yes
+	}
+	ai_will_do = {
+		factor = 1
+	}
+}
+shared_focus = {
+	id = GER_Promote_private_investments
+	icon = fast_inovations
+
+	x = 1
+	y = 1
+	relative_position_id = GER_found_Bundesagentur_fur_Aussenwirtschaft
+
+	cost = 4.5
+
+	available = {
+		has_government = democratic
+	}
+
+	prerequisite = { focus = GER_found_Bundesagentur_fur_Aussenwirtschaft }
+
+	search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_Promote_private_investments"
+		swap_ideas = {
+			remove_idea = GER_wandel_durch_handel_2
+			add_idea = GER_wandel_durch_handel_3
+		}
+	}
+	ai_will_do = {
+		factor = 1
+	}
+}
+shared_focus = {
+	id = GER_Development_Projects
+	icon = central_of_management
+
+	x = -1
+	y = 1
+	relative_position_id = GER_Reform_the_DED
+
+	cost = 4.5
+
+	available = {
+		has_government = democratic
+	}
+
+	prerequisite = { focus = GER_Reform_the_DED }
+
+	search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_Development_Projects"
+		custom_effect_tooltip = GER_global_infrastructure_projects_tt
+		UGA = {
+			country_event = {
+				id = GER_Diplomacy.9 days = 1
+			}
+		}
+		HON = {
+			country_event = {
+				id = GER_Diplomacy.9 days = 3
+			}
+		}
+		PAK = {
+			country_event = {
+				id = GER_Diplomacy.9 days = 5
+			}
+		}
+	}
+	ai_will_do = {
+		factor = 1
+	}
+}
+shared_focus = {
+	id = GER_DAAD_Expand_Academic_exchange_service
+	icon = treaty4
+
+	x = -2
+	y = 1
+	relative_position_id = GER_Alexander_von_humboldt_Institutes_Strengthen_reswarch_cooperations
+
+	cost = 4.5
+
+	available = {
+		has_government = democratic
+	}
+
+	prerequisite = { focus = GER_Alexander_von_humboldt_Institutes_Strengthen_reswarch_cooperations }
+
+	search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_DAAD_Expand_Academic_exchange_service"
+		custom_effect_tooltip = GER_change_diplomatic
+		set_temp_variable = { GER_dip_production_speed_industrial_complex_factor_change = 0.02 }
+		update_GER_dip_production_speed_industrial_complex_factor = yes
+		set_temp_variable = { GER_dip_production_speed_offices_factor_change = 0.02 }
+		update_GER_dip_production_speed_offices_factor = yes
+		set_temp_variable = { GER_dip_research_speed_factor_change = 0.02 }
+		update_GER_dip_research_speed_factor = yes
+	}
+	ai_will_do = {
+		factor = 1
+	}
+}
+shared_focus = {
+	id = GER_International_education_projects
+	icon = fusion_science
+
+	x = -1
+	y = 1
+	relative_position_id = GER_DAAD_Expand_Academic_exchange_service
+
+	cost = 4.5
+
+	available = {
+		has_government = democratic
+	}
+
+	prerequisite = { focus = GER_DAAD_Expand_Academic_exchange_service }
+
+	search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_International_education_projects"
+		custom_effect_tooltip = GER_global_infrastructure_projects_tt
+		MEX = {
+			country_event = {
+				id = GER_Diplomacy.5 days = 1
+			}
+		}
+		NIG = {
+			country_event = {
+				id = GER_Diplomacy.5 days = 3
+			}
+		}
+		KEN = {
+			country_event = {
+				id = GER_Diplomacy.5 days = 5
+			}
+		}
+		newline = yes
+		custom_effect_tooltip = GER_change_diplomatic
+		set_temp_variable = { GER_dip_research_speed_factor_change = 0.02 }
+		update_GER_dip_research_speed_factor = yes
+	}
+	ai_will_do = {
+		factor = 1
+	}
+}
+shared_focus = {
+	id = GER_Education_for_stability
+	icon = focus_generic_university_3
+
+	x = 1
+	y = 1
+	relative_position_id = GER_DAAD_Expand_Academic_exchange_service
+
+	cost = 4.5
+
+	available = {
+		has_government = democratic
+	}
+
+	prerequisite = { focus = GER_DAAD_Expand_Academic_exchange_service }
+
+	search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_Education_for_stability"
+		custom_effect_tooltip = GER_global_infrastructure_projects_tt
+		NAM = {
+			country_event = {
+				id = GER_Diplomacy.4 days = 1
+			}
+		}
+		EGY = {
+			country_event = {
+				id = GER_Diplomacy.4 days = 3
+			}
+		}
+		KEN = {
+			country_event = {
+				id = GER_Diplomacy.4 days = 5
+			}
+		}
+		newline = yes
+		custom_effect_tooltip = GER_change_diplomatic
+		set_temp_variable = { GER_dip_return_on_investment_modifier_change = 0.02 }
+		update_GER_dip_return_on_investment_modifier = yes
+	}
+	ai_will_do = {
+		factor = 1
+	}
+}
+shared_focus = {
+	id = GER_Strategic_Partnership_Brazil
+	icon = align_to_brazil
+
+	x = 0
+	y = 2
+	relative_position_id = GER_DAAD_Expand_Academic_exchange_service
+
+	cost = 6.7
+
+	available = {
+		has_government = democratic
+	}
+
+	prerequisite = {
+		focus = GER_International_education_projects
+		focus = GER_Education_for_stability
+
+		}
+
+	search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_Strategic_Partnership_Brazil"
+		BRA = {
+			country_event = {
+				id = GER_Diplomacy.3 days = 1
+			}
+		}
+	}
+	ai_will_do = {
+		factor = 1
+	}
+}
+shared_focus = {
+	id = GER_Modernize_Goethe_Institutes
+	icon = treaty4
+
+	x = 2
+	y = 1
+	relative_position_id = GER_Alexander_von_humboldt_Institutes_Strengthen_reswarch_cooperations
+
+	cost = 4.5
+
+	prerequisite = { focus = GER_Alexander_von_humboldt_Institutes_Strengthen_reswarch_cooperations }
+
+	search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
+
+	available = {
+		has_government = democratic
+	}
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_Modernize_Goethe_Institutes"
+		custom_effect_tooltip = GER_change_diplomatic
+		set_temp_variable = { GER_dip_research_speed_factor_change = 0.02 }
+		update_GER_dip_research_speed_factor = yes
+		newline = yes
+		43 = {
+			add_dynamic_modifier = { modifier = GER_Goethe_intitut }
+		}
+	}
+	ai_will_do = {
+		factor = 1
+	}
+}
+shared_focus = {
+	id = GER_Promote_the_german_language
+	icon = focus_generic_university_1
+
+	x = -1
+	y = 1
+	relative_position_id = GER_Modernize_Goethe_Institutes
+
+	cost = 4.5
+
+	available = {
+		has_government = democratic
+	}
+
+	prerequisite = { focus = GER_Modernize_Goethe_Institutes }
+
+	search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_Promote_the_german_language"
+		custom_effect_tooltip = GER_global_infrastructure_projects_tt
+		KYR = {
+			country_event = {
+				id = GER_Diplomacy.6 days = 1
+			}
+		}
+		KAZ = {
+			country_event = {
+				id = GER_Diplomacy.6 days = 3
+			}
+		}
+		TOG = {
+			country_event = {
+				id = GER_Diplomacy.6 days = 5
+			}
+		}
+		newline = yes
+		custom_effect_tooltip = GER_change_diplomatic
+		set_temp_variable = { GER_dip_foreign_influence_defense_modifier_change = 0.05 }
+		update_GER_dip_foreign_influence_defense_modifier = yes
+	}
+	ai_will_do = {
+		factor = 1
+	}
+}
+shared_focus = {
+	id = GER_Culture_andIntegration
+	icon = focus_generic_university_2
+
+	x = 1
+	y = 1
+	relative_position_id = GER_Modernize_Goethe_Institutes
+
+	cost = 4.5
+
+	available = {
+		has_government = democratic
+	}
+
+	prerequisite = { focus = GER_Modernize_Goethe_Institutes }
+
+	search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_Culture_andIntegration"
+		custom_effect_tooltip = GER_global_infrastructure_projects_tt
+		TUR = {
+			country_event = {
+				id = GER_Diplomacy.6 days = 1
+			}
+		}
+		ALG = {
+			country_event = {
+				id = GER_Diplomacy.6 days = 3
+			}
+		}
+		CHL = {
+			country_event = {
+				id = GER_Diplomacy.6 days = 5
+			}
+		}
+		newline = yes
+		custom_effect_tooltip = GER_change_diplomatic
+		set_temp_variable = { GER_dip_migration_rate_value_factor_change = 0.05 }
+		update_GER_dip_migration_rate_value_factor = yes
+	}
+	ai_will_do = {
+		factor = 1
+	}
+}
+shared_focus = {
+	id = GER_Strategic_Partnership_China
+	icon = align_to_china
+
+	x = 0
+	y = 2
+	relative_position_id = GER_Modernize_Goethe_Institutes
+
+	cost = 6.7
+
+	available = {
+		has_government = democratic
+	}
+
+	prerequisite = {
+		focus = GER_Culture_andIntegration
+		focus = GER_Promote_the_german_language
+	}
+
+	search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_Strategic_Partnership_China"
+		CHI = {
+			country_event = {
+				id = GER_Diplomacy.3 days = 1
+			}
+		}
+	}
+	ai_will_do = {
+		factor = 1
+	}
+}
+shared_focus = {
+	id = GER_Reform_and_Strenghen_of_german_foreign_intitutes
+	icon = treaty4
+
+	x = 6
+	y = 1
+	relative_position_id = GER_Alexander_von_humboldt_Institutes_Strengthen_reswarch_cooperations
+
+	cost = 4.5
+
+	available = {
+		has_government = democratic
+	}
+
+	prerequisite = { focus = GER_Alexander_von_humboldt_Institutes_Strengthen_reswarch_cooperations }
+
+	search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_Reform_and_Strenghen_of_german_foreign_intitutes"
+		custom_effect_tooltip = GER_change_diplomatic
+		set_temp_variable = { GER_dip_production_speed_offices_factor_change = 0.02 }
+		update_GER_dip_production_speed_offices_factor = yes
+		set_temp_variable = { GER_dip_foreign_influence_defense_modifier_change = 0.02 }
+		update_GER_dip_foreign_influence_defense_modifier = yes
+	}
+	ai_will_do = {
+		factor = 1
+	}
+}
+shared_focus = {
+	id = GER_International_cutting_edge_research
+	icon = goal_JAP_choose_research
+
+	x = -1
+	y = 1
+	relative_position_id = GER_Reform_and_Strenghen_of_german_foreign_intitutes
+
+	cost = 4.5
+
+	available = {
+		has_government = democratic
+	}
+
+	prerequisite = { focus = GER_Reform_and_Strenghen_of_german_foreign_intitutes }
+
+	search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_International_cutting_edge_research"
+		custom_effect_tooltip = GER_global_infrastructure_projects_tt
+		USA = {
+			country_event = {
+				id = GER_Diplomacy.7 days = 1
+			}
+		}
+		CAN = {
+			country_event = {
+				id = GER_Diplomacy.7 days = 3
+			}
+		}
+	}
+	ai_will_do = {
+		factor = 1
+	}
+}
+shared_focus = {
+	id = GER_Promote_academic_elites
+	icon = examine_foreign_science
+
+	x = 1
+	y = 1
+	relative_position_id = GER_Reform_and_Strenghen_of_german_foreign_intitutes
+
+	cost = 4.5
+
+	available = {
+		has_government = democratic
+	}
+
+	prerequisite = { focus = GER_Reform_and_Strenghen_of_german_foreign_intitutes }
+
+	search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_Promote_academic_elites"
+		custom_effect_tooltip = GER_global_infrastructure_projects_tt
+		AST = {
+			country_event = {
+				id = GER_Diplomacy.7 days = 1
+			}
+		}
+		TAI = {
+			country_event = {
+				id = GER_Diplomacy.7 days = 5
+			}
+		}
+	}
+	ai_will_do = {
+		factor = 1
+	}
+}
+shared_focus = {
+	id = GER_Strategic_Partnership_Israel
+	icon = align_to_israel
+
+	x = 0
+	y = 2
+	relative_position_id = GER_Reform_and_Strenghen_of_german_foreign_intitutes
+
+	cost = 6.7
+
+	available = {
+		has_government = democratic
+	}
+
+	prerequisite = {
+		focus = GER_Promote_academic_elites
+		focus = GER_International_cutting_edge_research
+
+		}
+
+	search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_Strategic_Partnership_Israel"
+		ISR = {
+			country_event = {
+				id = GER_Diplomacy.3 days = 1
+			}
+		}
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+shared_focus = {
+	id = GER_Found_InWent
+	icon = treaty3
+
+	x = -4
+	y = 4
+	relative_position_id = GER_Alexander_von_humboldt_Institutes_Strengthen_reswarch_cooperations
+
+	cost = 4.5
+
+	available = {
+		has_government = democratic
+	}
+
+	prerequisite = { focus = GER_Alexander_von_humboldt_Institutes_Strengthen_reswarch_cooperations }
+
+	search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_Found_InWent"
+		custom_effect_tooltip = GER_change_diplomatic
+		set_temp_variable = { GER_dip_production_factory_start_efficiency_factor_change = 0.02 }
+		update_GER_dip_production_factory_start_efficiency_factor = yes
+		set_temp_variable = { GER_dip_industrial_capacity_factory_change = 0.02 }
+		update_GER_dip_industrial_capacity_factory = yes
+	}
+	ai_will_do = {
+		factor = 1
+	}
+}
+shared_focus = {
+	id = GER_Suitable_Agriculture_programs
+	icon = focus_ARG_capitalize_the_beef_industry
+
+	x = 1
+	y = 1
+	relative_position_id = GER_Found_InWent
+
+	cost = 4.5
+
+	available = {
+		has_government = democratic
+	}
+
+	prerequisite = { focus = GER_Found_InWent }
+
+	search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_Suitable_Agriculture_programs"
+		custom_effect_tooltip = GER_global_infrastructure_projects_tt
+		COL = {
+			country_event = {
+				id = GER_Diplomacy.8 days = 1
+			}
+		}
+		ETH = {
+			country_event = {
+				id = GER_Diplomacy.8 days = 3
+			}
+		}
+		VIE = {
+			country_event = {
+				id = GER_Diplomacy.8 days = 5
+			}
+		}
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+shared_focus = {
+	id = GER_Found_the_GIZ
+	icon = construction
+
+	x = 0
+	y = 2
+	relative_position_id = GER_found_Bundesagentur_fur_Aussenwirtschaft
+
+	cost = 4.5
+
+	available = {
+		has_government = democratic
+	}
+
+	prerequisite = {
+		focus = GER_Suitable_Agriculture_programs
+		focus = GER_Securing_acces_to_Key_Ressources
+		focus = GER_Promote_private_investments
+		focus = GER_Development_Projects
+	}
+
+	search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_Found_the_GIZ"
+		custom_effect_tooltip = GER_change_diplomatic
+		set_temp_variable = { GER_dip_foreign_influence_modifier_change = 0.02 }
+		update_GER_dip_foreign_influence_modifier = yes
+		set_temp_variable = { GER_dip_foreign_influence_defense_modifier_change = 0.02 }
+		update_GER_dip_foreign_influence_defense_modifier = yes
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+shared_focus = {
+	id = GER_Strategic_Partnership_Japan
+	icon = align_to_japan
+
+	x = 1
+	y = 1
+	relative_position_id = GER_Found_the_GIZ
+
+	cost = 6.7
+
+	available = {
+		has_government = democratic
+	}
+
+	prerequisite = {
+		focus = GER_Found_the_GIZ
+	}
+
+	search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_Strategic_Partnership_Japan"
+		JAP = {
+			country_event = {
+				id = GER_Diplomacy.3 days = 1
+			}
+		}
+	}
+	ai_will_do = {
+		factor = 1
+	}
+}
+shared_focus = {
+	id = GER_Strategic_Partnership_South_korea
+	icon = align_to_south_korea
+
+	x = 3
+	y = 1
+	relative_position_id = GER_Found_the_GIZ
+
+	cost = 6.7
+
+	available = {
+		has_government = democratic
+	}
+
+	prerequisite = {
+		focus = GER_Found_the_GIZ
+	}
+
+	search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_Strategic_Partnership_South_korea"
+		KOR = {
+			country_event = {
+				id = GER_Diplomacy.3 days = 1
+			}
+		}
+	}
+	ai_will_do = {
+		factor = 1
+	}
+}
+shared_focus = {
+	id = GER_Strategic_Partnership_South_Afrika
+	icon = align_to_south_africa
+
+	x = -1
+	y = 1
+	relative_position_id = GER_Found_the_GIZ
+
+	cost = 6.7
+
+	available = {
+		has_government = democratic
+	}
+
+	prerequisite = {
+		focus = GER_Found_the_GIZ
+	}
+
+	search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_Strategic_Partnership_South_Afrika"
+		SAF = {
+			country_event = {
+				id = GER_Diplomacy.3 days = 1
+			}
+		}
+	}
+	ai_will_do = {
+		factor = 1
+	}
+}
+
+shared_focus = {
+	id = GER_Strategic_Partnership_Vietnam
+	icon = align_to_vietnam
+
+	x = -3
+	y = 1
+	relative_position_id = GER_Found_the_GIZ
+
+	cost = 6.7
+
+	available = {
+		has_government = democratic
+	}
+
+	prerequisite = {
+		focus = GER_Found_the_GIZ
+	}
+
+	search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
+
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_Strategic_Partnership_Vietnam"
+		VIE = {
+			country_event = {
+				id = GER_Diplomacy.3 days = 1
+			}
+		}
+	}
+	ai_will_do = {
+		factor = 1
+	}
+}

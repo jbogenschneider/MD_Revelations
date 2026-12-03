@@ -125,13 +125,161 @@ endtimes_join_existing_german_nato = {
 	}
 }
 
-# UKR scope. Announce accession only after the transfer succeeds.
-endtimes_admit_ukraine_to_nato = {
-	endtimes_join_existing_german_nato = yes
+endtimes_run_nato_accessions = {
+	rev_nato_find_existing_leader = yes
 	if = {
-		limit = { is_in_faction_with = GER }
-		set_country_flag = endtimes_ukraine_nato_accession_completed
-		log = "[GetDateText]: Ukraine joined Germany's NATO."
-		country_event = { id = endtimes.49 }
+		limit = { has_event_target = rev_nato_destination }
+		event_target:rev_nato_destination = { endtimes_apply_scheduled_nato_accessions = yes }
+	}
+	else_if = {
+		limit = { NOT = { has_global_flag = endtimes_nato_destination_missing_logged } }
+		set_global_flag = endtimes_nato_destination_missing_logged
+		log = "[GetDateText]: End Times NATO accessions are waiting for NATO."
+	}
+}
+
+# ENG scope. Restoration can only join an existing NATO.
+rev_eng_rejoin_existing_nato = {
+	rev_nato_find_existing_leader = yes
+	if = {
+		limit = {
+			has_event_target = rev_nato_destination
+			event_target:rev_nato_destination = {
+				is_faction_leader = yes
+				# A British-led NATO without the original roster may be the old duplicate.
+				OR = { NOT = { tag = ENG } is_in_faction_with = POL }
+			}
+		}
+		if = {
+			limit = {
+				is_faction_leader = yes
+				NOR = {
+					tag = event_target:rev_nato_destination
+					is_in_faction_with = event_target:rev_nato_destination
+				}
+				NOT = { any_other_country = { is_in_faction_with = ENG is_subject = no } }
+			}
+			# A faction with only British subjects has nobody eligible to take over.
+			dismantle_faction = yes
+		}
+		endtimes_transfer_nato_applicant = yes
+		if = {
+			limit = {
+				OR = {
+					tag = event_target:rev_nato_destination
+					is_in_faction_with = event_target:rev_nato_destination
+				}
+			}
+			set_country_flag = rev_eng_original_nato_restored
+			log = "[GetDateText]: Restored United Kingdom confirmed in the existing NATO alliance."
+		}
+	}
+}
+
+# NATO leader scope. The shared NATO effect has already saved the destination.
+endtimes_apply_scheduled_nato_accessions = {
+	if = {
+		limit = { NOT = { has_country_flag = endtimes_nato_destination_selected_logged } }
+		set_country_flag = endtimes_nato_destination_selected_logged
+		log = "[GetDateText]: [This.GetName]: Selected as NATO leader for End Times accessions."
+	}
+	if = {
+		limit = {
+			NOT = { date < 2028.12.13 }
+			UKR = {
+				exists = yes
+				is_subject = no
+				NOT = { has_country_flag = endtimes_ukraine_nato_direct_completed }
+			}
+		}
+		UKR = {
+			endtimes_transfer_nato_applicant = yes
+			if = {
+				limit = {
+					OR = {
+						tag = event_target:rev_nato_destination
+						is_in_faction_with = event_target:rev_nato_destination
+					}
+				}
+				set_country_flag = endtimes_ukraine_nato_accession_completed
+				set_country_flag = endtimes_ukraine_nato_direct_completed
+				log = "[GetDateText]: Ukraine joined NATO. Sending the End Times WNN report."
+				news_event = { id = endtimes.49 }
+			}
+		}
+	}
+	if = {
+		limit = {
+			NOT = { date < 2029.3.2 }
+			NOT = { has_global_flag = endtimes_nato_recovery_run }
+		}
+		set_global_flag = endtimes_nato_recovery_run
+		log = "[GetDateText]: [This.GetName]: Running the End Times NATO recovery roster."
+		POR = { endtimes_transfer_nato_applicant = yes }
+		BEL = { endtimes_transfer_nato_applicant = yes }
+		HOL = { endtimes_transfer_nato_applicant = yes }
+		ROM = { endtimes_transfer_nato_applicant = yes }
+		SLV = { endtimes_transfer_nato_applicant = yes }
+		ICE = { endtimes_transfer_nato_applicant = yes }
+		SWE = { endtimes_transfer_nato_applicant = yes }
+		DEN = { endtimes_transfer_nato_applicant = yes }
+		SPR = { endtimes_transfer_nato_applicant = yes }
+		USA = { endtimes_transfer_nato_applicant = yes }
+		CAN = { endtimes_transfer_nato_applicant = yes }
+		set_global_flag = endtimes_nato_recovery_completed
+		news_event = { id = endtimes.60 }
+	}
+}
+
+# Applicant scope. Use the same faction add and membership effects as NATO roster repair.
+endtimes_transfer_nato_applicant = {
+	if = {
+		limit = { exists = yes is_subject = no }
+		if = {
+			limit = {
+				OR = {
+					is_in_faction = no
+					NOR = {
+						tag = event_target:rev_nato_destination
+						is_in_faction_with = event_target:rev_nato_destination
+					}
+				}
+			}
+			if = {
+				limit = { NOT = { has_country_flag = endtimes_nato_join_attempted_logged } }
+				set_country_flag = endtimes_nato_join_attempted_logged
+				log = "[GetDateText]: [This.GetName]: Attempting scripted End Times NATO accession."
+			}
+			# Keep the established leadership handover for applicants that lead another faction.
+			if = {
+				limit = { is_faction_leader = yes }
+				rev_nato_reseat_member = yes
+			}
+			else = {
+				if = { limit = { has_idea = MeccaPact_member } MeccaPact_leave = yes }
+				if = { limit = { has_idea = WestNATO_member } WestNATO_leave = yes }
+				if = { limit = { is_in_faction = yes } leave_faction = yes }
+				save_event_target_as = rev_nato_reunion_applicant
+				rev_nato_add_repair_member = yes
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					tag = event_target:rev_nato_destination
+					is_in_faction_with = event_target:rev_nato_destination
+				}
+			}
+			remove_ideas = CSTO_member
+			remove_from_array = { global.CSTO_member = THIS }
+			remove_from_tech_sharing_group = CSTO_Tech_Share
+			rev_nato_record_membership = yes
+			log = "[GetDateText]: [This.GetName]: Confirmed in NATO for the End Times accession."
+		}
+		else_if = {
+			limit = { NOT = { has_country_flag = endtimes_nato_join_failed_logged } }
+			set_country_flag = endtimes_nato_join_failed_logged
+			log = "[GetDateText]: [This.GetName]: Scripted End Times NATO accession did not complete."
+		}
 	}
 }

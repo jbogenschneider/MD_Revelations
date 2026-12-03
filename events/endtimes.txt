@@ -46,7 +46,7 @@ country_event = {
 	}
 }
 
-# June 5, 2029: India's government and Alex's supporters go to war.
+# June 5, 2029: India chooses whether to join the MeccaPact.
 country_event = {
 	id = endtimes.77
 	title = endtimes.77.t
@@ -64,7 +64,9 @@ country_event = {
 		has_capitulated = no
 	}
 
-	immediate = {
+	option = {
+		name = endtimes.77.a
+		ai_chance = { base = 100 }
 		if = {
 			limit = { OR = { rev_is_meccapact_faction = yes has_idea = MeccaPact_member } }
 			MeccaPact_leave = yes
@@ -128,9 +130,53 @@ country_event = {
 				}
 			}
 		}
+		if = {
+			limit = { has_civil_war = yes }
+			news_event = { id = endtimes.81 }
+		}
 	}
 
-	option = { name = endtimes.77.a }
+	option = {
+		name = endtimes.77.b
+		trigger = {
+			is_ai = no
+			is_subject = no
+			SAU = { exists = yes is_subject = no }
+		}
+		ai_chance = { base = 0 }
+		# As with the rebels, settle any wars with the pact before accession.
+		every_other_country = {
+			limit = { rev_is_meccapact_faction = yes has_war_with = RAJ }
+			white_peace = RAJ
+		}
+		MeccaPact_join = yes
+		if = {
+			limit = { rev_is_meccapact_faction = yes }
+			news_event = { id = endtimes.82 }
+		}
+	}
+}
+
+news_event = {
+	id = endtimes.81
+	title = endtimes.81.t
+	desc = endtimes.81.d
+	picture = GFX_indian_soldiers1
+	is_triggered_only = yes
+	major = yes
+	trigger = { endtimes_scenario_enabled = yes }
+	option = { name = endtimes.81.a }
+}
+
+news_event = {
+	id = endtimes.82
+	title = endtimes.82.t
+	desc = endtimes.82.d
+	picture = GFX_indian_soldiers1
+	is_triggered_only = yes
+	major = yes
+	trigger = { endtimes_scenario_enabled = yes }
+	option = { name = endtimes.82.a }
 }
 
 # September 23, 2029: Cambodia joins China's alliance in the evening.
@@ -467,6 +513,24 @@ country_event = {
 	option = { name = endtimes.58.a }
 }
 
+# Confirm the accession only after Ireland is in the faction.
+country_event = {
+	id = endtimes.80
+	title = endtimes.80.t
+	desc = endtimes.80.d
+	picture = GFX_news_nato
+	is_triggered_only = yes
+	trigger = {
+		endtimes_ireland_nato_accession_ready = yes
+		rev_is_nato_faction = yes
+	}
+	immediate = {
+		set_country_flag = endtimes_ireland_nato_accession_completed
+		log = "[GetDateText]: Ireland confirmed its NATO membership in response to Britain."
+	}
+	option = { name = endtimes.80.a }
+}
+
 # Scottish separation two days after the French split.
 country_event = {
 	id = endtimes.57
@@ -625,56 +689,13 @@ country_event = {
 	option = { name = endtimes.55.a }
 }
 
-# Local report for NATO's leader. Apply departures without individual news events.
+# Silent worldwide withdrawal. The country running the daily timer is immaterial.
 country_event = {
 	id = endtimes.54
-	title = endtimes.54.t
-	desc = endtimes.54.d
-	picture = GFX_news_nato
+	hidden = yes
 	is_triggered_only = yes
-	trigger = {
-		endtimes_scenario_enabled = yes
-		rev_is_nato_faction = yes
-		is_faction_leader = yes
-		NOT = { has_global_flag = endtimes_nato_withdrawals_completed }
-	}
-	immediate = {
-		set_global_flag = endtimes_nato_withdrawals_completed
-		if = {
-			limit = {
-				tag = USA
-				GER = { exists = yes is_subject = no is_in_faction_with = USA }
-			}
-			GER = { set_faction_leader = yes }
-		}
-		every_country = {
-			limit = {
-				exists = yes
-				rev_is_nato_faction = yes
-				OR = {
-					tag = BEL
-					tag = HOL
-					tag = HUN
-					tag = CZE
-					tag = BUL
-					tag = ROM
-					tag = LUX
-					tag = SLO
-					tag = POR
-					tag = ICE
-					tag = ITA
-					tag = SWE
-					tag = DEN
-					tag = SPR
-					tag = USA
-					tag = CAN
-				}
-			}
-			rev_nato_leave_without_news = yes
-			rev_nato_clear_accession_application = yes
-		}
-	}
-	option = { name = endtimes.54.a }
+	trigger = { endtimes_nato_withdrawals_ready = yes }
+	immediate = { endtimes_apply_nato_withdrawals = yes }
 }
 
 # Worldwide counterpart to Iran's local endtimes.26 settlement notice.
@@ -821,17 +842,17 @@ news_event = {
 	option = { name = endtimeseal.7.a }
 }
 
-# Local notice once Ukraine joins Germany's NATO on or after December 13, 2028.
-country_event = {
+# Worldwide notice once Ukraine joins NATO on or after December 13, 2028.
+news_event = {
 	id = endtimes.49
 	title = endtimes.49.t
 	desc = endtimes.49.d
 	picture = GFX_news_generic_soldiers
 	is_triggered_only = yes
+	major = yes
 	trigger = {
 		endtimes_scenario_enabled = yes
-		tag = UKR
-		has_country_flag = endtimes_ukraine_nato_accession_completed
+		UKR = { has_country_flag = endtimes_ukraine_nato_direct_completed }
 	}
 	option = { name = endtimes.49.a }
 }

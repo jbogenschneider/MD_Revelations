@@ -1,0 +1,108 @@
+add_namespace = rev_ger_democratic_restoration
+
+country_event = {
+	id = rev_ger_democratic_restoration.1
+	title = rev_ger_democratic_restoration.1.t
+	desc = rev_ger_democratic_restoration.1.d
+	picture = GFX_report_event_peace_conference
+	is_triggered_only = yes
+
+	trigger = { rev_ger_democratic_restoration_ready = yes }
+
+	immediate = {
+		set_country_flag = rev_ger_democracy_restored
+		log = "[GetDateText]: Berlin secured by a Western power; restoring German democracy."
+
+		if = {
+			limit = { is_subject = yes }
+			overlord = { set_autonomy = { target = GER autonomy_state = autonomy_free end_wars = no } }
+		}
+		if = {
+			limit = { OR = { has_idea = MeccaPact_member rev_is_meccapact_faction = yes } }
+			MeccaPact_leave = yes
+		}
+		if = {
+			limit = { NOT = { rev_is_nato_faction = yes } }
+			MeccaPact_leave_previous_alliance = yes
+			clr_global_flag = rev_nato_lock_ger_leader
+		}
+
+		# End the defeated government's wars before restoring NATO membership.
+		every_other_country = {
+			limit = { exists = yes has_war_with = GER }
+			white_peace = GER
+		}
+		45 = {
+			if = {
+				limit = { is_owned_by = GER }
+				set_state_controller_to = GER
+			}
+			else = { transfer_state_to = GER }
+		}
+		set_capital = { state = 45 }
+		if = {
+			limit = { is_government_in_exile = yes }
+			every_other_country = {
+				limit = { is_hosting_exile = GER }
+				end_exile = GER
+			}
+		}
+
+		remove_ideas = { endtimes_cabal endtimes_mark }
+		clr_country_flag = endtimes_cabal_initialized
+		rev_grant_holy_monarchy = yes
+		clr_country_flag = no_leader_change
+		set_country_flag = free_allow_parties
+		set_partyall_allowed = yes
+		clr_country_flag = free_allow_parties
+		meta_effect = {
+			text = {
+				set_politics = {
+					ruling_party = democratic
+					elections_allowed = yes
+					election_frequency = 48
+					last_election = "[YEAR].[MONTH].1"
+				}
+			}
+			YEAR = global.year
+			MONTH = global.month
+		}
+		start_politics_input = yes
+		set_variable = { party_pop_array^1 = 0.35 }
+		set_variable = { party_pop_array^2 = 0.27 }
+		set_variable = { party_pop_array^3 = 0.23 }
+		set_variable = { party_pop_array^7 = 0.08 }
+		set_variable = { party_pop_array^17 = 0.05 }
+		set_variable = { party_pop_array^20 = 0.02 }
+		add_to_array = { ruling_party = 1 } # Western conservatism.
+		add_to_array = { gov_coalition_array = 2 }
+		if = {
+			limit = { NOT = { has_character = GER_matthias_von_falkenberg } }
+			recruit_character = GER_matthias_von_falkenberg
+		}
+		promote_character = GER_matthias_von_falkenberg
+		startup_politics = yes
+		update_dirty_subideology = yes
+		endtimes_ensure_nato_membership = yes
+		if = {
+			limit = { NOT = { rev_is_nato_faction = yes } }
+			country_event = { id = rev_ger_democratic_restoration.2 days = 1 }
+		}
+	}
+
+	option = { name = rev_ger_democratic_restoration.1.a }
+}
+
+# Give the peace and alliance transitions a day to settle if entry was deferred.
+country_event = {
+	id = rev_ger_democratic_restoration.2
+	hidden = yes
+	is_triggered_only = yes
+	trigger = {
+		tag = GER
+		has_country_flag = rev_ger_democracy_restored
+		has_government = democratic
+		NOT = { rev_is_nato_faction = yes }
+	}
+	immediate = { endtimes_ensure_nato_membership = yes }
+}

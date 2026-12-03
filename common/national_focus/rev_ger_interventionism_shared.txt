@@ -1,0 +1,890 @@
+# German interventionism focuses used by both German trees.
+shared_focus = {
+	id = GER_Interventionism_for_democracy
+	icon = nato_nation
+
+	x = 40
+	y = 12
+	offset = {
+		x = 18
+		y = 0
+		trigger = { has_focus_tree = REV_GER_nato_default_focus }
+	}
+
+	cost = 4.5
+	search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
+	available = {
+		has_idea = NATO_member
+		NOT = {
+			has_country_leader = { name = "Gerhard Schröder" ruling_only = yes }
+		}
+		country_exists = SOV
+	}
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_Interventionism_for_democracy"
+		increase_intervention_law_effect = yes
+	}
+	ai_will_do = {
+		base = 1
+		modifier = {
+			factor = 0
+			has_focus_tree = REV_GER_nato_default_focus
+		}
+	}
+}
+
+shared_focus = {
+	id = GER_dismantle_russian_aggression
+	icon = antirussiaicon
+
+	x = 0
+	y = 1
+	relative_position_id = GER_Interventionism_for_democracy
+	prerequisite = {
+		focus = GER_Interventionism_for_democracy
+	}
+	cost = 4.5
+	search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
+	available = {
+		has_idea = NATO_member
+		NOT = {
+			has_country_leader = { name = "Gerhard Schröder" ruling_only = yes }
+		}
+		country_exists = SOV
+	}
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_dismantle_russian_aggression"
+		set_temp_variable = { percent_change = 1 }
+		set_temp_variable = { tag_index = GER }
+		set_temp_variable = { influence_target = EST }
+		change_influence_percentage = yes
+		set_temp_variable = { percent_change = 1 }
+		set_temp_variable = { tag_index = GER }
+		set_temp_variable = { influence_target = LAT }
+		change_influence_percentage = yes
+		set_temp_variable = { percent_change = 1 }
+		set_temp_variable = { tag_index = GER }
+		set_temp_variable = { influence_target = LIT }
+		change_influence_percentage = yes
+		set_temp_variable = { percent_change = 1 }
+		set_temp_variable = { tag_index = GER }
+		set_temp_variable = { influence_target = BLR }
+		change_influence_percentage = yes
+		set_temp_variable = { percent_change = 1 }
+		set_temp_variable = { tag_index = GER }
+		set_temp_variable = { influence_target = UKR }
+		change_influence_percentage = yes
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_defense_for_baltic_states
+	icon = baltic_entente
+
+	x = -5
+	y = 1
+	relative_position_id = GER_dismantle_russian_aggression
+	prerequisite = {
+		focus = GER_dismantle_russian_aggression
+	}
+	cost = 4.5
+	search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
+	available = {
+		has_idea = NATO_member
+		NOT = {
+			has_country_leader = { name = "Gerhard Schröder" ruling_only = yes }
+		}
+		OR = {
+			country_exists = LAT
+			country_exists = LIT
+			country_exists = EST
+		}
+	}
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_defense_for_baltic_states"
+		set_temp_variable = { percent_change = -5 }
+		set_temp_variable = { tag_index = SOV }
+		set_temp_variable = { influence_target = EST }
+		change_influence_percentage = yes
+		set_temp_variable = { percent_change = -5 }
+		set_temp_variable = { tag_index = SOV }
+		set_temp_variable = { influence_target = LAT }
+		change_influence_percentage = yes
+		set_temp_variable = { percent_change = -5 }
+		set_temp_variable = { tag_index = SOV }
+		set_temp_variable = { influence_target = LIT }
+		change_influence_percentage = yes
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_lithuanian_arms
+	icon = align_to_lithuania
+
+	x = 2
+	y = 1
+	relative_position_id = GER_defense_for_baltic_states
+	prerequisite = {
+		focus = GER_defense_for_baltic_states
+	}
+	cost = 4.5
+	search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
+	available = {
+		has_idea = NATO_member
+		NOT = {
+			has_country_leader = { name = "Gerhard Schröder" ruling_only = yes }
+		}
+		country_exists = LIT
+		NOT = {
+			has_war_with = LIT
+		}
+	}
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_lithuanian_arms"
+		set_temp_variable = { percent_change = 5.5 }
+		set_temp_variable = { tag_index = GER }
+		set_temp_variable = { influence_target = LIT }
+		change_influence_percentage = yes
+		newline = yes
+		add_equipment_to_stockpile = {
+			type = infantry_weapons
+			amount = -500
+			producer = GER
+		}
+		add_equipment_to_stockpile = {
+			type = medium_tank_amphibious_chassis
+			amount = -50
+			producer = GER
+		}
+		add_equipment_to_stockpile = {
+			type = medium_tank_chassis
+			amount = -25
+			producer = GER
+		}
+		newline = yes
+		LIT = {
+			add_equipment_to_stockpile = {
+				type = infantry_weapons
+				amount = 500
+				producer = GER
+			}
+			add_equipment_to_stockpile = {
+				type = medium_tank_amphibious_chassis
+				amount = 50
+				producer = GER
+			}
+			add_equipment_to_stockpile = {
+				type = medium_tank_chassis
+				amount = 25
+				producer = GER
+			}
+		}
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_latvian_arms
+	icon = align_to_latvia
+
+	x = 0
+	y = 1
+	relative_position_id = GER_defense_for_baltic_states
+	prerequisite = {
+		focus = GER_defense_for_baltic_states
+	}
+	cost = 4.5
+	search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
+	available = {
+		has_idea = NATO_member
+		NOT = {
+			has_country_leader = { name = "Gerhard Schröder" ruling_only = yes }
+		}
+		country_exists = LAT
+		NOT = {
+			has_war_with = LAT
+		}
+	}
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_latvian_arms"
+		set_temp_variable = { percent_change = 5.5 }
+		set_temp_variable = { tag_index = GER }
+		set_temp_variable = { influence_target = LAT }
+		change_influence_percentage = yes
+		newline = yes
+		add_equipment_to_stockpile = {
+			type = infantry_weapons
+			amount = -500
+			producer = GER
+		}
+		add_equipment_to_stockpile = {
+			type = medium_tank_amphibious_chassis
+			amount = -50
+			producer = GER
+		}
+		add_equipment_to_stockpile = {
+			type = medium_tank_chassis
+			amount = -25
+			producer = GER
+		}
+		newline = yes
+		LAT = {
+			add_equipment_to_stockpile = {
+				type = infantry_weapons
+				amount = 500
+				producer = GER
+			}
+			add_equipment_to_stockpile = {
+				type = medium_tank_amphibious_chassis
+				amount = 50
+				producer = GER
+			}
+			add_equipment_to_stockpile = {
+				type = medium_tank_chassis
+				amount = 25
+				producer = GER
+			}
+		}
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_estonian_arms
+	icon = align_to_estonia
+
+	x = -2
+	y = 1
+	relative_position_id = GER_defense_for_baltic_states
+	prerequisite = {
+		focus = GER_defense_for_baltic_states
+	}
+	cost = 4.5
+	search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
+	available = {
+		has_idea = NATO_member
+		NOT = {
+			has_country_leader = { name = "Gerhard Schröder" ruling_only = yes }
+		}
+		country_exists = EST
+		NOT = {
+			has_war_with = EST
+		}
+	}
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_estonian_arms"
+		set_temp_variable = { percent_change = 5.5 }
+		set_temp_variable = { tag_index = GER }
+		set_temp_variable = { influence_target = EST }
+		change_influence_percentage = yes
+		newline = yes
+		add_equipment_to_stockpile = {
+			type = infantry_weapons
+			amount = -500
+			producer = GER
+		}
+		add_equipment_to_stockpile = {
+			type = medium_tank_amphibious_chassis
+			amount = -50
+			producer = GER
+		}
+		add_equipment_to_stockpile = {
+			type = medium_tank_chassis
+			amount = -25
+			producer = GER
+		}
+		newline = yes
+		EST = {
+			add_equipment_to_stockpile = {
+				type = infantry_weapons
+				amount = 500
+				producer = GER
+			}
+			add_equipment_to_stockpile = {
+				type = medium_tank_amphibious_chassis
+				amount = 50
+				producer = GER
+			}
+			add_equipment_to_stockpile = {
+				type = medium_tank_chassis
+				amount = 25
+				producer = GER
+			}
+		}
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_estonian_base
+	icon = military_bases
+
+	x = -1
+	y = 2
+	relative_position_id = GER_defense_for_baltic_states
+	prerequisite = {
+		focus = GER_estonian_arms
+	}
+	cost = 4.5
+	search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
+	available = {
+		has_idea = NATO_member
+		NOT = {
+			has_country_leader = { name = "Gerhard Schröder" ruling_only = yes }
+		}
+		country_exists = EST
+		NOT = {
+			has_war_with = EST
+		}
+	}
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_estonian_base"
+		EST = {
+			country_event = {
+				id = Germany.410
+			}
+		}
+		custom_effect_tooltip = GER_more_likely_to_accept
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_lithuanian_base
+	icon = military_bases
+
+	x = 1
+	y = 2
+	relative_position_id = GER_defense_for_baltic_states
+	prerequisite = {
+		focus = GER_lithuanian_arms
+	}
+	cost = 4.5
+	search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
+	available = {
+		has_idea = NATO_member
+		NOT = {
+			has_country_leader = { name = "Gerhard Schröder" ruling_only = yes }
+		}
+		country_exists = LIT
+		NOT = {
+			has_war_with = LIT
+		}
+	}
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_lithuanian_base"
+		LIT = {
+			country_event = {
+				id = Germany.410
+			}
+		}
+		custom_effect_tooltip = GER_more_likely_to_accept
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_belarusian_democracy
+	icon = align_to_belarus
+
+	x = 0
+	y = 1
+	relative_position_id = GER_dismantle_russian_aggression
+	prerequisite = {
+		focus = GER_dismantle_russian_aggression
+	}
+	cost = 4.5
+	search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
+	available = {
+		has_idea = NATO_member
+		NOT = {
+			has_country_leader = { name = "Gerhard Schröder" ruling_only = yes }
+		}
+		country_exists = BLR
+		BLR = {
+			NOT = {
+				OR = {
+					has_government = democratic
+					has_government = neutrality
+				}
+			}
+		}
+	}
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_belarusian_democracy"
+		hidden_effect = {
+			BLR = {
+				country_event = {
+					id = Germany.237
+				}
+			}
+		}
+		set_temp_variable = { percent_change = -5 }
+		set_temp_variable = { tag_index = SOV }
+		set_temp_variable = { influence_target = BLR }
+		change_influence_percentage = yes
+		newline = yes
+		BLR = {
+			add_popularity = {
+				ideology = democratic
+				popularity = 0.05
+			}
+		}
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_topple_lukashenko
+	icon = big_papa_of_the_east
+
+	x = 1
+	y = 1
+	relative_position_id = GER_belarusian_democracy
+	mutually_exclusive = {
+		focus = GER_destroy_lukashenko
+	}
+	prerequisite = {
+		focus = GER_belarusian_democracy
+	}
+	cost = 4.5
+	search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
+	available = {
+		has_idea = NATO_member
+		NOT = {
+			has_country_leader = { name = "Gerhard Schröder" ruling_only = yes }
+		}
+		country_exists = BLR
+		BLR = {
+			NOT = {
+				OR = {
+					has_government = democratic
+					has_government = neutrality
+				}
+			}
+		}
+		NOT = {
+			has_war_with = BLR
+		}
+	}
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_topple_lukashenko"
+		set_temp_variable = { percent_change = 5 }
+		set_temp_variable = { tag_index = GER }
+		set_temp_variable = { influence_target = BLR }
+		change_influence_percentage = yes
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_destroy_lukashenko
+	icon = blr_people_militia
+
+	x = -1
+	y = 1
+	relative_position_id = GER_belarusian_democracy
+	mutually_exclusive = {
+		focus = GER_topple_lukashenko
+	}
+	prerequisite = {
+		focus = GER_belarusian_democracy
+	}
+	cost = 4.5
+	search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
+	available = {
+		has_idea = NATO_member
+		NOT = {
+			has_country_leader = { name = "Gerhard Schröder" ruling_only = yes }
+		}
+		country_exists = BLR
+		BLR = {
+			NOT = {
+				OR = {
+					has_government = democratic
+					has_government = neutrality
+				}
+			}
+		}
+	}
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_destroy_lukashenko"
+		set_temp_variable = { percent_change = -5 }
+		set_temp_variable = { tag_index = GER }
+		set_temp_variable = { influence_target = BLR }
+		change_influence_percentage = yes
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_bribe_bsf #Belarusian Security Forces
+	icon = blr_armed_force
+
+	x = -2
+	y = 2
+	relative_position_id = GER_belarusian_democracy
+	prerequisite = {
+		focus = GER_destroy_lukashenko
+	}
+	cost = 4.5
+	search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
+	available = {
+		has_idea = NATO_member
+		NOT = {
+			has_country_leader = { name = "Gerhard Schröder" ruling_only = yes }
+		}
+		country_exists = BLR
+		BLR = {
+			NOT = {
+				OR = {
+					has_government = democratic
+					has_government = neutrality
+				}
+			}
+		}
+	}
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_bribe_bsf"
+		set_temp_variable = { treasury_change = -24.00 }
+		modify_treasury_effect = yes
+		increase_corruption = yes
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_promote_civil_disobedience
+	icon = blr_allied_resolve
+
+	x = 0
+	y = 2
+	relative_position_id = GER_belarusian_democracy
+	prerequisite = {
+		focus = GER_destroy_lukashenko focus = GER_topple_lukashenko
+	}
+	cost = 4.5
+	search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
+	available = {
+		has_idea = NATO_member
+		NOT = {
+			has_country_leader = { name = "Gerhard Schröder" ruling_only = yes }
+		}
+		country_exists = BLR
+		BLR = {
+			NOT = {
+				OR = {
+					has_government = democratic
+					has_government = neutrality
+				}
+			}
+		}
+	}
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_promote_civil_disobedience"
+		country_event = {
+			id = Germany.409
+		}
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_support_opposition
+	icon = blue_democracy
+
+	x = 2
+	y = 2
+	relative_position_id = GER_belarusian_democracy
+	prerequisite = {
+		focus = GER_topple_lukashenko
+	}
+	cost = 4.5
+	search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
+	available = {
+		has_idea = NATO_member
+		NOT = {
+			has_country_leader = { name = "Gerhard Schröder" ruling_only = yes }
+		}
+		country_exists = BLR
+		BLR = {
+			NOT = {
+				OR = {
+					has_government = democratic
+					has_government = neutrality
+				}
+			}
+		}
+		NOT = {
+			has_war_with = BLR
+		}
+	}
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_support_opposition"
+		set_temp_variable = { percent_change = 2.5 }
+		set_temp_variable = { tag_index = GER }
+		set_temp_variable = { influence_target = BLR }
+		change_influence_percentage = yes
+		BLR = {
+			add_popularity = {
+				ideology = democratic
+				popularity = 0.10
+			}
+		}
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_aid_packages #"Aid" Packages (Military Equip)
+	icon = Generic_Outside_Aid
+
+	x = -1
+	y = 3
+	relative_position_id = GER_belarusian_democracy
+	prerequisite = {
+		focus = GER_promote_civil_disobedience
+	}
+	prerequisite = {
+		focus = GER_bribe_bsf
+	}
+	cost = 4.5
+	search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
+	available = {
+		has_idea = NATO_member
+		NOT = {
+			has_country_leader = { name = "Gerhard Schröder" ruling_only = yes }
+		}
+		country_exists = BLR
+		BLR = {
+			NOT = {
+				OR = {
+					has_government = democratic
+					has_government = neutrality
+				}
+			}
+		}
+	}
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_aid_packages"
+		add_equipment_to_stockpile = {
+			type = util_vehicle_equipment
+			amount = -400
+			producer = GER
+		}
+		add_equipment_to_stockpile = {
+			type = infantry_weapons
+			amount = -1230
+			producer = GER
+		}
+		add_equipment_to_stockpile = {
+			type = command_control_equipment
+			amount = -700
+			producer = GER
+		}
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_europes_last_dicatorship
+	icon = wagner_lukash
+
+	x = -1
+	y = 4
+	relative_position_id = GER_belarusian_democracy
+	prerequisite = {
+		focus = GER_aid_packages
+	}
+	cost = 4.5
+	search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
+	available = {
+		has_idea = NATO_member
+		NOT = {
+			has_country_leader = { name = "Gerhard Schröder" ruling_only = yes }
+		}
+		country_exists = BLR
+		BLR = {
+			NOT = {
+				OR = {
+					has_government = democratic
+					has_government = neutrality
+				}
+			}
+		}
+		BLR = {
+			influence_higher_60 = yes
+		}
+	}
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_europes_last_dicatorship"
+		custom_effect_tooltip = GER_BLR_CIVIL_WAR_TT
+		hidden_effect = {
+			puppet = BLR
+			BLR = {
+				set_temp_variable = { party_index = 3 }
+				set_temp_variable = { party_popularity_increase = 0.45 }
+				set_temp_variable = { temp_outlook_increase = 0.45 }
+				add_relative_party_popularity = yes
+				hidden_effect = {
+					clear_array = ruling_party
+					clear_array = gov_coalition_array
+					add_to_array = { ruling_party = 3 }
+					update_government_coalition_strength = yes
+					set_coalition_drift = yes
+					set_ruling_leader = yes
+					set_leader = yes
+					set_politics = {
+						ruling_party = democratic
+						elections_allowed = yes
+					}
+				}
+				start_civil_war = {
+					ideology = communism
+					keep_political_leader = yes
+					keep_political_party_members = yes
+					size = 0.35
+				}
+			}
+		}
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_Isolate_lukashenkos_regime
+	icon = blr_isolation
+
+	x = 1
+	y = 3
+	relative_position_id = GER_belarusian_democracy
+	prerequisite = {
+		focus = GER_promote_civil_disobedience
+	}
+	prerequisite = {
+		focus = GER_support_opposition
+	}
+	cost = 4.5
+	search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
+	available = {
+		has_idea = NATO_member
+		NOT = {
+			has_country_leader = { name = "Gerhard Schröder" ruling_only = yes }
+		}
+		country_exists = BLR
+		BLR = {
+			NOT = {
+				OR = {
+					has_government = democratic
+					has_government = neutrality
+				}
+			}
+		}
+		NOT = {
+			has_war_with = BLR
+		}
+	}
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_Isolate_lukashenkos_regime"
+		decrease_corruption = yes
+		add_stability = 0.02
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_belarusian_revolution
+	icon = blr_revoult
+
+	x = 1
+	y = 4
+	relative_position_id = GER_belarusian_democracy
+	prerequisite = {
+		focus = GER_Isolate_lukashenkos_regime
+	}
+	cost = 4.5
+	search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
+	available = {
+		has_idea = NATO_member
+		NOT = {
+			has_country_leader = { name = "Gerhard Schröder" ruling_only = yes }
+		}
+		country_exists = BLR
+		BLR = {
+			NOT = {
+				OR = {
+					has_government = democratic
+					has_government = neutrality
+				}
+			}
+		}
+		NOT = {
+			has_war_with = BLR
+		}
+		BLR = {
+			influence_higher_40 = yes
+		}
+	}
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_belarusian_revolution"
+		custom_effect_tooltip = GER_BLR_REV_TT
+		hidden_effect = {
+			BLR = {
+				set_temp_variable = { party_index = 3 }
+				set_temp_variable = { party_popularity_increase = 0.45 }
+				set_temp_variable = { temp_outlook_increase = 0.45 }
+				add_relative_party_popularity = yes
+				hidden_effect = {
+					clear_array = ruling_party
+					clear_array = gov_coalition_array
+					add_to_array = { ruling_party = 3 }
+					update_government_coalition_strength = yes
+					set_coalition_drift = yes
+					set_ruling_leader = yes
+					set_leader = yes
+					set_politics = {
+						ruling_party = democratic
+						elections_allowed = yes
+					}
+				}
+			}
+		}
+	}
+	ai_will_do = {
+		base = 1
+	}
+}

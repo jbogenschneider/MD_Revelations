@@ -329,58 +329,53 @@ influence_coup_action = {
 # Effect: delete_influencer_check
 # Purpose: This is the main effect that is used to delete an influencer
 delete_influencer_check = {
-	# Influence Array Indexer
-	# Purpose:
-	# The loop conditional is configured to remove a influencer if they fall below 0.01% influence
-	for_each_loop = {
-		array = influence_array_val
-		if = { limit = { check_variable = { influence_array_val^i < 0.01 } }
-			if = { limit = { check_variable = { influence_array^i > 0 } }
-				log = "[GetDateText]: [This.GetName]: Influencer Falling Below 0.01%. Debug Code: 1000. Influencer: [?var:influence_array^i.GetName] Index: [?i]"
-				remove_from_array = { array = influence_array index = i }
-				remove_from_array = { array = influence_array_val index = i }
+	# Iterate by descending numeric index so deleting a pair never invalidates
+	# the iterator or shifts an entry that still needs to be checked.
+	set_temp_variable = { influence_cleanup_count = influence_array^num }
+	for_loop_effect = {
+		end = influence_cleanup_count
+		value = influence_cleanup_offset
+		set_temp_variable = { influence_cleanup_index = influence_cleanup_count }
+		subtract_from_temp_variable = { influence_cleanup_index = influence_cleanup_offset }
+		subtract_from_temp_variable = { influence_cleanup_index = 1 }
+		set_temp_variable = { influence_cleanup_country = influence_array^influence_cleanup_index }
+		if = {
+			limit = {
+				OR = {
+					check_variable = { influence_array_val^influence_cleanup_index < 0.01 }
+					NOT = { country_exists = var:influence_cleanup_country }
+				}
 			}
+			remove_from_array = { array = influence_array index = influence_cleanup_index }
+			remove_from_array = { array = influence_array_val index = influence_cleanup_index }
 		}
 	}
 
-	# Delete Double Influencer
-	# Purpose:
-	# Configured to remove "Double Influencer"
-	for_each_loop = {
-		array = influence_array
-		index = i
-		# Ensures the Index is Not Empty
-		if = { limit = { NOT = { check_variable = { influence_array^i = 0 } } }
+	# Merge duplicate entries into the first occurrence before removing them.
+	set_temp_variable = { influence_cleanup_count = influence_array^num }
+	for_loop_effect = {
+		end = influence_cleanup_count
+		value = influence_cleanup_offset
+		set_temp_variable = { influence_cleanup_index = influence_cleanup_count }
+		subtract_from_temp_variable = { influence_cleanup_index = influence_cleanup_offset }
+		subtract_from_temp_variable = { influence_cleanup_index = 1 }
+		set_temp_variable = { influence_first_index = -1 }
+		for_loop_effect = {
+			end = influence_cleanup_index
+			value = influence_candidate_index
 			if = {
 				limit = {
-					any_of = {
-						array = influence_array
-						value = v
-						index = c
-						check_variable = { influence_array^c = influence_array^i }
-						NOT = { check_variable = { c = i } }
-					}
+					check_variable = { influence_first_index < 0 }
+					check_variable = { influence_array^influence_candidate_index = influence_array^influence_cleanup_index }
 				}
-				log = "[GetDateText]: [This.GetName]: Double Influencer Present. Debug Code: 1001. Influencer: [?var:influence_array^i.GetName] Index: [?i], Duplicate Influencer: [?var:influence_array^i.GetName] Index: [?c]"
-				add_to_variable = { influence_array_val^i = influence_array_val^c }
-				remove_from_array = { array = influence_array index = c }
-				remove_from_array = { array = influence_array_val index = c }
+				set_temp_variable = { influence_first_index = influence_candidate_index }
 			}
 		}
-	}
-
-
-	# Delete Non-Existent Nation
-	# Purpose:
-	# Configured to remove nations that no longer exist. i.e. They have been annexed. It is a garbage collection event.
-	for_loop_effect = {
-		end = influence_array^num
-		value = v
-		set_temp_variable = { temp_tag = 0 }
-		add_to_temp_variable = { temp_tag = influence_array^v }
-		if = { limit = { NOT = { country_exists = var:temp_tag } }
-			remove_from_array = { array = influence_array index = v }
-			remove_from_array = { array = influence_array_val index = v }
+		if = {
+			limit = { check_variable = { influence_first_index > -1 } }
+			add_to_variable = { influence_array_val^influence_first_index = influence_array_val^influence_cleanup_index }
+			remove_from_array = { array = influence_array index = influence_cleanup_index }
+			remove_from_array = { array = influence_array_val index = influence_cleanup_index }
 		}
 	}
 }

@@ -1,6 +1,5 @@
-# DDR scope. AfD is the sole legal party; other party labels use GER's setup.
+# Country scope. Install the East German government and its leader.
 endtimes_setup_east_germany_politics = {
-	set_country_flag = GER_afd_cum
 	set_popularities = {
 		democratic = 0
 		communism = 100
@@ -78,6 +77,7 @@ endtimes_create_independent_east_germany = {
 			copy_internal_factions = yes
 			remove_ideas = christian
 			add_ideas = pluralist
+			set_country_flag = GER_afd_cum
 			endtimes_setup_east_germany_politics = yes
 			ingame_startup_nations_effect = yes
 			# Snapshot Germany's researched tech and research capacity at separation,
@@ -96,6 +96,7 @@ endtimes_create_independent_east_germany = {
 					set_technology = { land_Drone_equipment3 = 1 }
 				}
 				load_oob = DDR_endtimes_berlin_drone_brigades
+				load_oob = DDR_endtimes_german_reinforcements
 				if = {
 					limit = { has_dlc = "No Step Back" }
 					load_oob = DDR_endtimes_defectors_nsb

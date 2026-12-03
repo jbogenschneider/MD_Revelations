@@ -1,0 +1,42 @@
+on_actions = {
+	on_daily_GER = {
+		effect = {
+			if = {
+				limit = {
+					has_country_flag = rev_ddr_reunification_completed
+					NOR = {
+						has_country_flag = rev_ddr_joined_frc_war
+						has_country_flag = rev_ger_democracy_restored
+						has_capitulated = yes
+					}
+					FRC = { has_war_with = FRA }
+				}
+				country_event = { id = rev_ddr_reunification.4 }
+			}
+		}
+	}
+	on_daily_DDR = {
+		effect = {
+			if = {
+				limit = {
+					has_war_with = GER
+					GER = { NOT = { has_country_flag = rev_ddr_reunification_completed } }
+					controls_province = 3547  # Bonn
+					controls_province = 11653 # Munich
+					controls_province = 9347  # Hamburg
+				}
+				country_event = { id = rev_ddr_reunification.1 }
+			}
+			if = {
+				limit = {
+					is_ai = no
+					date > 2028.12.12
+					date < 2028.12.14
+					GER = { exists = yes NOT = { has_country_flag = rev_ddr_reunification_completed } }
+					NOT = { has_country_flag = rev_ddr_reunification_choice_shown }
+				}
+				country_event = { id = rev_ddr_reunification.3 }
+			}
+		}
+	}
+}

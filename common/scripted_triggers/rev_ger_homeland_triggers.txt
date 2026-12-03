@@ -1,0 +1,9 @@
+rev_ger_homeland_government = {
+	if = {
+		limit = { has_focus_tree = REV_GER_nato_default_focus }
+		emerging_autocracy_are_in_power = yes
+	}
+	else = {
+		nationalist_fascist_are_in_power = yes
+	}
+}

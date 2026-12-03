@@ -1,0 +1,204 @@
+add_namespace = rev_ddr_reunification
+
+country_event = {
+	id = rev_ddr_reunification.1
+	hidden = yes
+	is_triggered_only = yes
+
+	trigger = {
+		tag = DDR
+		exists = yes
+		GER = { exists = yes NOT = { has_country_flag = rev_ddr_reunification_completed } }
+		OR = {
+			has_country_flag = rev_ddr_player_chose_reunification
+			AND = {
+				has_war_with = GER
+				controls_province = 3547  # Bonn
+				controls_province = 11653 # Munich
+				controls_province = 9347  # Hamburg
+			}
+		}
+	}
+
+	immediate = {
+		log = "[GetDateText]: DDR won German reunification."
+		GER = {
+			set_country_flag = rev_ddr_reunification_completed
+			if = {
+				limit = { DDR = { has_country_flag = rev_ddr_player_chose_reunification } }
+				set_country_flag = rev_ddr_reunification_by_coup
+			}
+			clr_country_flag = GER_afd_cum
+			endtimes_setup_east_germany_politics = yes
+			remove_ideas = rev_holy_monarchy
+			add_ideas = { endtimes_cabal endtimes_mark }
+			set_country_flag = endtimes_cabal_initialized
+			inherit_technology = DDR
+		}
+		every_owned_state = {
+			limit = { is_core_of = DDR }
+			add_core_of = GER
+		}
+		remove_from_array = { global.CSTO_member = DDR }
+		remove_from_array = { global.meccapact_members = DDR }
+		remove_from_array = { global.nato_members = DDR }
+
+		# Move a DDR player to the surviving tag before annexation.
+		if = {
+			limit = { is_ai = no GER = { is_ai = yes } }
+			GER = { change_tag_from = DDR }
+		}
+		GER = {
+			annex_country = { target = DDR transfer_troops = yes }
+			if = {
+				limit = { owns_state = 45 controls_state = 45 }
+				set_capital = { state = 45 } # Berlin
+			}
+			if = {
+				limit = { OR = { has_idea = NATO_member rev_is_nato_faction = yes } }
+				if = {
+					limit = { is_faction_leader = yes }
+					if = {
+						limit = { USA = { exists = yes is_subject = no is_in_faction_with = GER } }
+						USA = { set_faction_leader = yes }
+					}
+					else_if = {
+						limit = { ENG = { exists = yes is_subject = no is_in_faction_with = GER } }
+						ENG = { set_faction_leader = yes }
+					}
+					else = {
+						random_other_country = {
+							limit = { exists = yes is_subject = no is_in_faction_with = GER }
+							set_faction_leader = yes
+						}
+					}
+				}
+				# Keep recognizing NATO in saves where the faction has no template.
+				random_other_country = {
+					limit = { is_faction_leader = yes is_in_faction_with = GER }
+					save_global_event_target_as = rev_ddr_nato_successor
+					set_global_flag = rev_ddr_nato_handover
+				}
+				rev_nato_leave_without_news = yes
+			}
+			clr_global_flag = rev_nato_lock_ger_leader
+			# MeccaPact cannot admit a country still at war with a member.
+			every_other_country = {
+				limit = {
+					exists = yes
+					has_war_with = GER
+					OR = { tag = SAU rev_is_meccapact_faction = yes }
+				}
+				white_peace = GER
+			}
+			MeccaPact_join = yes
+			# Clear both the former government's focus and global-war objectives.
+			remove_wargoal = { type = puppet_wargoal_focus target = AUS }
+			remove_wargoal = { type = annex_everything target = AUS }
+			remove_wargoal = { type = puppet_wargoal_focus target = CZE }
+			remove_wargoal = { type = annex_everything target = CZE }
+			if = {
+				limit = { HOL = { exists = yes } }
+				create_wargoal = { type = puppet_wargoal_focus target = HOL }
+			}
+			if = {
+				limit = { BEL = { exists = yes } }
+				create_wargoal = { type = puppet_wargoal_focus target = BEL }
+			}
+			if = {
+				limit = { DEN = { exists = yes } }
+				create_wargoal = { type = puppet_wargoal_focus target = DEN }
+			}
+			if = {
+				limit = { FRC = { has_war_with = FRA } }
+				country_event = { id = rev_ddr_reunification.4 }
+			}
+			news_event = { id = rev_ddr_reunification.2 hours = 1 }
+		}
+	}
+}
+
+# The French war may start after German reunification in some saves.
+country_event = {
+	id = rev_ddr_reunification.4
+	hidden = yes
+	is_triggered_only = yes
+
+	trigger = {
+		tag = GER
+		has_country_flag = rev_ddr_reunification_completed
+		NOR = {
+			has_country_flag = rev_ddr_joined_frc_war
+			has_country_flag = rev_ger_democracy_restored
+			is_in_faction_with = FRA
+		}
+		FRC = { exists = yes has_war_with = FRA NOT = { has_war_with = GER } }
+	}
+
+	immediate = {
+		add_to_war = {
+			targeted_alliance = FRC
+			enemy = FRA
+			hostility_reason = asked_to_join
+			single_target_only = yes
+		}
+		if = {
+			limit = { has_war_with = FRA }
+			set_country_flag = rev_ddr_joined_frc_war
+		}
+	}
+}
+
+news_event = {
+	id = rev_ddr_reunification.2
+	title = rev_ddr_reunification.2.t
+	desc = {
+		trigger = { GER = { has_country_flag = rev_ddr_reunification_by_coup } }
+		text = rev_ddr_reunification.2.coup.d
+	}
+	desc = {
+		trigger = { GER = { NOT = { has_country_flag = rev_ddr_reunification_by_coup } } }
+		text = rev_ddr_reunification.2.d
+	}
+	picture = GFX_civil_war_world
+	is_triggered_only = yes
+	major = yes
+
+	option = {
+		name = rev_ddr_reunification.2.a
+	}
+}
+
+country_event = {
+	id = rev_ddr_reunification.3
+	title = rev_ddr_reunification.3.t
+	desc = rev_ddr_reunification.3.d
+	picture = GFX_civil_war_world
+	is_triggered_only = yes
+
+	trigger = {
+		tag = DDR
+		is_ai = no
+		GER = { exists = yes NOT = { has_country_flag = rev_ddr_reunification_completed } }
+		NOT = { has_country_flag = rev_ddr_reunification_choice_shown }
+	}
+
+	immediate = { set_country_flag = rev_ddr_reunification_choice_shown }
+
+	option = {
+		name = rev_ddr_reunification.3.a
+		ai_chance = { base = 100 }
+	}
+	option = {
+		name = rev_ddr_reunification.3.b
+		trigger = {
+			is_ai = no
+			GER = { exists = yes NOT = { has_country_flag = rev_ddr_reunification_completed } }
+		}
+		ai_chance = { base = 0 }
+		hidden_effect = {
+			set_country_flag = rev_ddr_player_chose_reunification
+			country_event = { id = rev_ddr_reunification.1 }
+		}
+	}
+}

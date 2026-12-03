@@ -1,0 +1,916 @@
+# German Homeland focuses used by both German trees.
+shared_focus = {
+	id = GER_the_homeland
+	icon = NPD_party
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	x = 44
+	y = 1
+	offset = {
+		x = -34
+		y = 12
+		trigger = { has_focus_tree = REV_GER_nato_default_focus }
+	}
+	cost = 2.3
+	available = {
+		rev_ger_homeland_government = yes
+		if = {
+			limit = { has_focus_tree = REV_GER_nato_default_focus }
+			is_ai = no
+		}
+		else = {
+			has_completed_focus = GER_stray_from_the_republic
+		}
+	}
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_the_homeland"
+		set_temp_variable = { party_index = 21 }
+		set_temp_variable = { party_popularity_increase = 0.05 }
+		set_temp_variable = { temp_outlook_increase = 0.05 }
+		add_relative_party_popularity = yes
+	}
+
+	ai_will_do = {
+		base = 0
+		modifier = {
+			factor = 1
+			has_global_flag = GER_NATIONALIST
+			NOT = { has_focus_tree = REV_GER_nato_default_focus }
+		}
+	}
+}
+
+shared_focus = {
+	id = GER_pride_in_our_history
+	icon = ger_npd_story
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	x = -1
+	y = 1
+	cost = 5.15
+	relative_position_id = GER_the_homeland
+	prerequisite = {
+		focus = GER_the_homeland
+	}
+	available = {
+		rev_ger_homeland_government = yes
+	}
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_pride_in_our_history"
+		add_ideas = GER_idea_pride_in_history
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_pro_party_protests
+	icon = ger_npd_protests
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	x = 1
+	y = 1
+	cost = 5.15
+	relative_position_id = GER_the_homeland
+	prerequisite = {
+		focus = GER_the_homeland
+	}
+	available = {
+		rev_ger_homeland_government = yes
+	}
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_pro_party_protests"
+		set_temp_variable = { party_index = 21 }
+		set_temp_variable = { party_popularity_increase = 0.05 }
+		set_temp_variable = { temp_outlook_increase = 0.025 }
+		add_relative_party_popularity = yes
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_suppress_the_liberal_menace
+	icon = ger_npd_world_no_liberals
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	x = 2
+	y = 2
+	cost = 4.5
+	relative_position_id = GER_the_homeland
+	prerequisite = {
+		focus = GER_pro_party_protests
+	}
+	available = {
+		rev_ger_homeland_government = yes
+	}
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_suppress_the_liberal_menace"
+		random_list = {
+			25 = {
+				set_temp_variable = { party_index = 1 }
+				set_temp_variable = { party_popularity_increase = -0.02 }
+				set_temp_variable = { temp_outlook_increase = -0.03 }
+				add_relative_party_popularity = yes
+			}
+			25 = {
+
+				set_temp_variable = { party_index = 16 }
+				set_temp_variable = { party_popularity_increase = -0.02 }
+				set_temp_variable = { temp_outlook_increase = -0.03 }
+				add_relative_party_popularity = yes
+			}
+			25 = {
+				set_temp_variable = { party_index = 3 }
+				set_temp_variable = { party_popularity_increase = -0.02 }
+				set_temp_variable = { temp_outlook_increase = -0.03 }
+				add_relative_party_popularity = yes
+			}
+			25 = {
+				set_temp_variable = { party_index = 17 }
+				set_temp_variable = { party_popularity_increase = -0.02 }
+				set_temp_variable = { temp_outlook_increase = -0.03 }
+				add_relative_party_popularity = yes
+			}
+		}
+		recalculate_party = yes
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_one_party_state
+	icon = NPD_law
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	x = 0
+	y = 2
+	cost = 2.3
+	relative_position_id = GER_the_homeland
+	prerequisite = {
+		focus = GER_pro_party_protests
+	}
+	prerequisite = {
+		focus = GER_pride_in_our_history
+	}
+	available = {
+		rev_ger_homeland_government = yes
+	}
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_one_party_state"
+		custom_effect_tooltip = GER_one_party_state_TT
+		set_country_flag = party0_banned
+		set_country_flag = party1_banned
+		set_country_flag = party2_banned
+		set_country_flag = party3_banned
+		set_country_flag = party4_banned
+		set_country_flag = party5_banned
+		set_country_flag = party6_banned
+		set_country_flag = party7_banned
+		if = {
+			limit = { has_focus_tree = REV_GER_nato_default_focus }
+			clr_country_flag = party8_banned
+			set_country_flag = party22_banned
+		}
+		else = {
+			set_country_flag = party8_banned
+		}
+		set_country_flag = party9_banned
+		set_country_flag = party10_banned
+		set_country_flag = party11_banned
+		set_country_flag = party12_banned
+		set_country_flag = party13_banned
+		set_country_flag = party14_banned
+		set_country_flag = party14_banned
+		set_country_flag = party15_banned
+		set_country_flag = party16_banned
+		set_country_flag = party17_banned
+		set_country_flag = party16_banned
+		set_country_flag = party17_banned
+		set_country_flag = party18_banned
+		set_country_flag = party19_banned
+		set_country_flag = party20_banned
+		set_country_flag = party21_banned
+		set_country_flag = party23_banned
+		set_country_flag = party24_banned
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_police_state
+	icon = ger_npd_police
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	x = -2
+	y = 2
+	cost = 5.2
+	relative_position_id = GER_the_homeland
+	prerequisite = {
+		focus = GER_pro_party_protests
+	}
+	prerequisite = {
+		focus = GER_pride_in_our_history
+	}
+	available = {
+		rev_ger_homeland_government = yes
+	}
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_police_state"
+		increase_policing_budget = yes
+		block_police_decrease = yes
+		if = {
+			limit = {
+				has_idea = police_05
+			}
+			custom_effect_tooltip = GER_change_public_budget
+			set_temp_variable = { GER_police_cost_change = -0.03 }
+			update_GER_police_cost = yes
+		}
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_campaign_against_eu
+	icon = ger_npd_world_antieu
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	x = -1
+	y = 3
+	cost = 2.3
+	relative_position_id = GER_the_homeland
+	prerequisite = {
+		focus = GER_police_state
+	}
+	prerequisite = {
+		focus = GER_one_party_state
+	}
+	available = {
+		rev_ger_homeland_government = yes
+	}
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_campaign_against_eu"
+		if = {
+			limit = {
+				has_idea = GER_idea_okosteuer
+			}
+			remove_ideas = GER_idea_okosteuer
+		}
+		else = {
+			remove_ideas = GER_idea_okosteuer_II
+		}
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_campaign_against_nato
+	icon = ger_npd_world_antinato
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	x = 1
+	y = 3
+	cost = 5.15
+	relative_position_id = GER_the_homeland
+	prerequisite = {
+		focus = GER_suppress_the_liberal_menace
+	}
+	prerequisite = {
+		focus = GER_one_party_state
+	}
+	available = {
+		rev_ger_homeland_government = yes
+	}
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_campaign_against_nato"
+		every_country = {
+			limit = {
+				has_idea = NATO_member
+			}
+			decrease_intervention_law_effect = yes
+			add_popularity = {
+				ideology = nationalist
+				popularity = 0.05
+			}
+			add_war_support = -0.10
+			add_stability = -0.05
+		}
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_german_global_order
+	icon = ger_npd_order
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	x = -5
+	y = 1
+	cost = 5.2
+	relative_position_id = GER_the_homeland
+	prerequisite = {
+		focus = GER_the_homeland
+	}
+	available = {
+		rev_ger_homeland_government = yes
+	}
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_german_global_order"
+		add_ideas = GER_idea_german_order
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_torment_the_false_state
+	icon = war_against_israel
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	x = -6
+	y = 2
+	cost = 3.72
+	relative_position_id = GER_the_homeland
+	prerequisite = {
+		focus = GER_german_global_order
+	}
+	mutually_exclusive = {
+		focus = GER_befriend_israel
+	}
+	available = {
+		rev_ger_homeland_government = yes
+		country_exists = ISR
+		NOT = {
+			has_war_with = ISR
+		}
+	}
+	bypass = {
+		OR = {
+			has_war_with = ISR
+			NOT = {
+				country_exists = ISR
+			}
+		}
+	}
+	will_lead_to_war_with = ISR
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_torment_the_false_state"
+		custom_effect_tooltip = GER_torment_israel_npd_TT
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_befriend_israel
+	icon = align_to_israel
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	x = -4
+	y = 2
+	cost = 3.72
+	relative_position_id = GER_the_homeland
+	prerequisite = {
+		focus = GER_german_global_order
+	}
+	mutually_exclusive = {
+		focus = GER_torment_the_false_state
+	}
+	available = {
+		rev_ger_homeland_government = yes
+		country_exists = ISR
+		NOT = {
+			has_war_with = ISR
+		}
+	}
+	bypass = {
+		OR = {
+			NOT = {
+				country_exists = ISR
+			}
+			has_war_with = ISR
+		}
+	}
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_befriend_israel"
+		set_temp_variable = { percent_change = 5 }
+		set_temp_variable = { tag_index = GER }
+		set_temp_variable = { influence_target = ISR }
+		change_influence_percentage = yes
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_friends_in_right_places #This focus refers to connections to other far rightwing parties globally
+	icon = ger_npd_croatia
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	x = -5
+	y = 3
+	cost = 2.3
+	relative_position_id = GER_the_homeland
+	prerequisite = {
+		focus = GER_torment_the_false_state focus = GER_befriend_israel
+	}
+	available = {
+		rev_ger_homeland_government = yes
+		CRO = {
+			influence_higher_20 = yes
+		}
+	}
+	bypass = {
+		OR = {
+			NOT = { country_exists = CRO }
+		}
+	}
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_friends_in_right_places"
+		country_event = {
+			id = Germany.226
+		}
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_destroy_liberal_capatilist_system
+	icon = ger_npd_no_capitalism
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	x = 5
+	y = 1
+	cost = 2.3
+	relative_position_id = GER_the_homeland
+	prerequisite = {
+		focus = GER_the_homeland
+	}
+	available = {
+		rev_ger_homeland_government = yes
+	}
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_destroy_liberal_capatilist_system"
+		swap_ideas = {
+			remove_idea = industrial_conglomerates
+			add_idea = defense_industry
+		}
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_social_security
+	icon = ger_npd_security
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	x = 6
+	y = 2
+	cost = 4.5
+	relative_position_id = GER_the_homeland
+	prerequisite = {
+		focus = GER_destroy_liberal_capatilist_system
+	}
+	available = {
+		rev_ger_homeland_government = yes
+	}
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_social_security"
+		custom_effect_tooltip = GER_change_public_budget
+		set_temp_variable = { GER_welfare_cost_change = 0.01 }
+		update_GER_welfare_cost = yes
+		newline = yes
+		add_stability = 0.03
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_blood_and_soil
+	icon = ger_npd_bloodsoil
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	x = 4
+	y = 2
+	cost = 2.3
+	relative_position_id = GER_the_homeland
+	prerequisite = {
+		focus = GER_destroy_liberal_capatilist_system
+	}
+	available = {
+		rev_ger_homeland_government = yes
+	}
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_blood_and_soil"
+		swap_ideas = {
+			remove_idea = labour_unions
+			add_idea = farmers
+		}
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_self_sufficiency
+	icon = ger_npd_self
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	x = 5
+	y = 3
+	cost = 4.5
+	relative_position_id = GER_the_homeland
+	prerequisite = {
+		focus = GER_blood_and_soil
+	}
+	prerequisite = {
+		focus = GER_social_security
+	}
+	available = {
+		rev_ger_homeland_government = yes
+		has_tech = construction3
+	}
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_self_sufficiency"
+		custom_effect_tooltip = GER_change_public_budget
+		set_temp_variable = { GER_military_cost_change = -0.05 }
+		update_GER_military_cost = yes
+		newline = yes
+		set_temp_variable = { temp_opinion = 10 }
+		change_defense_industry_opinion = yes
+		set_temp_variable = { temp_opinion = 10 }
+		change_farmers_opinion = yes
+		newline = yes
+		two_random_industrial_complex = yes
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_the_german_race
+	icon = ger_npd_race
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	x = 2
+	y = 4
+	cost = 5.2
+	relative_position_id = GER_the_homeland
+	prerequisite = {
+		focus = GER_self_sufficiency
+	}
+	prerequisite = {
+		focus = GER_campaign_against_nato
+	}
+	prerequisite = {
+		focus = GER_friends_in_right_places
+	}
+	prerequisite = {
+		focus = GER_campaign_against_eu
+	}
+	available = {
+		rev_ger_homeland_government = yes
+	}
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_the_german_race"
+		set_temp_variable = { percent_change = 5 }
+		change_domestic_influence_percentage = yes
+		newline = yes
+		add_ideas = GER_idea_against_migrants
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_tight_borders
+	icon = ger_npd_border
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	x = 1
+	y = 5
+	cost = 5.2
+	relative_position_id = GER_the_homeland
+	prerequisite = {
+		focus = GER_the_german_race
+	}
+	available = {
+		rev_ger_homeland_government = yes
+	}
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_tight_borders"
+		swap_ideas = {
+			remove_idea = GER_idea_against_migrants
+			add_idea = GER_idea_against_migrants2
+		}
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_expel_the_turks
+	icon = ger_npd_turks
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	x = 3
+	y = 5
+	cost = 4.5
+	relative_position_id = GER_the_homeland
+	prerequisite = {
+		focus = GER_the_german_race
+	}
+	available = {
+		rev_ger_homeland_government = yes
+	}
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_expel_the_turks"
+		TUR = {
+			add_stability = -0.05
+		}
+		TUR = {
+			random_core_state = {
+				add_manpower = 52200
+			}
+		}
+		GER = {
+			random_core_state = {
+				add_manpower = -52200
+			}
+		}
+		set_temp_variable = { percent_change = 2 }
+		set_temp_variable = { tag_index = GER }
+		set_temp_variable = { influence_target = TUR }
+		change_influence_percentage = yes
+		newline = yes
+		newline = yes
+		custom_effect_tooltip = GER_kebab_TT
+		newline = yes
+		add_timed_idea = {
+			idea = GER_idea_kebab_withdrawl
+			days = 30
+		}
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_swiss_incursion
+	icon = ger_npd_swiss
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	x = 2
+	y = 6
+	cost = 5.9
+	relative_position_id = GER_the_homeland
+	prerequisite = {
+		focus = GER_tight_borders
+	}
+	prerequisite = {
+		focus = GER_expel_the_turks
+	}
+	available = {
+		rev_ger_homeland_government = yes
+	}
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_swiss_incursion"
+		create_wargoal = {
+			target = SWI
+			type = annex_everything
+		}
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_return_of_militarism
+	icon = German_Specialist
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	x = -2
+	y = 4
+	cost = 5.15
+	relative_position_id = GER_the_homeland
+	prerequisite = {
+		focus = GER_self_sufficiency
+	}
+	prerequisite = {
+		focus = GER_campaign_against_nato
+	}
+	prerequisite = {
+		focus = GER_friends_in_right_places
+	}
+	prerequisite = {
+		focus = GER_campaign_against_eu
+	}
+	available = {
+		rev_ger_homeland_government = yes
+	}
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_return_of_militarism"
+		increase_military_spending = yes
+		block_defence_decrease = yes
+		if = {
+			limit = {
+				has_idea = defence_09
+			}
+			custom_effect_tooltip = GER_change_public_budget
+			set_temp_variable = { GER_military_cost_change = -0.04 }
+			update_GER_military_cost = yes
+		}
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_train_for_global_operations
+	icon = ger_npd_operations
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	x = -1
+	y = 5
+	cost = 4.5
+	relative_position_id = GER_the_homeland
+	prerequisite = {
+		focus = GER_return_of_militarism
+	}
+	available = {
+		rev_ger_homeland_government = yes
+	}
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_train_for_global_operations"
+		swap_ideas = {
+			remove_idea = GER_idea_german_order
+			add_idea = GER_idea_german_order2
+		}
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_the_new_world_police
+	icon = ger_npd_world_police
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	x = -3
+	y = 5
+	cost = 3.72
+	relative_position_id = GER_the_homeland
+	prerequisite = {
+		focus = GER_return_of_militarism
+	}
+	available = {
+		rev_ger_homeland_government = yes
+	}
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_youth_wing_militarism"
+		if = {
+			limit = {
+				has_idea = intervention_isolation
+			}
+			swap_ideas = {
+				remove_idea = intervention_isolation
+				add_idea = intervention_neo_imperialism
+			}
+		}
+
+		if = {
+			limit = {
+				has_idea = intervention_local_security
+			}
+			swap_ideas = {
+				remove_idea = intervention_local_security
+				add_idea = intervention_neo_imperialism
+			}
+		}
+
+		if = {
+			limit = {
+				has_idea = intervention_limited_interventionism
+			}
+			swap_ideas = {
+				remove_idea = intervention_limited_interventionism
+				add_idea = intervention_neo_imperialism
+			}
+		}
+
+		if = {
+			limit = {
+				has_idea = intervention_regional_interventionism
+			}
+			swap_ideas = {
+				remove_idea = intervention_regional_interventionism
+				add_idea = intervention_neo_imperialism
+			}
+		}
+
+		if = {
+			limit = {
+				has_idea = intervention_global_interventionism
+			}
+			swap_ideas = {
+				remove_idea = intervention_global_interventionism
+				add_idea = intervention_neo_imperialism
+			}
+		}
+
+		if = {
+			limit = {
+				has_idea = intervention_neo_imperialism
+			}
+			increase_military_spending = yes
+		}
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_wunder_waffen #Wonder Weapons
+	icon = ger_npd_world_wunderwaffen
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	x = -2
+	y = 6
+	cost = 5.2
+	relative_position_id = GER_the_homeland
+	prerequisite = {
+		focus = GER_train_for_global_operations
+	}
+	prerequisite = {
+		focus = GER_the_new_world_police
+	}
+	available = {
+		rev_ger_homeland_government = yes
+	}
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_wunder_waffen"
+		swap_ideas = {
+			remove_idea = GER_idea_german_order2
+			add_idea = GER_idea_german_order3
+		}
+		add_tech_bonus = {
+			name = GER_wunder_engine
+			bonus = 0.15
+			uses = 1
+			category = CAT_nuclear_weapons
+		}
+		add_tech_bonus = {
+			name = GER_wunder_engine
+			bonus = 0.20
+			uses = 1
+			technology = nuclear_engines
+		}
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+shared_focus = {
+	id = GER_our_long_lost_glory
+	icon = Raise_the_Blood_Flag
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	x = 0
+	y = 7
+	cost = 8
+	relative_position_id = GER_the_homeland
+	prerequisite = {
+		focus = GER_wunder_waffen
+	}
+	prerequisite = {
+		focus = GER_swiss_incursion
+	}
+
+	available = {
+		rev_ger_homeland_government = yes
+	}
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: Focus GER_our_long_lost_glory"
+		add_war_support = 0.15
+		set_country_flag = is_GERMAN
+		add_named_threat = {
+			threat = 10
+			name = "Germany Proclaims The 'Reich'"
+		}
+		newline = yes
+		set_cosmetic_tag = GER_fourth_reich
+		country_event = {
+			id = Germany.419
+		}
+	}
+	ai_will_do = {
+		base = 1
+	}
+}

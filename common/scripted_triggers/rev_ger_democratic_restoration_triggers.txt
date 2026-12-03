@@ -1,0 +1,14 @@
+# GER scope. Only control of the Berlin victory-point province qualifies.
+rev_ger_democratic_restoration_ready = {
+	tag = GER
+	exists = yes
+	has_capitulated = yes
+	NOT = { has_country_flag = rev_ger_democracy_restored }
+	OR = {
+		POL = { controls_province = 6521 }
+		FRA = { controls_province = 6521 }
+		ENG = { controls_province = 6521 }
+		DEN = { controls_province = 6521 }
+		USA = { controls_province = 6521 }
+	}
+}

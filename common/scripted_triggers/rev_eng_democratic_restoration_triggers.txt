@@ -1,0 +1,16 @@
+# ENG scope. Use the London victory-point province in Greater London.
+rev_eng_democratic_restoration_ready = {
+	tag = ENG
+	exists = yes
+	has_capitulated = yes
+	NOT = { has_country_flag = rev_eng_democracy_restored }
+	OR = {
+		NOR = { controls_province = 11333 }
+		USA = { controls_province = 11333 }
+		CAN = { controls_province = 11333 }
+		GER = { controls_province = 11333 }
+		FRA = { controls_province = 11333 }
+		SPR = { controls_province = 11333 }
+		HOL = { controls_province = 11333 }
+	}
+}

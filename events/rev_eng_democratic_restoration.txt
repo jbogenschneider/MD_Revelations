@@ -1,0 +1,114 @@
+add_namespace = rev_eng_democratic_restoration
+
+country_event = {
+	id = rev_eng_democratic_restoration.1
+	title = rev_eng_democratic_restoration.1.t
+	desc = rev_eng_democratic_restoration.1.d
+	picture = GFX_report_event_peace_conference
+	is_triggered_only = yes
+
+	trigger = { rev_eng_democratic_restoration_ready = yes }
+
+	immediate = {
+		set_country_flag = rev_eng_democracy_restored
+		log = "[GetDateText]: London secured by a Western power; restoring British democracy."
+
+		if = {
+			limit = { is_subject = yes }
+			overlord = { set_autonomy = { target = ENG autonomy_state = autonomy_free end_wars = no } }
+		}
+		if = {
+			limit = { OR = { has_idea = MeccaPact_member rev_is_meccapact_faction = yes } }
+			MeccaPact_leave = yes
+		}
+		if = {
+			limit = { is_faction_leader = yes rev_is_westnato_faction = yes }
+			if = {
+				limit = { CAN = { exists = yes is_subject = no is_in_faction_with = ENG } }
+				CAN = { set_faction_leader = yes set_country_flag = rev_westnato_faction_member }
+			}
+			else = {
+				random_other_country = {
+					limit = { exists = yes is_subject = no is_in_faction_with = ENG }
+					set_faction_leader = yes
+					set_country_flag = rev_westnato_faction_member
+				}
+			}
+		}
+
+		# End the defeated government's wars before restoring NATO membership.
+		every_other_country = {
+			limit = { exists = yes has_war_with = ENG }
+			white_peace = ENG
+		}
+		13 = {
+			if = {
+				limit = { is_owned_by = ENG }
+				set_state_controller_to = ENG
+			}
+			else = { transfer_state_to = ENG }
+		}
+		set_capital = { state = 13 }
+		if = {
+			limit = { is_government_in_exile = yes }
+			every_other_country = {
+				limit = { is_hosting_exile = ENG }
+				end_exile = ENG
+			}
+		}
+
+		remove_ideas = { endtimes_cabal endtimes_mark }
+		clr_country_flag = endtimes_cabal_initialized
+		rev_grant_holy_monarchy = yes
+		clr_country_flag = no_leader_change
+		set_country_flag = free_allow_parties
+		set_partyall_allowed = yes
+		clr_country_flag = free_allow_parties
+		meta_effect = {
+			text = {
+				set_politics = {
+					ruling_party = democratic
+					elections_allowed = yes
+					election_frequency = 48
+					last_election = "[YEAR].[MONTH].1"
+				}
+			}
+			YEAR = global.year
+			MONTH = global.month
+		}
+		start_politics_input = yes
+		set_variable = { party_pop_array^1 = 0.27 }
+		set_variable = { party_pop_array^2 = 0.23 }
+		set_variable = { party_pop_array^3 = 0.35 }
+		set_variable = { party_pop_array^6 = 0.08 }
+		set_variable = { party_pop_array^17 = 0.05 }
+		set_variable = { party_pop_array^20 = 0.02 }
+		add_to_array = { ruling_party = 3 } # Western social democracy.
+		add_to_array = { gov_coalition_array = 2 }
+		create_country_leader = {
+			name = "Andy Burnham"
+			picture = "gfx/leaders/ENG/Andy_Burnham.dds"
+			ideology = socialism
+			traits = { western_socialism }
+		}
+		startup_politics = yes
+		update_dirty_subideology = yes
+		rev_eng_rejoin_existing_nato = yes
+	}
+
+	option = { name = rev_eng_democratic_restoration.1.a }
+}
+
+# Retain compatibility with older saves that have this retry queued.
+country_event = {
+	id = rev_eng_democratic_restoration.2
+	hidden = yes
+	is_triggered_only = yes
+	trigger = {
+		tag = ENG
+		has_country_flag = rev_eng_democracy_restored
+		has_government = democratic
+		NOT = { has_country_flag = rev_eng_original_nato_restored }
+	}
+	immediate = { rev_eng_rejoin_existing_nato = yes }
+}

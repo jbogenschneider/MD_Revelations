@@ -1445,6 +1445,7 @@ shared_focus = {
 	relative_position_id = REV_HM_holy_monarchy
 	cost = 10
 	available = { has_idea = rev_holy_monarchy }
+	cancel = { NOT = { has_idea = rev_holy_monarchy } }
 	search_filters = { FOCUS_FILTER_INTERNAL_FACTION }
 	completion_reward = {
 		add_ideas = rev_hm_armoured_chivalry
@@ -1460,6 +1461,7 @@ shared_focus = {
 	relative_position_id = REV_HM_holy_monarchy
 	cost = 7
 	available = { has_idea = rev_holy_monarchy }
+	cancel = { NOT = { has_idea = rev_holy_monarchy } }
 	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
 	completion_reward = {
 		if = {

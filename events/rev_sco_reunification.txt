@@ -1,0 +1,215 @@
+add_namespace = rev_sco_reunification
+
+country_event = {
+	id = rev_sco_reunification.1
+	hidden = yes
+	is_triggered_only = yes
+
+	trigger = {
+		tag = SCO
+		exists = yes
+		ENG = { exists = yes NOT = { has_country_flag = rev_sco_reunification_completed } }
+		OR = {
+			has_country_flag = rev_sco_player_chose_reunification
+			AND = {
+				has_war_with = ENG
+				controls_province = 9297 # Birmingham
+				controls_province = 377  # Cardiff
+			}
+		}
+	}
+
+	immediate = {
+		log = "[GetDateText]: Scotland won British reunification."
+		ENG = {
+			set_country_flag = rev_sco_reunification_completed
+			clr_country_flag = rev_eng_democracy_restored
+			remove_ideas = rev_holy_monarchy
+			add_ideas = { endtimes_cabal endtimes_mark }
+			set_country_flag = endtimes_cabal_initialized
+			if = {
+				limit = { SCO = { has_country_flag = rev_sco_player_chose_reunification } }
+				set_country_flag = rev_sco_reunification_by_coup
+			}
+			set_temp_variable = { rev_sco_ruling_outlook = SCO.current_party_ideology_group }
+			set_politics = { ruling_party = var:rev_sco_ruling_outlook }
+			if = {
+				limit = { SCO = { has_elections = yes } }
+				set_politics = { elections_allowed = yes }
+			}
+			else = { set_politics = { elections_allowed = no } }
+
+			clear_array = ruling_party
+			for_each_loop = {
+				array = SCO.ruling_party
+				add_to_array = { ruling_party = v }
+			}
+			clear_array = gov_coalition_array
+			for_each_loop = {
+				array = SCO.gov_coalition_array
+				add_to_array = { gov_coalition_array = v }
+			}
+			clear_array = party_pop_array
+			for_each_loop = {
+				array = SCO.party_pop_array
+				add_to_array = { party_pop_array = v }
+			}
+			if = {
+				limit = { emerging_reactionaries_are_in_power = yes }
+				clr_country_flag = party7_banned
+			}
+			inherit_technology = SCO
+		}
+
+		# Transfer the sitting leader, including leaders created in existing saves.
+		random_character = {
+			limit = { is_country_leader = yes }
+			set_nationality = ENG
+			promote_character = yes
+		}
+		ENG = {
+			startup_politics = yes
+			update_dirty_subideology = yes
+		}
+		every_owned_state = {
+			limit = { is_core_of = SCO }
+			add_core_of = ENG
+		}
+		remove_from_array = { global.CSTO_member = SCO }
+		remove_from_array = { global.meccapact_members = SCO }
+		remove_from_array = { global.nato_members = SCO }
+		remove_from_array = { global.westnato_members = SCO }
+
+		if = {
+			limit = { is_ai = no ENG = { is_ai = yes } }
+			ENG = { change_tag_from = SCO }
+		}
+		ENG = {
+			annex_country = { target = SCO transfer_troops = yes }
+			if = {
+				limit = { owns_state = 13 controls_state = 13 }
+				set_capital = { state = 13 } # Greater London
+			}
+			if = {
+				limit = {
+					is_faction_leader = yes
+					OR = {
+						rev_is_westnato_faction = yes
+						rev_is_nato_faction = yes
+						has_idea = WestNATO_member
+						has_idea = NATO_member
+					}
+				}
+				if = {
+					limit = {
+						NOR = { rev_is_westnato_faction = yes has_idea = WestNATO_member }
+						USA = { exists = yes is_subject = no is_in_faction_with = ENG }
+					}
+					USA = { set_faction_leader = yes }
+				}
+				else_if = {
+					limit = { CAN = { exists = yes is_subject = no is_in_faction_with = ENG } }
+					CAN = { set_faction_leader = yes }
+				}
+				else = {
+					random_other_country = {
+						limit = { exists = yes is_subject = no is_in_faction_with = ENG }
+						set_faction_leader = yes
+					}
+				}
+			}
+			# Preserve the remaining bloc's identity even in saves with generic factions.
+			if = {
+				limit = { OR = { rev_is_westnato_faction = yes has_idea = WestNATO_member } }
+				random_other_country = {
+					limit = { is_faction_leader = yes is_in_faction_with = ENG }
+					set_country_flag = rev_westnato_faction_member
+				}
+			}
+			else_if = {
+				limit = { OR = { rev_is_nato_faction = yes has_idea = NATO_member } }
+				random_other_country = {
+					limit = { is_faction_leader = yes is_in_faction_with = ENG }
+					save_global_event_target_as = rev_sco_nato_successor
+					set_global_flag = rev_sco_nato_handover
+				}
+			}
+			if = {
+				limit = { rev_is_meccapact_faction = no }
+				MeccaPact_leave_previous_alliance = yes
+				# Peace with opposing pact members is required for admission.
+				every_other_country = {
+					limit = {
+						exists = yes
+						has_war_with = ENG
+						OR = { tag = SAU rev_is_meccapact_faction = yes }
+					}
+					white_peace = ENG
+				}
+			}
+			MeccaPact_join = yes
+			if = {
+				limit = {
+					IRE = { exists = yes }
+					NOT = { has_wargoal_against = { target = IRE type = annex_everything } }
+				}
+				create_wargoal = { type = annex_everything target = IRE }
+			}
+			news_event = { id = rev_sco_reunification.2 hours = 1 }
+		}
+	}
+}
+
+news_event = {
+	id = rev_sco_reunification.2
+	title = rev_sco_reunification.2.t
+	desc = {
+		trigger = { ENG = { has_country_flag = rev_sco_reunification_by_coup } }
+		text = rev_sco_reunification.2.coup.d
+	}
+	desc = {
+		trigger = { ENG = { NOT = { has_country_flag = rev_sco_reunification_by_coup } } }
+		text = rev_sco_reunification.2.d
+	}
+	picture = GFX_civil_war_world
+	is_triggered_only = yes
+	major = yes
+
+	option = { name = rev_sco_reunification.2.a }
+}
+
+country_event = {
+	id = rev_sco_reunification.3
+	title = rev_sco_reunification.3.t
+	desc = rev_sco_reunification.3.d
+	picture = GFX_civil_war_world
+	is_triggered_only = yes
+
+	trigger = {
+		tag = SCO
+		is_ai = no
+		NOT = { date < 2028.12.13 }
+		date < 2028.12.14
+		ENG = { exists = yes NOT = { has_country_flag = rev_sco_reunification_completed } }
+		NOT = { has_country_flag = rev_sco_reunification_choice_shown }
+	}
+
+	immediate = { set_country_flag = rev_sco_reunification_choice_shown }
+
+	option = {
+		name = rev_sco_reunification.3.a
+		ai_chance = { base = 100 }
+	}
+	option = {
+		name = rev_sco_reunification.3.b
+		trigger = {
+			is_ai = no
+			ENG = { exists = yes NOT = { has_country_flag = rev_sco_reunification_completed } }
+		}
+		ai_chance = { base = 0 }
+		hidden_effect = {
+			set_country_flag = rev_sco_player_chose_reunification
+			country_event = { id = rev_sco_reunification.1 }
+		}
+	}
+}

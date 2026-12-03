@@ -7,6 +7,30 @@ endtimes_scenario_enabled = {
 	}
 }
 
+# Ireland can respond after December 20 if alignment or the war goal arrives late.
+endtimes_ireland_nato_accession_ready = {
+	endtimes_scenario_enabled = yes
+	tag = IRE
+	exists = yes
+	NOT = { date < 2028.12.20 }
+	NOT = { has_country_flag = endtimes_ireland_nato_accession_completed }
+	ENG = {
+		exists = yes
+		OR = {
+			rev_is_meccapact_faction = yes
+			has_wargoal_against = IRE
+		}
+	}
+}
+
+# Catch up older saves during the temporary withdrawal period.
+endtimes_nato_withdrawals_ready = {
+	endtimes_scenario_enabled = yes
+	NOT = { date < 2028.11.23 }
+	date < 2028.12.2
+	NOT = { has_global_flag = endtimes_nato_tag_withdrawals_done }
+}
+
 endtimes_westnato_reunification_ready = {
 	tag = GER
 	NOT = { date < 2028.4.25 }
@@ -151,7 +175,10 @@ endtimes_russia_surrender_ready = {
 	NOT = { has_country_flag = endtimes_russia_surrender_completed }
 	any_country = {
 		controls_province = 3151 # Saint Petersburg
-		endtimes_is_russia_surrender_occupier = yes
+		OR = {
+			tag = LAT
+			endtimes_is_russia_surrender_occupier = yes
+		}
 	}
 	any_country = {
 		controls_province = 6380 # Moscow

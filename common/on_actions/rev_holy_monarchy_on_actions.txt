@@ -7,8 +7,18 @@ on_actions = {
 					NOT = { has_idea = rev_holy_monarchy }
 					OR = {
 						AND = { tag = FRA has_country_flag = endtimes_french_monarchy_restored }
-						AND = { tag = GER has_country_flag = endtimes_german_monarchy_restored }
+						AND = {
+							tag = GER
+							OR = {
+								has_country_flag = rev_ger_democracy_restored
+								AND = {
+									has_country_flag = endtimes_german_monarchy_restored
+									NOT = { has_country_flag = rev_ddr_reunification_completed }
+								}
+							}
+						}
 						AND = { tag = USA has_country_flag = endtimes_usa_christmas_reconciliation_completed }
+						AND = { tag = ENG has_country_flag = rev_eng_democracy_restored }
 					}
 				}
 				rev_grant_holy_monarchy = yes

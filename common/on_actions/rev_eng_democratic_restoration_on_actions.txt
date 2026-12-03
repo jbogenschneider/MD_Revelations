@@ -1,0 +1,19 @@
+on_actions = {
+	on_daily_ENG = {
+		effect = {
+			if = {
+				limit = { rev_eng_democratic_restoration_ready = yes }
+				country_event = { id = rev_eng_democratic_restoration.1 }
+			}
+			else_if = {
+				limit = {
+					has_country_flag = rev_eng_democracy_restored
+					has_government = democratic
+					is_subject = no
+					NOT = { has_country_flag = rev_eng_original_nato_restored }
+				}
+				rev_eng_rejoin_existing_nato = yes
+			}
+		}
+	}
+}

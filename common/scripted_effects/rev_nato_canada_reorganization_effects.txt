@@ -77,6 +77,7 @@ rev_restore_continental_nato = {
 			tag = GER
 			exists = yes
 			is_subject = no
+			NOT = { has_country_flag = rev_ddr_reunification_completed }
 			NOR = {
 				rev_is_westnato_faction = yes
 				rev_is_meccapact_faction = yes
