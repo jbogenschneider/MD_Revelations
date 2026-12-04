@@ -10,9 +10,12 @@ on_actions = {
 					has_country_flag = rev_eng_democracy_restored
 					has_government = democratic
 					is_subject = no
-					NOT = { has_country_flag = rev_eng_original_nato_restored }
+					NOR = {
+						has_country_flag = rev_eng_original_nato_restored
+						has_country_flag = rev_original_nato_restored
+					}
 				}
-				rev_eng_rejoin_existing_nato = yes
+				rev_rejoin_existing_nato_after_restoration = yes
 			}
 		}
 	}

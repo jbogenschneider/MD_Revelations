@@ -20,7 +20,7 @@ focus_tree = {
 		x = 10
 		y = 0
 
-		cost = 10
+		cost = 7
 
 		prerequisite = { }
 
@@ -46,7 +46,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = FIN_government_expansion
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = FIN_government_expansion
@@ -72,7 +72,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = FIN_expand_the_interior_ministry
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = FIN_expand_the_interior_ministry
@@ -98,7 +98,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = FIN_expand_the_interior_ministry
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = FIN_expand_the_interior_ministry
@@ -136,7 +136,7 @@ focus_tree = {
 		y = 2
 		relative_position_id = FIN_expand_the_interior_ministry
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = FIN_northern_road_maintenance
@@ -164,7 +164,7 @@ focus_tree = {
 		y = 2
 		relative_position_id = FIN_expand_the_interior_ministry
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = FIN_northern_road_maintenance
@@ -193,7 +193,7 @@ focus_tree = {
 		y = 3
 		relative_position_id = FIN_expand_the_interior_ministry
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = FIN_industrial_expansion_policy
@@ -226,7 +226,7 @@ focus_tree = {
 		y = 3
 		relative_position_id = FIN_expand_the_interior_ministry
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = FIN_industrial_expansion_policy
@@ -257,7 +257,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = FIN_government_expansion
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = FIN_government_expansion
@@ -283,7 +283,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = FIN_expand_the_financial_ministry
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = FIN_expand_the_financial_ministry
@@ -309,7 +309,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = FIN_expand_the_financial_ministry
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = FIN_expand_the_financial_ministry
@@ -348,7 +348,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = FIN_expand_the_financial_ministry
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = FIN_expand_the_financial_ministry
@@ -374,7 +374,7 @@ focus_tree = {
 		y = 2
 		relative_position_id = FIN_expand_the_financial_ministry
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = FIN_expand_valtatie_1
@@ -413,7 +413,7 @@ focus_tree = {
 		y = 2
 		relative_position_id = FIN_expand_the_financial_ministry
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = FIN_expand_valtatie_1
@@ -453,7 +453,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = FIN_government_expansion
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = FIN_government_expansion
@@ -479,7 +479,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = FIN_expand_the_foreign_ministry
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = FIN_expand_the_foreign_ministry
@@ -505,7 +505,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = FIN_expand_the_foreign_ministry
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = FIN_expand_the_foreign_ministry
@@ -547,7 +547,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = FIN_expand_the_foreign_ministry
 
-		cost = 10
+		cost = 7
 
 		prerequisite = { focus = FIN_expand_the_foreign_ministry }
 
@@ -638,7 +638,7 @@ focus_tree = {
 		y = 2
 		relative_position_id = FIN_expand_the_foreign_ministry
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			#focus = FIN_secure_european_trade_deals
@@ -679,7 +679,7 @@ focus_tree = {
 		y = 2
 		relative_position_id = FIN_expand_the_foreign_ministry
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			#focus = FIN_secure_european_trade_deals
@@ -717,7 +717,7 @@ focus_tree = {
 		y = 3
 		relative_position_id = FIN_expand_the_foreign_ministry
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = FIN_secure_european_trade_deals
@@ -756,7 +756,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = FIN_expand_the_foreign_ministry
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = FIN_expand_the_foreign_ministry
@@ -795,7 +795,7 @@ focus_tree = {
 		y = 0
 		relative_position_id = FIN_proximity_to_russia
 
-		cost = 5
+		cost = 3
 
 		prerequisite = {
 			focus = FIN_expand_the_foreign_ministry
@@ -833,7 +833,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = FIN_proximity_to_russia
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = FIN_proximity_to_russia
@@ -881,7 +881,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = FIN_proximity_to_russia
 
-		cost = 5
+		cost = 3
 
 		prerequisite = {
 			focus = FIN_proximity_to_russia
@@ -916,7 +916,7 @@ focus_tree = {
 		y = 2
 		relative_position_id = FIN_proximity_to_russia
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = FIN_proximity_to_sweden
@@ -959,7 +959,7 @@ focus_tree = {
 		y = 2
 		relative_position_id = FIN_proximity_to_russia
 
-		cost = 5
+		cost = 3
 
 		prerequisite = {
 			focus = FIN_distance_from_sweden
@@ -993,7 +993,7 @@ focus_tree = {
 		y = 3
 		relative_position_id = FIN_proximity_to_russia
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = FIN_proximity_to_the_nordic_countries
@@ -1033,7 +1033,7 @@ focus_tree = {
 		y = 3
 		relative_position_id = FIN_proximity_to_russia
 
-		cost = 5
+		cost = 3
 
 		prerequisite = {
 			focus = FIN_proximity_to_the_nordic_countries
@@ -1072,7 +1072,7 @@ focus_tree = {
 		y = 4
 		relative_position_id = FIN_proximity_to_russia
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = FIN_proximity_to_germany
@@ -1112,7 +1112,7 @@ focus_tree = {
 		y = 4
 		relative_position_id = FIN_proximity_to_russia
 
-		cost = 5
+		cost = 3
 
 		prerequisite = {
 			focus = FIN_proximity_to_germany
@@ -1151,7 +1151,7 @@ focus_tree = {
 		y = 5
 		relative_position_id = FIN_proximity_to_russia
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = FIN_proximity_to_the_united_states
@@ -1194,7 +1194,7 @@ focus_tree = {
 		y = 5
 		relative_position_id = FIN_proximity_to_russia
 
-		cost = 5
+		cost = 3
 
 		prerequisite = {
 			focus = FIN_proximity_to_the_united_states
@@ -1237,7 +1237,7 @@ focus_tree = {
 		y = 6
 		relative_position_id = FIN_proximity_to_russia
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = FIN_proximity_to_the_baltic_states
@@ -1272,7 +1272,7 @@ focus_tree = {
 		y = 6
 		relative_position_id = FIN_proximity_to_russia
 
-		cost = 5
+		cost = 3
 
 		prerequisite = {
 			focus = FIN_proximity_to_the_baltic_states
@@ -1311,7 +1311,7 @@ focus_tree = {
 		y = 7
 		relative_position_id = FIN_proximity_to_russia
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = FIN_proximity_to_poland
@@ -1350,7 +1350,7 @@ focus_tree = {
 		y = 7
 		relative_position_id = FIN_proximity_to_russia
 
-		cost = 5
+		cost = 3
 
 		prerequisite = {
 			focus = FIN_proximity_to_poland
@@ -1390,7 +1390,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = FIN_government_expansion
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = FIN_government_expansion
@@ -1416,7 +1416,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = FIN_expand_the_ministry_of_defense
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = FIN_expand_the_ministry_of_defense
@@ -1442,7 +1442,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = FIN_expand_the_ministry_of_defense
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = FIN_expand_the_ministry_of_defense
@@ -1470,7 +1470,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = FIN_expand_the_ministry_of_defense
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = FIN_expand_the_ministry_of_defense
@@ -1496,7 +1496,7 @@ focus_tree = {
 		y = 2
 		relative_position_id = FIN_expand_the_ministry_of_defense
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = FIN_reform_the_armed_forces
@@ -1535,7 +1535,7 @@ focus_tree = {
 		y = 2
 		relative_position_id = FIN_expand_the_ministry_of_defense
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = FIN_reform_the_armed_forces
@@ -1570,7 +1570,7 @@ focus_tree = {
 		y = 2
 		relative_position_id = FIN_expand_the_ministry_of_defense
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = FIN_reform_the_armed_forces
@@ -1604,7 +1604,7 @@ focus_tree = {
 		y = 3
 		relative_position_id = FIN_expand_the_ministry_of_defense
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = FIN_military_production_in_helsinki
@@ -1633,7 +1633,7 @@ focus_tree = {
 		y = 4
 		relative_position_id = FIN_expand_the_ministry_of_defense
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = FIN_military_production_in_helsinki
@@ -1676,7 +1676,7 @@ focus_tree = {
 		y = 4
 		relative_position_id = FIN_expand_the_ministry_of_defense
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = FIN_expand_upinniemi_naval_base
@@ -1723,7 +1723,7 @@ focus_tree = {
 		y = 2
 		relative_position_id = FIN_expand_the_foreign_ministry
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = FIN_adopt_a_foreign_policy_doctrine
@@ -1761,7 +1761,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = FIN_finlands_main_ally
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = FIN_finlands_main_ally
@@ -1807,7 +1807,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = FIN_germany
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = FIN_germany
@@ -1868,7 +1868,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = FIN_germany
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = FIN_germany
@@ -1901,7 +1901,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = FIN_germany
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = FIN_germany
@@ -1948,7 +1948,7 @@ focus_tree = {
 		y = 2
 		relative_position_id = FIN_germany
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = FIN_leopard_2a4_imports
@@ -2011,7 +2011,7 @@ focus_tree = {
 		y = 2
 		relative_position_id = FIN_germany
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = FIN_finnish_german_trade
@@ -2057,7 +2057,7 @@ focus_tree = {
 		y = 2
 		relative_position_id = FIN_germany
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = FIN_finnish_german_trade
@@ -2110,7 +2110,7 @@ focus_tree = {
 		y = 3
 		relative_position_id = FIN_germany
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = FIN_praise_the_kaiser
@@ -2136,7 +2136,7 @@ focus_tree = {
 		y = 3
 		relative_position_id = FIN_germany
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = FIN_join_nato
@@ -2169,7 +2169,7 @@ focus_tree = {
 		y = 4
 		relative_position_id = FIN_germany
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = FIN_restore_the_kingdom_of_finland
@@ -2205,7 +2205,7 @@ focus_tree = {
 		y = 4
 		relative_position_id = FIN_germany
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = FIN_nato_drills_on_finnish_soil
@@ -2373,7 +2373,7 @@ focus_tree = {
 		y = 5
 		relative_position_id = FIN_germany
 
-		cost = 10
+		cost = 7
 
 		prerequisite = { focus = FIN_leopard_2a4_imports }
 		prerequisite = { focus = FIN_praise_the_kaiser }
@@ -2412,7 +2412,7 @@ focus_tree = {
 		y = 5
 		relative_position_id = FIN_germany
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = FIN_import_nato_equipment
@@ -2457,7 +2457,7 @@ focus_tree = {
 		y = 6
 		relative_position_id = FIN_germany
 
-		cost = 3
+		cost = 2
 
 		prerequisite = {
 			focus = FIN_secret_preparations_of_war_against_russia
@@ -2487,7 +2487,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = FIN_finlands_main_ally
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = FIN_finlands_main_ally
@@ -2533,7 +2533,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = FIN_sweden
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = FIN_sweden
@@ -2566,7 +2566,7 @@ focus_tree = {
 		y = 2
 		relative_position_id = FIN_sweden
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = FIN_secure_swedish_minority_rights
@@ -2597,7 +2597,7 @@ focus_tree = {
 		y = 2
 		relative_position_id = FIN_sweden
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = FIN_secure_swedish_minority_rights
@@ -2638,7 +2638,7 @@ focus_tree = {
 		y = 3
 		relative_position_id = FIN_sweden
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = FIN_join_nato
@@ -2674,7 +2674,7 @@ focus_tree = {
 		y = 3
 		relative_position_id = FIN_sweden
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = FIN_ally_with_sweden
@@ -2713,7 +2713,7 @@ focus_tree = {
 		y = 4
 		relative_position_id = FIN_sweden
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = FIN_military_cooperation_with_sweden
@@ -2776,7 +2776,7 @@ focus_tree = {
 		y = 4
 		relative_position_id = FIN_sweden
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = FIN_joint_artillery_projects
@@ -2807,7 +2807,7 @@ focus_tree = {
 		y = 5
 		relative_position_id = FIN_sweden
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = FIN_import_nato_equipment
@@ -2839,7 +2839,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = FIN_finlands_main_ally
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = FIN_finlands_main_ally
@@ -2894,7 +2894,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = FIN_russia
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = FIN_russia
@@ -2943,7 +2943,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = FIN_russia
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = FIN_russia
@@ -2984,7 +2984,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = FIN_russia
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = FIN_russia
@@ -3023,7 +3023,7 @@ focus_tree = {
 		y = 2
 		relative_position_id = FIN_russia
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = FIN_political_alliance_with_vladimir_putin
@@ -3112,7 +3112,7 @@ focus_tree = {
 		y = 2
 		relative_position_id = FIN_russia
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = FIN_political_alliance_with_vladimir_putin
@@ -3157,7 +3157,7 @@ focus_tree = {
 		y = 3
 		relative_position_id = FIN_russia
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = FIN_join_csto
@@ -3192,7 +3192,7 @@ focus_tree = {
 		y = 3
 		relative_position_id = FIN_russia
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = FIN_join_csto
@@ -3251,7 +3251,7 @@ focus_tree = {
 		y = 3
 		relative_position_id = FIN_russia
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = FIN_csto_for_finnish_territories
@@ -3285,7 +3285,7 @@ focus_tree = {
 		y = 4
 		relative_position_id = FIN_russia
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = FIN_befriend_belarus
@@ -3320,7 +3320,7 @@ focus_tree = {
 		y = 4
 		relative_position_id = FIN_russia
 
-		cost = 25
+		cost = 22
 
 		prerequisite = {
 			focus = FIN_import_russian_equipment
@@ -3369,7 +3369,7 @@ focus_tree = {
 		x = 27
 		y = 0
 
-		cost = 10
+		cost = 7
 
 		available = {
 			always = no
@@ -3395,7 +3395,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = FIN_greater_finland
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = FIN_greater_finland
@@ -3429,7 +3429,7 @@ focus_tree = {
 		y = 2
 		relative_position_id = FIN_greater_finland
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = FIN_claim_the_borders_of_1938
@@ -3458,7 +3458,7 @@ focus_tree = {
 		y = 2
 		relative_position_id = FIN_greater_finland
 
-		cost = 10
+		cost = 7
 
 		prerequisite = { focus = FIN_claim_the_borders_of_1938 }
 
@@ -3485,7 +3485,7 @@ focus_tree = {
 		y = 3
 		relative_position_id = FIN_greater_finland
 
-		cost = 10
+		cost = 7
 
 		prerequisite = { focus = FIN_claim_eastern_karelia }
 		prerequisite = { focus = FIN_claim_kola }
@@ -3531,7 +3531,7 @@ shared_focus = POTEF001
 		icon = drone
 		x = 24
 		y = 4
-		cost = 3
+		cost = 2
 		search_filters = { FOCUS_FILTER_DEFENSE FOCUS_FILTER_RESEARCH }
 		prerequisite = { focus = FIN_military_import_programs }
 		available = {

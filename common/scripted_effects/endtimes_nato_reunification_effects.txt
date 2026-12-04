@@ -138,16 +138,17 @@ endtimes_run_nato_accessions = {
 	}
 }
 
-# ENG scope. Restoration can only join an existing NATO.
-rev_eng_rejoin_existing_nato = {
+# Restored country scope. Restoration can only join an existing NATO.
+rev_rejoin_existing_nato_after_restoration = {
 	rev_nato_find_existing_leader = yes
 	if = {
 		limit = {
+			is_subject = no
 			has_event_target = rev_nato_destination
 			event_target:rev_nato_destination = {
 				is_faction_leader = yes
-				# A British-led NATO without the original roster may be the old duplicate.
-				OR = { NOT = { tag = ENG } is_in_faction_with = POL }
+				# A faction led by the restored country may be the old duplicate.
+				OR = { NOT = { tag = PREV } is_in_faction_with = POL }
 			}
 		}
 		if = {
@@ -157,9 +158,9 @@ rev_eng_rejoin_existing_nato = {
 					tag = event_target:rev_nato_destination
 					is_in_faction_with = event_target:rev_nato_destination
 				}
-				NOT = { any_other_country = { is_in_faction_with = ENG is_subject = no } }
+				NOT = { any_other_country = { is_in_faction_with = PREV is_subject = no } }
 			}
-			# A faction with only British subjects has nobody eligible to take over.
+			# A faction with only subjects has nobody eligible to take over.
 			dismantle_faction = yes
 		}
 		endtimes_transfer_nato_applicant = yes
@@ -170,8 +171,8 @@ rev_eng_rejoin_existing_nato = {
 					is_in_faction_with = event_target:rev_nato_destination
 				}
 			}
-			set_country_flag = rev_eng_original_nato_restored
-			log = "[GetDateText]: Restored United Kingdom confirmed in the existing NATO alliance."
+			set_country_flag = rev_original_nato_restored
+			log = "[GetDateText]: [This.GetName]: Restoration confirmed membership in the existing NATO alliance."
 		}
 	}
 }

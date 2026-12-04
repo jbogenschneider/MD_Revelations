@@ -41,7 +41,7 @@ focus_tree = {
 		x = 22
 		y = 1
 
-		cost = 4.3
+		cost = 2.3
 
 
 		search_filters = { FOCUS_FILTER_ECONOMY }
@@ -70,7 +70,7 @@ focus_tree = {
 
 		relative_position_id = SWE_swedish_projects
 
-		cost = 8
+		cost = 5
 
 		prerequisite = {
 			focus = SWE_swedish_projects
@@ -98,7 +98,7 @@ focus_tree = {
 
 		relative_position_id = SWE_found_visit_sverige
 
-		cost = 4.3
+		cost = 2.3
 
 		prerequisite = {
 			focus = SWE_found_visit_sverige
@@ -157,7 +157,7 @@ focus_tree = {
 
 		relative_position_id = SWE_found_visit_sverige
 
-		cost = 4.3
+		cost = 2.3
 
 		prerequisite = {
 			focus = SWE_found_visit_sverige
@@ -199,7 +199,7 @@ focus_tree = {
 
 		relative_position_id = SWE_found_visit_sverige
 
-		cost = 4.3
+		cost = 2.3
 
 		prerequisite = {
 			focus = SWE_found_visit_sverige
@@ -246,7 +246,7 @@ focus_tree = {
 
 		relative_position_id = SWE_promote_lappland_and_raindeer
 
-		cost = 5
+		cost = 3
 
 		prerequisite = {
 			focus = SWE_Stockholm_and_upsala
@@ -298,7 +298,7 @@ focus_tree = {
 
 		relative_position_id = SWE_promote_lappland_and_raindeer
 
-		cost = 5
+		cost = 3
 
 		prerequisite = {
 			focus = SWE_Stockholm_and_upsala
@@ -342,7 +342,7 @@ focus_tree = {
 
 		relative_position_id = SWE_swedish_projects
 
-		cost = 4.3
+		cost = 2.3
 
 		prerequisite = {
 			focus = SWE_swedish_projects
@@ -371,7 +371,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_revitalize_the_nation
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = SWE_revitalize_the_nation
@@ -404,7 +404,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_Digital_agenda
 
-		cost = 10
+		cost = 7
 
 		
 
@@ -441,7 +441,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_Digital_agenda
 
-		cost = 10
+		cost = 7
 
 		
 
@@ -476,7 +476,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_Digital_agenda
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = SWE_Digital_agenda
@@ -548,7 +548,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_IT_skolan
 
-		cost = 10
+		cost = 7
 
 		
 
@@ -629,7 +629,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_IT_skolan
 
-		cost = 10
+		cost = 7
 
 		
 
@@ -677,7 +677,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_nordic_cooperation
 
-		cost = 8
+		cost = 5
 
 		
 
@@ -716,7 +716,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_nordic_cooperation
 
-		cost = 6
+		cost = 4
 
 		
 
@@ -753,7 +753,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_nordic_cooperation
 
-		cost = 6
+		cost = 4
 
 		
 
@@ -790,7 +790,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_E_legitimation_for_citizen
 
-		cost = 6
+		cost = 4
 
 		prerequisite = {
 			focus = SWE_IT_start_up
@@ -868,7 +868,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_second_digital_agenda
 
-		cost = 8
+		cost = 5
 
 		prerequisite = {
 			focus = SWE_second_digital_agenda
@@ -899,7 +899,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_second_digital_agenda
 
-		cost = 8
+		cost = 5
 
 		prerequisite = {
 			focus = SWE_second_digital_agenda
@@ -927,7 +927,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_second_digital_agenda
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = SWE_second_digital_agenda
@@ -958,7 +958,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_revitalize_the_nation
 
-		cost = 4.3
+		cost = 2.3
 
 		prerequisite = {
 			focus = SWE_revitalize_the_nation
@@ -988,7 +988,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_swedisch_industry
 
-		cost = 8
+		cost = 5
 
 		prerequisite = {
 			focus = SWE_swedisch_industry
@@ -1023,7 +1023,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_Pharma_industry_foundings
 
-		cost = 4.3
+		cost = 2.3
 
 		prerequisite = {
 			focus = SWE_Pharma_industry_foundings
@@ -1057,7 +1057,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_Pharmacia_focus
 
-		cost = 6
+		cost = 4
 
 		prerequisite = {
 			focus = SWE_Pharmacia_focus
@@ -1130,7 +1130,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_found_biovitrum_AB
 
-		cost = 7
+		cost = 4
 
 		prerequisite = {
 			focus = SWE_found_biovitrum_AB
@@ -1184,7 +1184,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_Pharma_industry_foundings
 
-		cost = 4.3
+		cost = 2.3
 
 		prerequisite = {
 			focus = SWE_Pharma_industry_foundings
@@ -1224,7 +1224,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_astrazeneca_focus
 
-		cost = 6
+		cost = 4
 
 		prerequisite = {
 			focus = SWE_astrazeneca_focus
@@ -1285,7 +1285,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_british_SWE_partnership
 
-		cost = 7
+		cost = 4
 
 		prerequisite = {
 			focus = SWE_british_SWE_partnership
@@ -1379,7 +1379,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_astrazeneca_focus
 
-		cost = 6
+		cost = 4
 
 		prerequisite = {
 			focus = SWE_astrazeneca_focus
@@ -1426,7 +1426,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_biotech_startups
 
-		cost = 7
+		cost = 4
 
 		prerequisite = {
 			focus = SWE_biotech_startups
@@ -1461,7 +1461,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_cooperation_with_universities
 
-		cost = 4.3
+		cost = 2.3
 
 		prerequisite = {
 			focus = SWE_cooperation_with_universities
@@ -1506,7 +1506,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_cooperation_with_universities
 
-		cost = 4.3
+		cost = 2.3
 
 		prerequisite = {
 			focus = SWE_cooperation_with_universities
@@ -1545,7 +1545,7 @@ focus_tree = {
 		y = 2
 		relative_position_id = SWE_swedisch_industry
 
-		cost = 7
+		cost = 4
 
 		prerequisite = { focus = SWE_swedisch_industry }
 		search_filters = { FOCUS_FILTER_ENVIRONMENT FOCUS_FILTER_RENEWABLE_ENERGY_INFRASTRUCTURE FOCUS_FILTER_RESOURCE }
@@ -1566,7 +1566,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_Vattenfall_restructure
 
-		cost = 4.3
+		cost = 2.3
 
 		prerequisite = {
 			focus = SWE_Vattenfall_restructure
@@ -1618,7 +1618,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_Vattenfall_restructure
 
-		cost = 4.3
+		cost = 2.3
 
 		prerequisite = {
 			focus = SWE_Vattenfall_restructure
@@ -1671,7 +1671,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_Vattenfall_restructure
 
-		cost = 4.3
+		cost = 2.3
 
 		prerequisite = {
 			focus = SWE_Vattenfall_restructure
@@ -1723,7 +1723,7 @@ focus_tree = {
 		y = 2
 		relative_position_id = SWE_Vattenfall_restructure
 
-		cost = 4
+		cost = 3
 
 		prerequisite = {
 			focus = SWE_Vattenfall_PL
@@ -1766,7 +1766,7 @@ focus_tree = {
 		y = 2
 		relative_position_id = SWE_Vattenfall_restructure
 
-		cost = 5
+		cost = 3
 
 		prerequisite = {
 			focus = SWE_Vattenfall_PL
@@ -1811,7 +1811,7 @@ focus_tree = {
 		y = 3
 		relative_position_id = SWE_Vattenfall_restructure
 
-		cost = 8
+		cost = 5
 
 		prerequisite = {
 			focus = SWE_Vattenfall_windparks
@@ -1887,7 +1887,7 @@ focus_tree = {
 		y = 3
 		relative_position_id = SWE_Vattenfall_restructure
 
-		cost = 8
+		cost = 5
 
 		prerequisite = {
 			focus = SWE_Vattenfall_windparks
@@ -1939,7 +1939,7 @@ focus_tree = {
 		y = 3
 		relative_position_id = SWE_Vattenfall_restructure
 
-		cost = 8
+		cost = 5
 
 		prerequisite = {
 			focus = SWE_Vattenfall_windparks
@@ -2021,7 +2021,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_swedisch_industry
 
-		cost = 7
+		cost = 4
 
 		prerequisite = {
 			focus = SWE_swedisch_industry
@@ -2058,7 +2058,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_heavy_industry_expansion
 
-		cost = 8
+		cost = 5
 
 		prerequisite = {
 			focus = SWE_heavy_industry_expansion
@@ -2107,7 +2107,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_Mechanic_sector
 
-		cost = 4.3
+		cost = 2.3
 
 		prerequisite = {
 			focus = SWE_Mechanic_sector
@@ -2146,7 +2146,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_Mechanic_sector
 
-		cost = 4.3
+		cost = 2.3
 
 		prerequisite = {
 			focus = SWE_Mechanic_sector
@@ -2190,7 +2190,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_Mechanic_sector
 
-		cost = 4.3
+		cost = 2.3
 
 		prerequisite = {
 			focus = SWE_Mechanic_sector
@@ -2227,7 +2227,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_SSAB
 
-		cost = 6
+		cost = 4
 
 		prerequisite = {
 			focus = SWE_SSAB
@@ -2279,7 +2279,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_SSAB
 
-		cost = 6
+		cost = 4
 
 		prerequisite = {
 			focus = SWE_SSAB
@@ -2334,7 +2334,7 @@ focus_tree = {
 		y = 2
 		relative_position_id = SWE_SSAB
 
-		cost = 8
+		cost = 5
 
 		prerequisite = {
 			focus = SWE_focus_on_sveden
@@ -2375,7 +2375,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_heavy_industry_expansion
 
-		cost = 8
+		cost = 5
 
 		prerequisite = {
 			focus = SWE_heavy_industry_expansion
@@ -2416,7 +2416,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_automotive_Sector
 
-		cost = 6
+		cost = 4
 
 		prerequisite = {
 			focus = SWE_automotive_Sector
@@ -2463,7 +2463,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_automotive_Sector
 
-		cost = 6
+		cost = 4
 
 		prerequisite = {
 			focus = SWE_automotive_Sector
@@ -2510,7 +2510,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_automotive_Sector
 
-		cost = 6
+		cost = 4
 
 		prerequisite = {
 			focus = SWE_automotive_Sector
@@ -2557,7 +2557,7 @@ focus_tree = {
 		y = 2
 		relative_position_id = SWE_automotive_Sector
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = SWE_attract_partners_japan
@@ -2607,7 +2607,7 @@ focus_tree = {
 		y = 2
 		relative_position_id = SWE_automotive_Sector
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = SWE_attract_partners_japan
@@ -2679,7 +2679,7 @@ focus_tree = {
 		y = 2
 		relative_position_id = SWE_attract_partners_USA
 
-		cost = 7
+		cost = 4
 
 		prerequisite = {
 			focus = SWE_in_market_production
@@ -2729,7 +2729,7 @@ focus_tree = {
 		y = 2
 		relative_position_id = SWE_attract_partners_USA
 
-		cost = 7
+		cost = 4
 
 		prerequisite = {
 			focus = SWE_in_market_production
@@ -2775,7 +2775,7 @@ focus_tree = {
 		y = 2
 		relative_position_id = SWE_attract_partners_USA
 
-		cost = 7
+		cost = 4
 
 		prerequisite = {
 			focus = SWE_in_market_production
@@ -2825,7 +2825,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_heavy_industry_expansion
 
-		cost = 8
+		cost = 5
 
 		prerequisite = { focus = SWE_heavy_industry_expansion }
 
@@ -2861,7 +2861,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_excavation
 
-		cost = 4.3
+		cost = 2.3
 
 		prerequisite = {
 			focus = SWE_excavation
@@ -2905,7 +2905,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_Kiruna_mine
 
-		cost = 7
+		cost = 4
 
 		prerequisite = {
 			focus = SWE_Kiruna_mine
@@ -2949,7 +2949,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_excavation
 
-		cost = 4.3
+		cost = 2.3
 
 		prerequisite = {
 			focus = SWE_excavation
@@ -2992,7 +2992,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_Aitik
 
-		cost = 7
+		cost = 4
 
 		prerequisite = {
 			focus = SWE_Aitik
@@ -3039,7 +3039,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_excavation
 
-		cost = 5
+		cost = 3
 
 		prerequisite = {
 			focus = SWE_excavation
@@ -3080,7 +3080,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_sandvik_invest
 
-		cost = 7
+		cost = 4
 
 		prerequisite = {
 			focus = SWE_sandvik_invest
@@ -3118,7 +3118,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_improve_mining_equipment
 
-		cost = 7
+		cost = 4
 
 		prerequisite = {
 			focus = SWE_improve_mining_equipment
@@ -3155,7 +3155,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_improve_mining_equipment
 
-		cost = 7
+		cost = 4
 
 		prerequisite = {
 			focus = SWE_improve_mining_equipment
@@ -3195,7 +3195,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_revitalize_the_nation
 
-		cost = 8
+		cost = 5
 
 		prerequisite = {
 			focus = SWE_revitalize_the_nation
@@ -3219,7 +3219,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_Riksbanken_souveranity
 
-		cost = 5
+		cost = 3
 
 		prerequisite = {
 			focus = SWE_Riksbanken_souveranity
@@ -3253,7 +3253,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_AP_fonderna_restructure
 
-		cost = 6
+		cost = 4
 
 		prerequisite = {
 			focus = SWE_AP_fonderna_restructure
@@ -3286,7 +3286,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_AP_fonderna_restructure
 
-		cost = 6
+		cost = 4
 
 		prerequisite = {
 			focus = SWE_AP_fonderna_restructure
@@ -3331,7 +3331,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_global_investments
 
-		cost = 5
+		cost = 3
 
 		prerequisite = {
 			focus = SWE_global_investments
@@ -3358,7 +3358,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_transparency_law
 
-		cost = 7
+		cost = 4
 
 		prerequisite = {
 			focus = SWE_transparency_law
@@ -3395,7 +3395,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_transparency_law
 
-		cost = 7
+		cost = 4
 
 		prerequisite = {
 			focus = SWE_transparency_law
@@ -3426,7 +3426,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_Pension_only
 
-		cost = 7
+		cost = 4
 
 		prerequisite = {
 			focus = SWE_Norwegian_fond_model
@@ -3460,7 +3460,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_Riksbanken_souveranity
 
-		cost = 5
+		cost = 3
 
 		prerequisite = {
 			focus = SWE_Riksbanken_souveranity
@@ -3482,7 +3482,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_Riksbanken_souveranity
 
-		cost = 5
+		cost = 3
 
 		prerequisite = {
 			focus = SWE_Riksbanken_souveranity
@@ -3510,7 +3510,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_kosolidate_budgets
 
-		cost = 6
+		cost = 4
 
 		prerequisite = { focus = SWE_kosolidate_budgets }
 		prerequisite = { focus = SWE_inflation_goal }
@@ -3545,7 +3545,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_kosolidate_budgets
 
-		cost = 6
+		cost = 4
 
 		prerequisite = {
 			focus = SWE_kosolidate_budgets
@@ -3577,7 +3577,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_regularly_bond_trade
 
-		cost = 5
+		cost = 3
 
 		prerequisite = {
 			focus = SWE_no_bonds_just_gold
@@ -3605,7 +3605,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_stabilize_the_exchange
 
-		cost = 7
+		cost = 4
 
 		prerequisite = {
 			focus = SWE_stabilize_the_exchange
@@ -3640,7 +3640,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_stabilize_the_exchange
 
-		cost = 7
+		cost = 4
 
 		prerequisite = {
 			focus = SWE_stabilize_the_exchange
@@ -3682,7 +3682,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_Back_up_Privat_banks
 
-		cost = 7
+		cost = 4
 
 		prerequisite = {
 			focus = SWE_Back_up_Privat_banks
@@ -3711,7 +3711,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_Back_up_Privat_banks
 
-		cost = 7
+		cost = 4
 
 		prerequisite = {
 			focus = SWE_Back_up_Privat_banks
@@ -3742,7 +3742,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_swedish_projects
 
-		cost = 7
+		cost = 4
 
 		prerequisite = {
 			focus = SWE_swedish_projects
@@ -3790,7 +3790,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_infrastructure_projects
 
-		cost = 7
+		cost = 4
 
 		prerequisite = {
 			focus = SWE_infrastructure_projects
@@ -3840,7 +3840,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_infrastructure_projects
 
-		cost = 9
+		cost = 6
 
 		prerequisite = {
 			focus = SWE_infrastructure_projects
@@ -3890,7 +3890,7 @@ focus_tree = {
 		y = 2
 		relative_position_id = SWE_infrastructure_projects
 
-		cost = 7
+		cost = 4
 
 		prerequisite = {
 			focus = SWE_infrastructure_projects
@@ -3924,7 +3924,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_infrastructure_projects
 
-		cost = 9
+		cost = 6
 
 		prerequisite = {
 			focus = SWE_infrastructure_projects
@@ -3981,7 +3981,7 @@ focus_tree = {
 		y = 2
 		relative_position_id = SWE_expand_malmo_harbor
 
-		cost = 9
+		cost = 6
 
 		prerequisite = {
 			focus = SWE_expand_malmo_harbor
@@ -4019,7 +4019,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_infrastructure_projects
 
-		cost = 7
+		cost = 4
 
 		
 
@@ -4067,7 +4067,7 @@ focus_tree = {
 		y = 2
 		relative_position_id = SWE_expand_stockholm_harbor
 
-		cost = 9
+		cost = 6
 
 		prerequisite = {
 			focus = SWE_expand_stockholm_harbor
@@ -4106,7 +4106,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_SBUF
 
-		cost = 8
+		cost = 5
 
 		prerequisite = {
 			focus = SWE_SBUF
@@ -4168,7 +4168,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_SBUF
 
-		cost = 8
+		cost = 5
 
 		prerequisite = {
 			focus = SWE_SBUF
@@ -4240,7 +4240,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_expand_e6
 
-		cost = 8
+		cost = 5
 
 		prerequisite = {
 			focus = SWE_expand_e6
@@ -4284,7 +4284,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_expand_stockholm_harbor
 
-		cost = 7
+		cost = 4
 
 		prerequisite = {
 			focus = SWE_expand_stockholm_harbor
@@ -4355,7 +4355,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_expand_stockholm_harbor
 
-		cost = 7
+		cost = 4
 
 		prerequisite = {
 			focus = SWE_expand_stockholm_harbor
@@ -4425,7 +4425,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_expand_malmo_harbor
 
-		cost = 9
+		cost = 6
 
 		prerequisite = {
 			focus = SWE_expand_malmo_harbor
@@ -4468,7 +4468,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_expand_malmo_harbor
 
-		cost = 9
+		cost = 6
 
 		
 
@@ -4509,7 +4509,7 @@ focus_tree = {
 		x = 35
 		y = 10
 
-		cost = 5
+		cost = 3
 
 		available = {
 			is_subject = no
@@ -4539,7 +4539,7 @@ focus_tree = {
 		x = -16
 		y = 1
 		relative_position_id = SWE_the_New_army
-		cost = 6
+		cost = 4
 		prerequisite = { focus = SWE_the_New_army }
 
 		available = {
@@ -4571,7 +4571,7 @@ focus_tree = {
 		x = -3
 		y = 1
 		relative_position_id = SWE_Navy_reforms
-		cost = 7
+		cost = 4
 		prerequisite = { focus = SWE_Navy_reforms }
 
 		mutually_exclusive = { focus = SWE_Brown_water_doctrine }
@@ -4604,7 +4604,7 @@ focus_tree = {
 		x = -2
 		y = 1
 		relative_position_id = SWE_Green_water_doctrine
-		cost = 6
+		cost = 4
 		prerequisite = { focus = SWE_Green_water_doctrine }
 
 		search_filters = { FOCUS_FILTER_MILITARY FOCUS_FILTER_NAVY }
@@ -4629,7 +4629,7 @@ focus_tree = {
 		x = 0
 		y = 1
 		relative_position_id = SWE_Green_water_doctrine
-		cost = 6
+		cost = 4
 		prerequisite = { focus = SWE_Green_water_doctrine }
 
 		search_filters = { FOCUS_FILTER_MILITARY FOCUS_FILTER_NAVY }
@@ -4653,7 +4653,7 @@ focus_tree = {
 		x = 2
 		y = 1
 		relative_position_id = SWE_Green_water_doctrine
-		cost = 6
+		cost = 4
 		prerequisite = { focus = SWE_Green_water_doctrine }
 
 		search_filters = { FOCUS_FILTER_MILITARY FOCUS_FILTER_NAVY }
@@ -4678,7 +4678,7 @@ focus_tree = {
 		x = -1
 		y = 1
 		relative_position_id = SWE_Improve_asw_training
-		cost = 6
+		cost = 4
 		prerequisite = {
 			focus = SWE_combined_arms_operation
 			focus = SWE_Expand_coastal_patrols
@@ -4707,7 +4707,7 @@ focus_tree = {
 		x = -3
 		y = 1
 		relative_position_id = SWE_Improve_asw_training
-		cost = 7
+		cost = 4
 		prerequisite = {
 			focus = SWE_combined_arms_operation
 			focus = SWE_Expand_coastal_patrols
@@ -4737,7 +4737,7 @@ focus_tree = {
 		x = 1
 		y = 1
 		relative_position_id = SWE_balanced_task_force_doctrine
-		cost = 6
+		cost = 4
 		prerequisite = { focus = SWE_balanced_task_force_doctrine }
 		prerequisite = { focus = SWE_improve_Radar_and_rec }
 
@@ -4764,7 +4764,7 @@ focus_tree = {
 		x = 3
 		y = 1
 		relative_position_id = SWE_Navy_reforms
-		cost = 7
+		cost = 4
 		prerequisite = { focus = SWE_Navy_reforms }
 
 		mutually_exclusive = { focus = SWE_Green_water_doctrine }
@@ -4796,7 +4796,7 @@ focus_tree = {
 		x = -2
 		y = 1
 		relative_position_id = SWE_Brown_water_doctrine
-		cost = 6
+		cost = 4
 		prerequisite = { focus = SWE_Brown_water_doctrine }
 
 		search_filters = { FOCUS_FILTER_MILITARY FOCUS_FILTER_NAVY }
@@ -4821,7 +4821,7 @@ focus_tree = {
 		x = 0
 		y = 1
 		relative_position_id = SWE_Brown_water_doctrine
-		cost = 6
+		cost = 4
 		prerequisite = { focus = SWE_Brown_water_doctrine }
 
 		search_filters = { FOCUS_FILTER_MILITARY FOCUS_FILTER_NAVY }
@@ -4846,7 +4846,7 @@ focus_tree = {
 		x = 2
 		y = 1
 		relative_position_id = SWE_Brown_water_doctrine
-		cost = 6
+		cost = 4
 		prerequisite = { focus = SWE_Brown_water_doctrine }
 
 		search_filters = { FOCUS_FILTER_MILITARY FOCUS_FILTER_NAVY }
@@ -4871,7 +4871,7 @@ focus_tree = {
 		x = -1
 		y = 2
 		relative_position_id = SWE_Brown_water_doctrine
-		cost = 7
+		cost = 4
 		prerequisite = {
 			focus = SWE_Expand_Coast_and_river_patrols
 			focus = SWE_Baltic_minefield_planning
@@ -4902,7 +4902,7 @@ focus_tree = {
 		x = 1
 		y = 2
 		relative_position_id = SWE_Brown_water_doctrine
-		cost = 6
+		cost = 4
 		prerequisite = {
 			focus = SWE_Expand_Coast_and_river_patrols
 			focus = SWE_Baltic_minefield_planning
@@ -4931,7 +4931,7 @@ focus_tree = {
 		x = -1
 		y = 1
 		relative_position_id = SWE_Homewater_intervention
-		cost = 6
+		cost = 4
 		prerequisite = { focus = SWE_Homewater_intervention }
 		prerequisite = { focus = SWE_archipelago_warfare }
 
@@ -4957,7 +4957,7 @@ focus_tree = {
 		x = 0
 		y = 3
 		relative_position_id = SWE_Navy_reforms
-		cost = 6
+		cost = 4
 		prerequisite = { focus = SWE_Navy_reforms }
 
 		available = {
@@ -4985,7 +4985,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_Improve_mine_warfare
 
-		cost = 8
+		cost = 5
 
 		prerequisite = {
 			focus = SWE_Improve_mine_warfare
@@ -5026,7 +5026,7 @@ focus_tree = {
 		x = -1
 		y = 1
 		relative_position_id = SWE_Interbranch_commando
-		cost = 6
+		cost = 4
 		prerequisite = { focus = SWE_Interbranch_commando }
 
 		search_filters = { FOCUS_FILTER_MILITARY FOCUS_FILTER_NAVY }
@@ -5054,7 +5054,7 @@ focus_tree = {
 		x = 1
 		y = 1
 		relative_position_id = SWE_Interbranch_commando
-		cost = 6
+		cost = 4
 		prerequisite = { focus = SWE_Interbranch_commando }
 
 		search_filters = { FOCUS_FILTER_MILITARY FOCUS_FILTER_NAVY }
@@ -5082,7 +5082,7 @@ focus_tree = {
 		x = -1
 		y = 1
 		relative_position_id = SWE_Improve_marine_infantry
-		cost = 6
+		cost = 4
 		prerequisite = { focus = SWE_Improve_marine_infantry }
 		prerequisite = { focus = SWE_Realtime_data_sharing }
 
@@ -5116,7 +5116,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_improved_amphibious_units
 
-		cost = 15
+		cost = 12
 
 		
 
@@ -5152,7 +5152,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_modernize_marinen_effort
 
-		cost = 10
+		cost = 7
 
 		
 
@@ -5188,7 +5188,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_modernize_marinen_effort
 
-		cost = 10
+		cost = 7
 
 		
 
@@ -5222,7 +5222,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_hms_uppland
 
-		cost = 10
+		cost = 7
 
 		
 
@@ -5255,7 +5255,7 @@ focus_tree = {
 		x = 15
 		y = 1
 		relative_position_id = SWE_the_New_army
-		cost = 7
+		cost = 4
 		prerequisite = { focus = SWE_the_New_army }
 
 		available = {
@@ -5280,7 +5280,7 @@ focus_tree = {
 		x = -2
 		y = 1
 		relative_position_id = SWE_Airforce_structure
-		cost = 6
+		cost = 4
 		prerequisite = { focus = SWE_Airforce_structure }
 
 		search_filters = { FOCUS_FILTER_MILITARY FOCUS_FILTER_AIRCRAFT }
@@ -5301,7 +5301,7 @@ focus_tree = {
 		x = 2
 		y = 1
 		relative_position_id = SWE_Airforce_structure
-		cost = 6
+		cost = 4
 		prerequisite = { focus = SWE_Airforce_structure }
 
 		search_filters = { FOCUS_FILTER_MILITARY FOCUS_FILTER_AIRCRAFT }
@@ -5322,7 +5322,7 @@ focus_tree = {
 		x = 0
 		y = 1
 		relative_position_id = SWE_Airforce_structure
-		cost = 6
+		cost = 4
 		prerequisite = { focus = SWE_Airforce_structure }
 
 		search_filters = { FOCUS_FILTER_MILITARY FOCUS_FILTER_AIRCRAFT }
@@ -5348,7 +5348,7 @@ focus_tree = {
 		x = -2
 		y = 2
 		relative_position_id = SWE_Airforce_structure
-		cost = 8
+		cost = 5
 		prerequisite = { focus = SWE_enhance_pilot_training }
 
 		available = {
@@ -5385,7 +5385,7 @@ focus_tree = {
 		x = -1
 		y = 1
 		relative_position_id = SWE_strike_focus
-		cost = 6
+		cost = 4
 		prerequisite = { focus = SWE_strike_focus }
 
 		search_filters = { FOCUS_FILTER_MILITARY FOCUS_FILTER_AIRCRAFT }
@@ -5409,7 +5409,7 @@ focus_tree = {
 		x = 1
 		y = 1
 		relative_position_id = SWE_strike_focus
-		cost = 6
+		cost = 4
 		prerequisite = { focus = SWE_strike_focus }
 
 		search_filters = { FOCUS_FILTER_MILITARY FOCUS_FILTER_AIRCRAFT }
@@ -5435,7 +5435,7 @@ focus_tree = {
 		x = 2
 		y = 2
 		relative_position_id = SWE_Airforce_structure
-		cost = 8
+		cost = 5
 		prerequisite = { focus = SWE_enhance_pilot_training }
 
 		search_filters = { FOCUS_FILTER_MILITARY FOCUS_FILTER_AIRCRAFT }
@@ -5472,7 +5472,7 @@ focus_tree = {
 		x = 1
 		y = 1
 		relative_position_id = SWE_interception_focus
-		cost = 6
+		cost = 4
 		prerequisite = { focus = SWE_interception_focus }
 
 		search_filters = { FOCUS_FILTER_MILITARY FOCUS_FILTER_AIRCRAFT }
@@ -5497,7 +5497,7 @@ focus_tree = {
 		x = -1
 		y = 1
 		relative_position_id = SWE_interception_focus
-		cost = 6
+		cost = 4
 		prerequisite = { focus = SWE_interception_focus }
 
 		search_filters = { FOCUS_FILTER_MILITARY FOCUS_FILTER_AIRCRAFT }
@@ -5523,7 +5523,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_Integrated_strike_tactics
 
-		cost = 10
+		cost = 7
 
 		
 
@@ -5568,7 +5568,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_next_generation_gripen
 
-		cost = 10
+		cost = 7
 
 		
 
@@ -5601,7 +5601,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_next_generation_gripen
 
-		cost = 10
+		cost = 7
 
 		
 
@@ -5650,7 +5650,7 @@ focus_tree = {
 		x = 3
 		y = 1
 		relative_position_id = SWE_next_generation_gripen
-		cost = 6
+		cost = 4
 
 		prerequisite = {
 			focus = SWE_next_generation_gripen
@@ -5685,7 +5685,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_next_generation_gripen
 
-		cost = 10
+		cost = 7
 
 		
 
@@ -5714,7 +5714,7 @@ focus_tree = {
 		x = 0
 		y = 2
 		relative_position_id = SWE_next_generation_gripen
-		cost = 9
+		cost = 6
 		prerequisite = {
 			focus = SWE_Upgrade_Comunication_network
 			focus = SWE_foi
@@ -5743,7 +5743,7 @@ focus_tree = {
 		x = -1
 		y = 1
 		relative_position_id = SWE_Upgrade_Comunication_network
-		cost = 6
+		cost = 4
 		prerequisite = {
 			focus = SWE_Upgrade_Comunication_network
 			focus = SWE_foi
@@ -5772,7 +5772,7 @@ focus_tree = {
 		x = 1
 		y = 1
 		relative_position_id = SWE_foi
-		cost = 6
+		cost = 4
 		prerequisite = {
 			focus = SWE_Upgrade_Comunication_network
 			focus = SWE_foi
@@ -5804,7 +5804,7 @@ focus_tree = {
 
 		relative_position_id = SWE_Improve_AWACS_Datalink
 
-		cost = 9
+		cost = 6
 		prerequisite = { focus = SWE_Improve_AWACS_Datalink }
 
 		available = {
@@ -5837,7 +5837,7 @@ focus_tree = {
 		x = 0
 		y = 1
 		relative_position_id = SWE_the_New_army
-		cost = 7
+		cost = 4
 		prerequisite = { focus = SWE_the_New_army }
 
 		available = {
@@ -5869,7 +5869,7 @@ focus_tree = {
 		x = 1
 		y = 1
 		relative_position_id = SWE_Armestaben
-		cost = 6
+		cost = 4
 		prerequisite = { focus = SWE_Armestaben }
 
 		search_filters = { FOCUS_FILTER_MILITARY FOCUS_FILTER_ARMY }
@@ -5894,7 +5894,7 @@ focus_tree = {
 		x = -1
 		y = 1
 		relative_position_id = SWE_Armestaben
-		cost = 6
+		cost = 4
 		prerequisite = { focus = SWE_Armestaben }
 
 		search_filters = { FOCUS_FILTER_MILITARY FOCUS_FILTER_ARMY }
@@ -5918,7 +5918,7 @@ focus_tree = {
 		x = 1
 		y = 1
 		relative_position_id = SWE_Integrated_command_and_control
-		cost = 6
+		cost = 4
 		prerequisite = {
 			focus = SWE_Integrated_command_and_control
 			focus = SWE_Optimize_supply_chain
@@ -5950,7 +5950,7 @@ focus_tree = {
 		x = 0
 		y = 1
 		relative_position_id = SWE_Strengthen_infantry_training
-		cost = 6
+		cost = 4
 		prerequisite = { focus = SWE_Strengthen_infantry_training }
 
 		search_filters = { FOCUS_FILTER_MILITARY FOCUS_FILTER_ARMY }
@@ -5974,7 +5974,7 @@ focus_tree = {
 		x = -1
 		y = 1
 		relative_position_id = SWE_Integrated_command_and_control
-		cost = 6
+		cost = 4
 		prerequisite = {
 			focus = SWE_Integrated_command_and_control
 			focus = SWE_Optimize_supply_chain
@@ -6006,7 +6006,7 @@ focus_tree = {
 		x = -3
 		y = 1
 		relative_position_id = SWE_Integrated_command_and_control
-		cost = 6
+		cost = 4
 		prerequisite = {
 			focus = SWE_Integrated_command_and_control
 			focus = SWE_Optimize_supply_chain
@@ -6037,7 +6037,7 @@ focus_tree = {
 		x = 0
 		y = 1
 		relative_position_id = SWE_Advanced_Armor_Tactics
-		cost = 6
+		cost = 4
 		prerequisite = { focus = SWE_Advanced_Armor_Tactics }
 
 		search_filters = { FOCUS_FILTER_MILITARY FOCUS_FILTER_ARMY }
@@ -6062,7 +6062,7 @@ focus_tree = {
 		x = 0
 		y = 1
 		relative_position_id = SWE_mobile_Warfare_doctrine
-		cost = 6
+		cost = 4
 		prerequisite = { focus = SWE_mobile_Warfare_doctrine }
 
 		search_filters = { FOCUS_FILTER_MILITARY FOCUS_FILTER_ARMY }
@@ -6089,7 +6089,7 @@ focus_tree = {
 		x = -1
 		y = 1
 		relative_position_id = SWE_Mechanized_Stormtroops
-		cost = 9
+		cost = 6
 		prerequisite = {
 			focus = SWE_Specialized_infantry
 		}
@@ -6126,7 +6126,7 @@ focus_tree = {
 		x = -2
 		y = 1
 		relative_position_id = SWE_Global_intervention_capability
-		cost = 8
+		cost = 5
 		prerequisite = { focus = SWE_Global_intervention_capability }
 
 		search_filters = { FOCUS_FILTER_MILITARY FOCUS_FILTER_ARMY }
@@ -6150,7 +6150,7 @@ focus_tree = {
 		x = 0
 		y = 1
 		relative_position_id = SWE_Global_intervention_capability
-		cost = 8
+		cost = 5
 		prerequisite = { focus = SWE_Global_intervention_capability }
 
 		search_filters = { FOCUS_FILTER_MILITARY FOCUS_FILTER_ARMY }
@@ -6174,7 +6174,7 @@ focus_tree = {
 		x = 1
 		y = 1
 		relative_position_id = SWE_Mechanized_Stormtroops
-		cost = 9
+		cost = 6
 		prerequisite = {
 			focus = SWE_Specialized_infantry
 		}
@@ -6210,7 +6210,7 @@ focus_tree = {
 		x = 0
 		y = 1
 		relative_position_id = SWE_Territorial_defence_coordination
-		cost = 8
+		cost = 5
 		prerequisite = { focus = SWE_Territorial_defence_coordination }
 
 		search_filters = { FOCUS_FILTER_MILITARY FOCUS_FILTER_ARMY }
@@ -6236,7 +6236,7 @@ focus_tree = {
 		x = 2
 		y = 1
 		relative_position_id = SWE_Territorial_defence_coordination
-		cost = 8
+		cost = 5
 		prerequisite = { focus = SWE_Territorial_defence_coordination }
 
 		search_filters = { FOCUS_FILTER_MILITARY FOCUS_FILTER_ARMY }
@@ -6265,7 +6265,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_Armestaben
 
-		cost = 8
+		cost = 5
 
 		prerequisite = { focus = SWE_Armestaben }
 
@@ -6306,7 +6306,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_modernize_equipment
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = SWE_modernize_equipment
@@ -6335,7 +6335,7 @@ focus_tree = {
 		y = 2
 		relative_position_id = SWE_modernize_equipment
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = SWE_cv90_modernization
@@ -6369,7 +6369,7 @@ focus_tree = {
 		y = 2
 		relative_position_id = SWE_modernize_equipment
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = SWE_lvkv_90
@@ -6403,7 +6403,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_modernize_equipment
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = SWE_modernize_equipment
@@ -6475,7 +6475,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_modernize_equipment
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = SWE_modernize_equipment
@@ -6527,7 +6527,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_modernize_equipment
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = SWE_modernize_equipment
@@ -6553,7 +6553,7 @@ focus_tree = {
 		y = 2
 		relative_position_id = SWE_modernize_equipment
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = SWE_modernize_equipment
@@ -6583,7 +6583,7 @@ focus_tree = {
 		x = 0
 		y = 3
 		relative_position_id = SWE_modernize_equipment
-		cost = 8
+		cost = 5
 		prerequisite = { focus = SWE_attack_helicopters }
 		prerequisite = { focus = SWE_panzer_expansion }
 		prerequisite = { focus = SWE_small_arms_improve }
@@ -6609,7 +6609,7 @@ focus_tree = {
 		x = 0
 		y = 1
 		relative_position_id = SWE_Wargames_and_exercise
-		cost = 8
+		cost = 5
 		prerequisite = { focus = SWE_Wargames_and_exercise }
 
 		search_filters = { FOCUS_FILTER_MILITARY FOCUS_FILTER_ARMY }
@@ -6636,7 +6636,7 @@ focus_tree = {
 		x = -2
 		y = 1
 		relative_position_id = SWE_Wargames_and_exercise
-		cost = 8
+		cost = 5
 		prerequisite = { focus = SWE_Wargames_and_exercise }
 
 
@@ -6662,7 +6662,7 @@ focus_tree = {
 		x = 2
 		y = 1
 		relative_position_id = SWE_Wargames_and_exercise
-		cost = 8
+		cost = 5
 		prerequisite = { focus = SWE_Wargames_and_exercise }
 
 		available = {
@@ -6718,7 +6718,7 @@ focus_tree = {
 			SWE_more_then_12_special_bat_in_service = yes
 		}
 
-		cost = 8
+		cost = 5
 
 		
 
@@ -6755,7 +6755,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_Special_Operation_capability
 
-		cost = 6
+		cost = 4
 
 		
 
@@ -6793,7 +6793,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_Special_Operation_capability
 
-		cost = 6
+		cost = 4
 
 		
 
@@ -6833,7 +6833,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_Special_Operation_capability
 
-		cost = 6
+		cost = 4
 
 		
 
@@ -6871,7 +6871,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_focus_on_Reconnaissance_capability
 
-		cost = 10
+		cost = 7
 
 		
 
@@ -6910,7 +6910,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_focus_on_Reconnaissance_capability
 
-		cost = 10
+		cost = 7
 
 		
 
@@ -6949,7 +6949,7 @@ focus_tree = {
 		y = 2
 		relative_position_id = SWE_focus_on_Reconnaissance_capability
 
-		cost = 9
+		cost = 6
 
 		
 
@@ -6985,7 +6985,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_integrate_drones_to_rec_forces
 
-		cost = 10
+		cost = 7
 
 		
 
@@ -7040,7 +7040,7 @@ focus_tree = {
 		y = 2
 		relative_position_id = SWE_focus_on_Reconnaissance_capability
 
-		cost = 9
+		cost = 6
 
 		
 
@@ -7078,7 +7078,7 @@ focus_tree = {
 		y = 2
 		relative_position_id = SWE_focus_on_Reconnaissance_capability
 
-		cost = 9
+		cost = 6
 
 		
 
@@ -7124,7 +7124,7 @@ focus_tree = {
 		x = 126
 		y = 0
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -7148,7 +7148,7 @@ focus_tree = {
 		x = 0
 		y = 1
 
-		cost = 10
+		cost = 7
 
 		
 
@@ -7186,7 +7186,7 @@ focus_tree = {
 		x = -33
 		y = 1
 
-		cost = 10
+		cost = 7
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
@@ -7231,7 +7231,7 @@ focus_tree = {
 		x = 1
 		y = 2
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -7269,7 +7269,7 @@ focus_tree = {
 		x = -1
 		y = 2
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -7304,7 +7304,7 @@ focus_tree = {
 		x = 1
 		y = 1
 
-		cost = 7
+		cost = 4
 
 		
 
@@ -7344,7 +7344,7 @@ focus_tree = {
 		x = -4
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -7383,7 +7383,7 @@ focus_tree = {
 		x = -1
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -7420,7 +7420,7 @@ focus_tree = {
 		x = 1
 		y = 1
 
-		cost = 6
+		cost = 4
 
 		
 
@@ -7455,7 +7455,7 @@ focus_tree = {
 		x = 1
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -7492,7 +7492,7 @@ focus_tree = {
 		x = -1
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -7529,7 +7529,7 @@ focus_tree = {
 		x = -1
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -7565,7 +7565,7 @@ focus_tree = {
 		x = 2
 		y = 1
 
-		cost = 7
+		cost = 4
 
 		
 
@@ -7604,7 +7604,7 @@ focus_tree = {
 		x = 4
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -7643,7 +7643,7 @@ focus_tree = {
 		x = 1
 		y = 1
 
-		cost = 7
+		cost = 4
 
 		
 
@@ -7678,7 +7678,7 @@ focus_tree = {
 		x = -1
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -7713,7 +7713,7 @@ focus_tree = {
 		x = 1
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -7748,7 +7748,7 @@ focus_tree = {
 		x = 3
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -7783,7 +7783,7 @@ focus_tree = {
 		x = -1
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -7818,7 +7818,7 @@ focus_tree = {
 		x = 0
 		y = 1
 
-		cost = 7
+		cost = 4
 
 		
 
@@ -7859,7 +7859,7 @@ focus_tree = {
 		x = -21
 		y = 1
 
-		cost = 10
+		cost = 7
 
 		
 
@@ -7902,7 +7902,7 @@ focus_tree = {
 		x = 0
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -7941,7 +7941,7 @@ focus_tree = {
 		x = -1
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -7976,7 +7976,7 @@ focus_tree = {
 		x = 1
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -8012,7 +8012,7 @@ focus_tree = {
 		x = 1
 		y = 1
 
-		cost = 7
+		cost = 4
 
 		
 
@@ -8054,7 +8054,7 @@ focus_tree = {
 		x = -1
 		y = 1
 
-		cost = 7
+		cost = 4
 
 		
 
@@ -8096,7 +8096,7 @@ focus_tree = {
 		x = -4
 		y = 1
 
-		cost = 7
+		cost = 4
 
 		
 
@@ -8136,7 +8136,7 @@ focus_tree = {
 		x = -2
 		y = 1
 
-		cost = 7
+		cost = 4
 
 		
 
@@ -8177,7 +8177,7 @@ focus_tree = {
 		x = 1
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -8213,7 +8213,7 @@ focus_tree = {
 		x = 1
 		y = 1
 
-		cost = 6
+		cost = 4
 
 		
 
@@ -8251,7 +8251,7 @@ focus_tree = {
 		x = 2
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -8293,7 +8293,7 @@ focus_tree = {
 		x = 4
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -8335,7 +8335,7 @@ focus_tree = {
 		x = -1
 		y = 1
 
-		cost = 6
+		cost = 4
 
 		
 
@@ -8378,7 +8378,7 @@ focus_tree = {
 		x = 1
 		y = 1
 
-		cost = 6
+		cost = 4
 
 		
 
@@ -8421,7 +8421,7 @@ focus_tree = {
 		x = 1
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -8458,7 +8458,7 @@ focus_tree = {
 		x = -3
 		y = 1
 
-		cost = 8
+		cost = 5
 
 		
 
@@ -8503,7 +8503,7 @@ focus_tree = {
 		x = -7
 		y = 1
 
-		cost = 10
+		cost = 7
 
 		
 
@@ -8543,7 +8543,7 @@ focus_tree = {
 		x = -4
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -8583,7 +8583,7 @@ focus_tree = {
 		x = -1
 		y = 1
 
-		cost = 6
+		cost = 4
 
 		
 
@@ -8619,7 +8619,7 @@ focus_tree = {
 		x = 1
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -8658,7 +8658,7 @@ focus_tree = {
 		x = 1
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -8697,7 +8697,7 @@ focus_tree = {
 		x = -1
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -8734,7 +8734,7 @@ focus_tree = {
 		x = -3
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -8773,7 +8773,7 @@ focus_tree = {
 		x = 0
 		y = 1
 
-		cost = 8
+		cost = 5
 
 		
 
@@ -8813,7 +8813,7 @@ focus_tree = {
 		x = 4
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -8853,7 +8853,7 @@ focus_tree = {
 		x = 1
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -8890,7 +8890,7 @@ focus_tree = {
 		x = -1
 		y = 1
 
-		cost = 6
+		cost = 4
 
 		
 
@@ -8926,7 +8926,7 @@ focus_tree = {
 		x = 1
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -8965,7 +8965,7 @@ focus_tree = {
 		x = -1
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -9004,7 +9004,7 @@ focus_tree = {
 		x = -3
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -9041,7 +9041,7 @@ focus_tree = {
 		x = 0
 		y = 1
 
-		cost = 8
+		cost = 5
 
 		
 
@@ -9080,7 +9080,7 @@ focus_tree = {
 		x = 0
 		y = 2
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -9114,7 +9114,7 @@ focus_tree = {
 		x = 0
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -9150,7 +9150,7 @@ focus_tree = {
 		x = -1
 		y = 1
 
-		cost = 7
+		cost = 4
 
 		
 
@@ -9192,7 +9192,7 @@ focus_tree = {
 		x = 1
 		y = 1
 
-		cost = 7
+		cost = 4
 
 		
 
@@ -9236,7 +9236,7 @@ focus_tree = {
 		x = 10
 		y = 1
 
-		cost = 10
+		cost = 7
 
 		
 
@@ -9272,7 +9272,7 @@ focus_tree = {
 		x = 6
 		y = 1
 
-		cost = 7
+		cost = 4
 
 		
 
@@ -9316,7 +9316,7 @@ focus_tree = {
 		x = -2
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -9353,7 +9353,7 @@ focus_tree = {
 		x = 0
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -9390,7 +9390,7 @@ focus_tree = {
 		x = 2
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -9427,7 +9427,7 @@ focus_tree = {
 		x = -1
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -9465,7 +9465,7 @@ focus_tree = {
 		x = 1
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -9505,7 +9505,7 @@ focus_tree = {
 		x = -1
 		y = 1
 
-		cost = 7
+		cost = 4
 
 		
 
@@ -9545,7 +9545,7 @@ focus_tree = {
 		x = 0
 		y = 1
 
-		cost = 7
+		cost = 4
 
 		
 
@@ -9584,7 +9584,7 @@ focus_tree = {
 		x = -2
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -9620,7 +9620,7 @@ focus_tree = {
 		x = 0
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -9656,7 +9656,7 @@ focus_tree = {
 		x = 2
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -9692,7 +9692,7 @@ focus_tree = {
 		x = -1
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -9729,7 +9729,7 @@ focus_tree = {
 		x = 1
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -9766,7 +9766,7 @@ focus_tree = {
 		x = -1
 		y = 1
 
-		cost = 7
+		cost = 4
 
 		
 
@@ -9802,7 +9802,7 @@ focus_tree = {
 		x = -6
 		y = 1
 
-		cost = 7
+		cost = 4
 
 		
 
@@ -9847,7 +9847,7 @@ focus_tree = {
 		x = -2
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -9883,7 +9883,7 @@ focus_tree = {
 		x = 0
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -9919,7 +9919,7 @@ focus_tree = {
 		x = 2
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -9955,7 +9955,7 @@ focus_tree = {
 		x = -3
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -9992,7 +9992,7 @@ focus_tree = {
 		x = -1
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -10029,7 +10029,7 @@ focus_tree = {
 		x = -1
 		y = 1
 
-		cost = 8
+		cost = 5
 
 		
 
@@ -10071,7 +10071,7 @@ focus_tree = {
 		x = 28
 		y = 1
 
-		cost = 10
+		cost = 7
 
 		
 
@@ -10107,7 +10107,7 @@ focus_tree = {
 		x = 0
 		y = 2
 
-		cost = 6
+		cost = 4
 
 		
 
@@ -10148,7 +10148,7 @@ focus_tree = {
 		x = -1
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -10185,7 +10185,7 @@ focus_tree = {
 		x = 1
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -10222,7 +10222,7 @@ focus_tree = {
 		x = -1
 		y = 1
 
-		cost = 7
+		cost = 4
 
 		
 
@@ -10260,7 +10260,7 @@ focus_tree = {
 		x = 5
 		y = 1
 
-		cost = 7
+		cost = 4
 
 		
 
@@ -10308,7 +10308,7 @@ focus_tree = {
 		x = -1
 		y = 1
 
-		cost = 8
+		cost = 5
 
 		
 
@@ -10351,7 +10351,7 @@ focus_tree = {
 		x = 1
 		y = 1
 
-		cost = 8
+		cost = 5
 
 		
 
@@ -10394,7 +10394,7 @@ focus_tree = {
 		x = -1
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -10431,7 +10431,7 @@ focus_tree = {
 		x = 1
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -10473,7 +10473,7 @@ focus_tree = {
 		x = 3
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -10511,7 +10511,7 @@ focus_tree = {
 		x = 0
 		y = 1
 
-		cost = 7
+		cost = 4
 
 		
 
@@ -10552,7 +10552,7 @@ focus_tree = {
 		x = -5
 		y = 1
 
-		cost = 7
+		cost = 4
 
 		
 
@@ -10595,7 +10595,7 @@ focus_tree = {
 		x = -2
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -10634,7 +10634,7 @@ focus_tree = {
 		x = 0
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -10671,7 +10671,7 @@ focus_tree = {
 		x = 2
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -10711,7 +10711,7 @@ focus_tree = {
 		x = -1
 		y = 1
 
-		cost = 8
+		cost = 5
 
 		
 
@@ -10754,7 +10754,7 @@ focus_tree = {
 		x = -3
 		y = 1
 
-		cost = 8
+		cost = 5
 
 		
 
@@ -10799,7 +10799,7 @@ focus_tree = {
 		x = 1
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -10838,7 +10838,7 @@ focus_tree = {
 		x = 42
 		y = 1
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 		focus = SWE_old_traditions
@@ -10872,7 +10872,7 @@ focus_tree = {
 		x = 2
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -10911,7 +10911,7 @@ focus_tree = {
 		x = -4
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -10948,7 +10948,7 @@ focus_tree = {
 		x = -1
 		y = 1
 
-		cost = 7
+		cost = 4
 
 		
 
@@ -10995,7 +10995,7 @@ focus_tree = {
 		x = 1
 		y = 1
 
-		cost = 7
+		cost = 4
 
 		
 
@@ -11042,7 +11042,7 @@ focus_tree = {
 		x = 1
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -11080,7 +11080,7 @@ focus_tree = {
 		x = 0
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -11119,7 +11119,7 @@ focus_tree = {
 		x = -1
 		y = 1
 
-		cost = 8
+		cost = 5
 
 		
 
@@ -11160,7 +11160,7 @@ focus_tree = {
 		x = 1
 		y = 1
 
-		cost = 8
+		cost = 5
 
 		
 
@@ -11203,7 +11203,7 @@ focus_tree = {
 		x = -1
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -11241,7 +11241,7 @@ focus_tree = {
 		x = 0
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -11282,7 +11282,7 @@ focus_tree = {
 		x = -2
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -11319,7 +11319,7 @@ focus_tree = {
 		x = 4
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -11358,7 +11358,7 @@ focus_tree = {
 		x = -1
 		y = 1
 
-		cost = 7
+		cost = 4
 
 		
 
@@ -11399,7 +11399,7 @@ focus_tree = {
 		x = 1
 		y = 1
 
-		cost = 7
+		cost = 4
 
 		
 
@@ -11441,7 +11441,7 @@ focus_tree = {
 		x = -1
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -11482,7 +11482,7 @@ focus_tree = {
 		x = -48
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -11528,7 +11528,7 @@ focus_tree = {
 		x = 0
 		y = 1
 
-		cost = 10
+		cost = 7
 
 		
 
@@ -11568,7 +11568,7 @@ focus_tree = {
 		x = 0
 		y = 2
 
-		cost = 6
+		cost = 4
 
 		
 
@@ -11608,7 +11608,7 @@ focus_tree = {
 		x = 0
 		y = 1
 
-		cost = 6
+		cost = 4
 
 		
 
@@ -11646,7 +11646,7 @@ focus_tree = {
 		x = -1
 		y = 1
 
-		cost = 6
+		cost = 4
 
 		
 
@@ -11685,7 +11685,7 @@ focus_tree = {
 		x = 1
 		y = 1
 
-		cost = 6
+		cost = 4
 
 		
 
@@ -11728,7 +11728,7 @@ focus_tree = {
 		x = -3
 		y = 1
 
-		cost = 7
+		cost = 4
 
 		
 
@@ -11775,7 +11775,7 @@ focus_tree = {
 		x = -1
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -11817,7 +11817,7 @@ focus_tree = {
 		x = -3
 		y = 1
 
-		cost = 5.5
+		cost = 3.5
 
 		
 
@@ -11857,7 +11857,7 @@ focus_tree = {
 		x = 1
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -11901,7 +11901,7 @@ focus_tree = {
 		x = -1
 		y = 1
 
-		cost = 6
+		cost = 4
 
 		
 
@@ -11945,7 +11945,7 @@ focus_tree = {
 		x = -3
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -11991,7 +11991,7 @@ focus_tree = {
 		x = 1
 		y = 1
 
-		cost = 7
+		cost = 4
 
 		
 
@@ -12037,7 +12037,7 @@ focus_tree = {
 		x = 3
 		y = 1
 
-		cost = 7
+		cost = 4
 
 		
 
@@ -12083,7 +12083,7 @@ focus_tree = {
 		x = -1
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -12122,7 +12122,7 @@ focus_tree = {
 		x = 1
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -12161,7 +12161,7 @@ focus_tree = {
 		x = 3
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -12200,7 +12200,7 @@ focus_tree = {
 		x = -1
 		y = 1
 
-		cost = 7
+		cost = 4
 
 		
 
@@ -12241,7 +12241,7 @@ focus_tree = {
 		x = 1
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -12284,7 +12284,7 @@ focus_tree = {
 		x = -1
 		y = 1
 
-		cost = 7
+		cost = 4
 
 		
 
@@ -12328,7 +12328,7 @@ focus_tree = {
 		x = 52
 		y = 1
 
-		cost = 10
+		cost = 7
 
 		
 
@@ -12366,7 +12366,7 @@ focus_tree = {
 		x = 0
 		y = 1
 
-		cost = 6
+		cost = 4
 
 		
 
@@ -12402,7 +12402,7 @@ focus_tree = {
 		x = 1
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -12437,7 +12437,7 @@ focus_tree = {
 		x = 2
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -12473,7 +12473,7 @@ focus_tree = {
 		x = 1
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -12510,7 +12510,7 @@ focus_tree = {
 		x = -2
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -12551,7 +12551,7 @@ focus_tree = {
 		x = 1
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -12596,7 +12596,7 @@ focus_tree = {
 		x = -1
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -12629,7 +12629,7 @@ focus_tree = {
 		x = 0
 		y = 2
 
-		cost = 7
+		cost = 4
 
 		
 
@@ -12670,7 +12670,7 @@ focus_tree = {
 		x = -1
 		y = 1
 
-		cost = 8
+		cost = 5
 
 		
 
@@ -12710,7 +12710,7 @@ focus_tree = {
 		x = 1
 		y = 1
 
-		cost = 8
+		cost = 5
 
 		
 
@@ -12753,7 +12753,7 @@ focus_tree = {
 		x = -1
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -12797,7 +12797,7 @@ focus_tree = {
 		x = -32
 		y = 2
 
-		cost = 10
+		cost = 7
 
 		
 
@@ -12838,7 +12838,7 @@ focus_tree = {
 		x = 0
 		y = 1
 
-		cost = 7
+		cost = 4
 
 		cancel_if_invalid = yes
 		continue_if_invalid = no
@@ -12881,7 +12881,7 @@ focus_tree = {
 		x = 2
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -12952,7 +12952,7 @@ focus_tree = {
 		x = -2
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -13023,7 +13023,7 @@ focus_tree = {
 		x = 0
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -13094,7 +13094,7 @@ focus_tree = {
 		x = 0
 		y = 1
 
-		cost = 8
+		cost = 5
 
 		
 
@@ -13143,7 +13143,7 @@ focus_tree = {
 		x = 0
 		y = 1
 
-		cost = 6
+		cost = 4
 
 		
 
@@ -13189,7 +13189,7 @@ focus_tree = {
 		x = -1
 		y = 1
 
-		cost = 6
+		cost = 4
 
 		
 
@@ -13239,7 +13239,7 @@ focus_tree = {
 		x = 5
 		y = 1
 
-		cost = 7
+		cost = 4
 
 		cancel_if_invalid = yes
 		continue_if_invalid = no
@@ -13280,7 +13280,7 @@ focus_tree = {
 		x = 1
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -13351,7 +13351,7 @@ focus_tree = {
 		x = -1
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -13421,7 +13421,7 @@ focus_tree = {
 		x = 4
 		y = 1
 
-		cost = 6
+		cost = 4
 
 		
 
@@ -13467,7 +13467,7 @@ focus_tree = {
 		x = 1
 		y = 1
 
-		cost = 7
+		cost = 4
 
 		
 
@@ -13508,7 +13508,7 @@ focus_tree = {
 		x = -1
 		y = 1
 
-		cost = 7
+		cost = 4
 
 		
 
@@ -13552,7 +13552,7 @@ focus_tree = {
 		x = 1
 		y = 1
 
-		cost = 8
+		cost = 5
 
 		
 
@@ -13603,7 +13603,7 @@ focus_tree = {
 		x = -3
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -13645,7 +13645,7 @@ focus_tree = {
 		x = -1
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -13693,7 +13693,7 @@ focus_tree = {
 
 		relative_position_id = SWE_Western_focus
 
-		cost = 7
+		cost = 4
 
 		
 
@@ -13748,7 +13748,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_northern_friendship
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -13786,7 +13786,7 @@ focus_tree = {
 		y = 2
 		relative_position_id = SWE_friendship_with_denmark
 
-		cost = 6
+		cost = 4
 
 		
 
@@ -13836,7 +13836,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_friendship_with_denmark
 
-		cost = 7
+		cost = 4
 
 		
 
@@ -13882,7 +13882,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_northern_friendship
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -13920,7 +13920,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_northern_friendship
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -13972,7 +13972,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_friendship_with_the_baltic_states
 
-		cost = 6
+		cost = 4
 
 		
 
@@ -14030,7 +14030,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_friendship_with_norway
 
-		cost = 6
+		cost = 4
 
 		
 
@@ -14075,7 +14075,7 @@ focus_tree = {
 	y = 1
 	relative_position_id = SWE_swedish_norwegian_steel_production
 
-	cost = 7
+	cost = 4
 
 	cancel_if_invalid = yes
 	continue_if_invalid = no
@@ -14128,7 +14128,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_northern_friendship
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -14166,7 +14166,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_friendship_with_finland
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -14227,7 +14227,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_friendship_with_finland
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -14300,7 +14300,7 @@ focus_tree = {
 		y = 2
 		relative_position_id = SWE_friendship_with_finland
 
-		cost = 8
+		cost = 5
 
 		
 
@@ -14353,7 +14353,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_northern_friendship
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -14392,7 +14392,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_agreement_to_support_industrial_mio_cooperation
 
-		cost = 9
+		cost = 6
 
 		
 
@@ -14473,7 +14473,7 @@ focus_tree = {
 		x = 4
 		y = 1
 
-		cost = 7
+		cost = 4
 
 		
 
@@ -14546,7 +14546,7 @@ focus_tree = {
 		x = -3
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -14587,7 +14587,7 @@ focus_tree = {
 		x = 1
 		y = 1
 
-		cost = 4.3
+		cost = 2.3
 
 		
 
@@ -14627,7 +14627,7 @@ focus_tree = {
 		x = -1
 		y = 1
 
-		cost = 6
+		cost = 4
 
 		
 
@@ -14669,7 +14669,7 @@ focus_tree = {
 		x = 1
 		y = 1
 
-		cost = 6
+		cost = 4
 
 		
 
@@ -14710,7 +14710,7 @@ focus_tree = {
 		x = -1
 		y = 1
 
-		cost = 8
+		cost = 5
 
 		
 
@@ -14753,7 +14753,7 @@ focus_tree = {
 		x = 3
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -14808,7 +14808,7 @@ focus_tree = {
 		x = -1
 		y = 1
 
-		cost = 4.3
+		cost = 2.3
 
 		
 
@@ -14851,7 +14851,7 @@ focus_tree = {
 		x = -1
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -14911,7 +14911,7 @@ focus_tree = {
 		x = 1
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -14954,7 +14954,7 @@ focus_tree = {
 		x = 1
 		y = 1
 
-		cost = 9
+		cost = 6
 
 		
 
@@ -15000,7 +15000,7 @@ focus_tree = {
 		x = 0
 		y = 2
 
-		cost = 10
+		cost = 7
 
 		
 
@@ -15040,7 +15040,7 @@ focus_tree = {
 		x = 0
 		y = 1
 
-		cost = 10
+		cost = 7
 
 		cancel_if_invalid = yes
 		continue_if_invalid = no
@@ -15090,7 +15090,7 @@ focus_tree = {
 		x = -1
 		y = 1
 
-		cost = 10
+		cost = 7
 
 		cancel_if_invalid = yes
 		continue_if_invalid = no
@@ -15126,7 +15126,7 @@ focus_tree = {
 		x = -3
 		y = 1
 
-		cost = 10
+		cost = 7
 
 		cancel_if_invalid = yes
 		continue_if_invalid = no
@@ -15163,7 +15163,7 @@ focus_tree = {
 		x = 0
 		y = 1
 
-		cost = 10
+		cost = 7
 
 		cancel_if_invalid = yes
 		continue_if_invalid = no
@@ -15204,7 +15204,7 @@ focus_tree = {
 		x = -2
 		y = 1
 
-		cost = 10
+		cost = 7
 
 		cancel_if_invalid = yes
 		continue_if_invalid = no
@@ -15244,7 +15244,7 @@ focus_tree = {
 		x = 1
 		y = 1
 
-		cost = 10
+		cost = 7
 
 		cancel_if_invalid = yes
 		continue_if_invalid = no
@@ -15281,7 +15281,7 @@ focus_tree = {
 		x = 0
 		y = 1
 
-		cost = 10
+		cost = 7
 
 		cancel_if_invalid = yes
 		continue_if_invalid = no
@@ -15314,7 +15314,7 @@ focus_tree = {
 		x = 1
 		y = 1
 
-		cost = 10
+		cost = 7
 
 		cancel_if_invalid = yes
 		continue_if_invalid = no
@@ -15347,7 +15347,7 @@ focus_tree = {
 		x = -2
 		y = 1
 
-		cost = 10
+		cost = 7
 
 		cancel_if_invalid = yes
 		continue_if_invalid = no
@@ -15410,7 +15410,7 @@ focus_tree = {
 		x = 0
 		y = 1
 
-		cost = 10
+		cost = 7
 
 		cancel_if_invalid = yes
 		continue_if_invalid = no
@@ -15466,7 +15466,7 @@ focus_tree = {
 		x = 0
 		y = 1
 
-		cost = 10
+		cost = 7
 
 		cancel_if_invalid = yes
 		continue_if_invalid = no
@@ -15504,7 +15504,7 @@ focus_tree = {
 		x = -2
 		y = 1
 
-		cost = 10
+		cost = 7
 
 		cancel_if_invalid = yes
 		continue_if_invalid = no
@@ -15542,7 +15542,7 @@ focus_tree = {
 		x = 0
 		y = 1
 
-		cost = 10
+		cost = 7
 
 		cancel_if_invalid = yes
 		continue_if_invalid = no
@@ -15586,7 +15586,7 @@ focus_tree = {
 		x = -1
 		y = 1
 
-		cost = 10
+		cost = 7
 
 		cancel_if_invalid = yes
 		continue_if_invalid = no
@@ -15653,7 +15653,7 @@ focus_tree = {
 		x = 4
 		y = 1
 
-		cost = 10
+		cost = 7
 
 		cancel_if_invalid = yes
 		continue_if_invalid = no
@@ -15687,7 +15687,7 @@ focus_tree = {
 		x = 0
 		y = 1
 
-		cost = 10
+		cost = 7
 
 		cancel_if_invalid = yes
 		continue_if_invalid = no
@@ -15722,7 +15722,7 @@ focus_tree = {
 		x = 2
 		y = 1
 
-		cost = 10
+		cost = 7
 
 		cancel_if_invalid = yes
 		continue_if_invalid = no
@@ -15761,7 +15761,7 @@ focus_tree = {
 		x = 1
 		y = 1
 
-		cost = 10
+		cost = 7
 
 		cancel_if_invalid = yes
 		continue_if_invalid = no
@@ -15800,7 +15800,7 @@ focus_tree = {
 		x = 2
 		y = 1
 
-		cost = 10
+		cost = 7
 
 		cancel_if_invalid = yes
 		continue_if_invalid = no
@@ -15847,7 +15847,7 @@ focus_tree = {
 		x = 0
 		y = 1
 
-		cost = 10
+		cost = 7
 
 		cancel_if_invalid = yes
 		continue_if_invalid = no
@@ -15882,7 +15882,7 @@ focus_tree = {
 		x = 0
 		y = 1
 
-		cost = 10
+		cost = 7
 
 		cancel_if_invalid = yes
 		continue_if_invalid = no
@@ -15926,7 +15926,7 @@ focus_tree = {
 		x = -18
 		y = 1
 		relative_position_id = SWE_non_aligned_responsibility
-		cost = 10
+		cost = 7
 
 		cancel_if_invalid = yes
 		continue_if_invalid = no
@@ -15975,7 +15975,7 @@ focus_tree = {
 		x = 6
 		y = 1
 		relative_position_id = SWE_the_eastern_horizon
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = SWE_the_eastern_horizon
@@ -16015,7 +16015,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_neutrality_divtrine_revision
 
-		cost = 5
+		cost = 3
 
 		prerequisite = {
 			focus = SWE_neutrality_divtrine_revision
@@ -16060,7 +16060,7 @@ focus_tree = {
 		x = 1
 		y = 1
 		relative_position_id = SWE_neutrality_divtrine_revision
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = SWE_neutrality_divtrine_revision
@@ -16240,7 +16240,7 @@ focus_tree = {
 		x = -1
 		y = 1
 		relative_position_id = SWE_eastern_cultural_exchange_program
-		cost = 8
+		cost = 5
 
 		prerequisite = {
 			focus = SWE_neutrality_divtrine_revision
@@ -16296,7 +16296,7 @@ focus_tree = {
 		x = 3
 		y = 2
 		relative_position_id = SWE_diplomatic_privot_global_south
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = SWE_diplomatic_privot_global_south
@@ -16337,7 +16337,7 @@ focus_tree = {
 		x = 0
 		y = 1
 		relative_position_id = SWE_teheran_petrochemical_partnership
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = SWE_teheran_petrochemical_partnership
@@ -16377,7 +16377,7 @@ focus_tree = {
 		x = 1
 		y = 2
 		relative_position_id = SWE_diplomatic_privot_global_south
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = SWE_diplomatic_privot_global_south
@@ -16417,7 +16417,7 @@ focus_tree = {
 		x = -1
 		y = 2
 		relative_position_id = SWE_diplomatic_privot_global_south
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = SWE_diplomatic_privot_global_south
@@ -16457,7 +16457,7 @@ focus_tree = {
 		x = 0
 		y = 1
 		relative_position_id = SWE_petro_caribe_nordic_accord
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = SWE_petro_caribe_nordic_accord
@@ -16501,7 +16501,7 @@ focus_tree = {
 		x = 0
 		y = 1
 		relative_position_id = SWE_angola_offshore_cooperation
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = SWE_angola_offshore_cooperation
@@ -16541,7 +16541,7 @@ focus_tree = {
 		x = 3
 		y = 1
 		relative_position_id = SWE_the_eastern_horizon
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = SWE_the_eastern_horizon
@@ -16580,7 +16580,7 @@ focus_tree = {
 		x = 0
 		y = 3
 		relative_position_id = SWE_join_brics_new_development_bank
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = SWE_join_brics_new_development_bank
@@ -16652,7 +16652,7 @@ focus_tree = {
 		x = -2
 		y = 1
 		relative_position_id = SWE_the_eastern_horizon
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = SWE_the_eastern_horizon
@@ -16716,7 +16716,7 @@ focus_tree = {
 		x = 2
 		y = 1
 		relative_position_id = SWE_question_nato
-		cost = 8
+		cost = 5
 
 		prerequisite = {
 			focus = SWE_question_nato
@@ -16769,7 +16769,7 @@ focus_tree = {
 		x = 0
 		y = 1
 		relative_position_id = SWE_denounce_sanction_policy
-		cost = 10
+		cost = 7
 
 		prerequisite = { focus = SWE_denounce_sanction_policy }
 		# prerequisite = { focus = SWE_eurasian_raj_link }
@@ -16814,7 +16814,7 @@ focus_tree = {
 		x = 1
 		y = 1
 		relative_position_id = SWE_join_the_belt_and_road_forum
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = SWE_join_the_belt_and_road_forum
@@ -16851,7 +16851,7 @@ focus_tree = {
 		x = 0
 		y = 2
 		relative_position_id = SWE_SCO_observer_status
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = SWE_SCO_observer_status
@@ -16891,7 +16891,7 @@ focus_tree = {
 		x = 2
 		y = 2
 		relative_position_id = SWE_SCO_observer_status
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = SWE_SCO_observer_status
@@ -16931,7 +16931,7 @@ focus_tree = {
 		x = 0
 		y = 1
 		relative_position_id = SWE_Nordic_corean_minarl_pact
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = SWE_Nordic_corean_minarl_pact
@@ -16971,7 +16971,7 @@ focus_tree = {
 		x = -1
 		y = 1
 		relative_position_id = SWE_join_the_belt_and_road_forum
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = SWE_join_the_belt_and_road_forum
@@ -17037,7 +17037,7 @@ focus_tree = {
 		x = 0
 		y = 1
 		relative_position_id = SWE_nordic_eurasian_dialogue
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = SWE_nordic_eurasian_dialogue
@@ -17078,7 +17078,7 @@ focus_tree = {
 		x = 0
 		y = 1
 		relative_position_id = SWE_question_nato
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = SWE_question_nato
@@ -17141,7 +17141,7 @@ focus_tree = {
 		x = 0
 		y = 1
 		relative_position_id = SWE_suspend_eu_defense_integration
-		cost = 7
+		cost = 4
 
 		prerequisite = {
 			focus = SWE_suspend_eu_defense_integration
@@ -17183,7 +17183,7 @@ focus_tree = {
 		y = 3
 		relative_position_id = SWE_sd_the_future
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 		focus = SWE_kd_decentralice_social_services
@@ -17221,7 +17221,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_royalist_revival
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = SWE_royalist_revival
@@ -17252,7 +17252,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_monarch_constitution
 
-		cost = 7
+		cost = 4
 
 		prerequisite = {
 			focus = SWE_monarch_constitution
@@ -17284,7 +17284,7 @@ focus_tree = {
 		y = 2
 		relative_position_id = SWE_monarch_constitution
 
-		cost = 7
+		cost = 4
 
 		prerequisite = {
 			focus = SWE_chamber_of_crown
@@ -17326,7 +17326,7 @@ focus_tree = {
 		y = 2
 		relative_position_id = SWE_monarch_constitution
 
-		cost = 7
+		cost = 4
 
 		prerequisite = {
 			focus = SWE_chamber_of_crown
@@ -17400,7 +17400,7 @@ focus_tree = {
 		y = 3
 		relative_position_id = SWE_monarch_constitution
 
-		cost = 7
+		cost = 4
 
 		prerequisite = {
 			focus = SWE_industrial_plan_svea
@@ -17435,7 +17435,7 @@ focus_tree = {
 		y = 4
 		relative_position_id = SWE_monarch_constitution
 
-		cost = 6
+		cost = 4
 
 		prerequisite = {
 			focus = SWE_state_coordination_plan
@@ -17474,7 +17474,7 @@ focus_tree = {
 		y = 4
 		relative_position_id = SWE_monarch_constitution
 
-		cost = 7
+		cost = 4
 
 		prerequisite = {
 			focus = SWE_state_coordination_plan
@@ -17505,7 +17505,7 @@ focus_tree = {
 		y = 5
 		relative_position_id = SWE_monarch_constitution
 
-		cost = 7
+		cost = 4
 
 		prerequisite = {
 			focus = SWE_royal_council
@@ -17536,7 +17536,7 @@ focus_tree = {
 		y = 5
 		relative_position_id = SWE_monarch_constitution
 
-		cost = 7
+		cost = 4
 
 		prerequisite = {
 			focus = SWE_royal_council
@@ -17567,7 +17567,7 @@ focus_tree = {
 		y = 3
 		relative_position_id = SWE_monarch_constitution
 
-		cost = 7
+		cost = 4
 
 		prerequisite = {
 			focus = SWE_industrial_plan_svea
@@ -17622,7 +17622,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_monarch_constitution
 
-		cost = 7
+		cost = 4
 
 		prerequisite = {
 			focus = SWE_monarch_constitution
@@ -17650,7 +17650,7 @@ focus_tree = {
 		y = 2
 		relative_position_id = SWE_monarch_constitution
 
-		cost = 7
+		cost = 4
 
 		prerequisite = {
 			focus = SWE_military_reform_act
@@ -17708,7 +17708,7 @@ focus_tree = {
 		y = 4
 		relative_position_id = SWE_monarch_constitution
 
-		cost = 7
+		cost = 4
 
 		prerequisite = {
 			focus = SWE_naval_program
@@ -17739,7 +17739,7 @@ focus_tree = {
 		y = 5
 		relative_position_id = SWE_monarch_constitution
 
-		cost = 7
+		cost = 4
 
 		prerequisite = {
 			focus = SWE_livgardet
@@ -17772,7 +17772,7 @@ focus_tree = {
 		y = 3
 		relative_position_id = SWE_monarch_constitution
 
-		cost = 9
+		cost = 6
 
 		prerequisite = {
 			focus = SWE_military_reform_act
@@ -17847,7 +17847,7 @@ focus_tree = {
 		y = 3
 		relative_position_id = SWE_monarch_constitution
 
-		cost = 9
+		cost = 6
 
 		prerequisite = {
 			focus = SWE_military_reform_act
@@ -17923,7 +17923,7 @@ focus_tree = {
 		y = 6
 		relative_position_id = SWE_monarch_constitution
 
-		cost = 9
+		cost = 6
 
 		prerequisite = {
 			focus = SWE_kungliga
@@ -17962,7 +17962,7 @@ focus_tree = {
 		y = 2
 		relative_position_id = SWE_reign_without_rival
 
-		cost = 6
+		cost = 4
 
 		prerequisite = {
 			focus = SWE_reign_without_rival
@@ -17991,7 +17991,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_colonial_court
 
-		cost = 7
+		cost = 4
 
 		prerequisite = {
 			focus = SWE_colonial_court
@@ -18033,7 +18033,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_colonial_court
 
-		cost = 7
+		cost = 4
 
 		prerequisite = {
 			focus = SWE_colonial_court
@@ -18075,7 +18075,7 @@ focus_tree = {
 		y = 2
 		relative_position_id = SWE_colonial_court
 
-		cost = 8
+		cost = 5
 
 		prerequisite = {
 			focus = SWE_saint_barthelemy
@@ -18121,7 +18121,7 @@ focus_tree = {
 		y = 3
 		relative_position_id = SWE_colonial_court
 
-		cost = 8
+		cost = 5
 
 		prerequisite = {
 			focus = SWE_fort_christina
@@ -18157,7 +18157,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_reign_without_rival
 
-		cost = 9
+		cost = 6
 
 		prerequisite = {
 			focus = SWE_reign_without_rival
@@ -18212,7 +18212,7 @@ focus_tree = {
 		y = 2
 		relative_position_id = SWE_reign_without_rival
 
-		cost = 8
+		cost = 5
 
 		prerequisite = {
 			focus = SWE_rikshalvan_reunited
@@ -18264,7 +18264,7 @@ focus_tree = {
 		y = 2
 		relative_position_id = SWE_reign_without_rival
 
-		cost = 8
+		cost = 5
 
 		prerequisite = {
 			focus = SWE_rikshalvan_reunited
@@ -18292,7 +18292,7 @@ focus_tree = {
 		y = 3
 		relative_position_id = SWE_reign_without_rival
 
-		cost = 7
+		cost = 4
 
 		prerequisite = {
 			focus = SWE_dominion_ostersjon
@@ -18384,7 +18384,7 @@ focus_tree = {
 		y = 4
 		relative_position_id = SWE_reign_without_rival
 
-		cost = 6
+		cost = 4
 
 		prerequisite = {
 			focus = SWE_unification_baltiska
@@ -18475,7 +18475,7 @@ focus_tree = {
 		y = 5
 		relative_position_id = SWE_reign_without_rival
 
-		cost = 7
+		cost = 4
 
 		prerequisite = {
 			focus = SWE_mannerheim_pact
@@ -18551,7 +18551,7 @@ focus_tree = {
 		y = 5
 		relative_position_id = SWE_reign_without_rival
 
-		cost = 8
+		cost = 5
 
 		prerequisite = {
 			focus = SWE_kalmar_unification
@@ -18599,7 +18599,7 @@ focus_tree = {
 		y = 6
 		relative_position_id = SWE_reign_without_rival
 
-		cost = 7
+		cost = 4
 
 		prerequisite = {
 			focus = SWE_kalmar_unification
@@ -18645,7 +18645,7 @@ focus_tree = {
 		y = 7
 		relative_position_id = SWE_reign_without_rival
 
-		cost = 7
+		cost = 4
 
 		prerequisite = {
 			focus = SWE_reclaim_swedish_pomerania
@@ -18694,7 +18694,7 @@ focus_tree = {
 		y = 6
 		relative_position_id = SWE_reign_without_rival
 
-		cost = 7
+		cost = 4
 
 		prerequisite = {
 			focus = SWE_eastern_marches
@@ -18742,7 +18742,7 @@ focus_tree = {
 		y = 5
 		relative_position_id = SWE_reign_without_rival
 
-		cost = 7
+		cost = 4
 
 		prerequisite = {
 			focus = SWE_kalmar_unification
@@ -18803,7 +18803,7 @@ focus_tree = {
 		y = 6
 		relative_position_id = SWE_reign_without_rival
 
-		cost = 7
+		cost = 4
 
 		prerequisite = {
 			focus = SWE_dansk
@@ -18838,7 +18838,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_reign_without_rival
 
-		cost = 9
+		cost = 6
 
 		prerequisite = {
 			focus = SWE_reign_without_rival
@@ -18866,7 +18866,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_viking_legacy
 
-		cost = 7
+		cost = 4
 
 		prerequisite = {
 			focus = SWE_viking_legacy
@@ -18964,7 +18964,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_viking_legacy
 
-		cost = 7
+		cost = 4
 
 		prerequisite = {
 			focus = SWE_viking_legacy
@@ -19016,7 +19016,7 @@ focus_tree = {
 		y = 3
 		relative_position_id = SWE_viking_legacy
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = SWE_conquest_denmark
@@ -19074,7 +19074,7 @@ focus_tree = {
 		y = 2
 		relative_position_id = SWE_viking_legacy
 
-		cost = 7
+		cost = 4
 
 		prerequisite = {
 			focus = SWE_conquest_denmark
@@ -19108,7 +19108,7 @@ focus_tree = {
 		y = 3
 		relative_position_id = SWE_viking_legacy
 
-		cost = 7
+		cost = 4
 
 		prerequisite = {
 			focus = SWE_longship_doctrine
@@ -19141,7 +19141,7 @@ focus_tree = {
 		y = 2
 		relative_position_id = SWE_viking_legacy
 
-		cost = 7
+		cost = 4
 
 		prerequisite = {
 			focus = SWE_conquest_norway
@@ -19198,7 +19198,7 @@ focus_tree = {
 		y = 3
 		relative_position_id = SWE_viking_legacy
 
-		cost = 7
+		cost = 4
 
 		prerequisite = {
 			focus = SWE_artic_training
@@ -19250,7 +19250,7 @@ focus_tree = {
 		y = 5
 		relative_position_id = SWE_viking_legacy
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = SWE_bornholm_raid
@@ -19304,7 +19304,7 @@ focus_tree = {
 		y = 5
 		relative_position_id = SWE_viking_legacy
 
-		cost = 7
+		cost = 4
 
 		prerequisite = {
 			focus = SWE_viking_legacy
@@ -19353,7 +19353,7 @@ focus_tree = {
 		y = 4
 		relative_position_id = SWE_viking_legacy
 
-		cost = 7
+		cost = 4
 
 		prerequisite = {
 			focus = SWE_viking_legacy
@@ -19396,7 +19396,7 @@ focus_tree = {
 		y = 7
 		relative_position_id = SWE_viking_legacy
 
-		cost = 7
+		cost = 4
 
 		prerequisite = {
 			focus = SWE_conquest_ireland
@@ -19430,7 +19430,7 @@ focus_tree = {
 		y = 6
 		relative_position_id = SWE_viking_legacy
 
-		cost = 7
+		cost = 4
 
 		prerequisite = {
 			focus = SWE_conquest_ireland
@@ -19476,7 +19476,7 @@ focus_tree = {
 		y = 7
 		relative_position_id = SWE_viking_legacy
 
-		cost = 7
+		cost = 4
 
 		prerequisite = {
 			focus = SWE_conquest_canada
@@ -19525,7 +19525,7 @@ focus_tree = {
 		y = 6
 		relative_position_id = SWE_viking_legacy
 
-		cost = 10
+		cost = 7
 
 		prerequisite = {
 			focus = SWE_conquest_england
@@ -19590,7 +19590,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_royalist_revival
 
-		cost = 10
+		cost = 7
 
 		
 
@@ -19623,7 +19623,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_government_propaganda
 
-		cost = 8
+		cost = 5
 
 		
 
@@ -19663,7 +19663,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_government_propaganda
 
-		cost = 8
+		cost = 5
 
 		
 
@@ -19703,7 +19703,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_government_propaganda
 
-		cost = 10
+		cost = 7
 
 		
 
@@ -19734,7 +19734,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_government_propaganda
 
-		cost = 10
+		cost = 7
 
 		
 
@@ -19763,7 +19763,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_censor_the_internet
 
-		cost = 10
+		cost = 7
 
 		
 
@@ -19797,7 +19797,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_censor_the_internet
 
-		cost = 10
+		cost = 7
 
 		
 
@@ -19832,7 +19832,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_censor_the_internet
 
-		cost = 10
+		cost = 7
 
 		
 
@@ -19907,7 +19907,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_revitalize_agrarian_industrie
 
-		cost = 10
+		cost = 7
 
 		
 
@@ -19944,7 +19944,7 @@ focus_tree = {
 		x = 20
 		y = 1
 
-		cost = 10
+		cost = 7
 
 		cancel_if_invalid = yes
 		continue_if_invalid = no
@@ -19983,7 +19983,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = SWE_the_royal_family
 
-		cost = 8
+		cost = 5
 
 		
 
@@ -20017,7 +20017,7 @@ focus_tree = {
 		x = 0
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -20060,7 +20060,7 @@ focus_tree = {
 		x = -2
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -20100,7 +20100,7 @@ focus_tree = {
 		x = 2
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -20140,7 +20140,7 @@ focus_tree = {
 		x = 1
 		y = 1
 
-		cost = 4.3
+		cost = 2.3
 
 		
 
@@ -20176,7 +20176,7 @@ focus_tree = {
 		x = -1
 		y = 1
 
-		cost = 4-3
+		cost = 1
 
 		
 
@@ -20228,7 +20228,7 @@ focus_tree = {
 		x = 1
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -20270,7 +20270,7 @@ focus_tree = {
 		x = -1
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -20312,7 +20312,7 @@ focus_tree = {
 		x = 3
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -20354,7 +20354,7 @@ focus_tree = {
 		x = 1
 		y = 2
 
-		cost = 10
+		cost = 7
 
 		
 
@@ -20403,7 +20403,7 @@ focus_tree = {
 		x = 0
 		y = 1
 
-		cost = 7
+		cost = 4
 
 		
 
@@ -20441,7 +20441,7 @@ focus_tree = {
 		x = 1
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -20481,7 +20481,7 @@ focus_tree = {
 		x = -1
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -20521,7 +20521,7 @@ focus_tree = {
 		x = 1
 		y = 1
 
-		cost = 4.3
+		cost = 2.3
 
 		
 
@@ -20555,7 +20555,7 @@ focus_tree = {
 		x = 1
 		y = 1
 
-		cost = 6
+		cost = 4
 
 		
 
@@ -20595,7 +20595,7 @@ focus_tree = {
 		x = -1
 		y = 1
 
-		cost = 6
+		cost = 4
 
 		
 
@@ -20629,7 +20629,7 @@ focus_tree = {
 		x = -5
 		y = 1
 
-		cost = 9
+		cost = 6
 
 		
 
@@ -20668,7 +20668,7 @@ focus_tree = {
 		x = 0
 		y = 1
 
-		cost = 6
+		cost = 4
 
 		
 
@@ -20709,7 +20709,7 @@ focus_tree = {
 		x = -2
 		y = 1
 
-		cost = 6
+		cost = 4
 
 		
 
@@ -20750,7 +20750,7 @@ focus_tree = {
 		x = 2
 		y = 1
 
-		cost = 6
+		cost = 4
 
 		
 
@@ -20788,7 +20788,7 @@ focus_tree = {
 		x = -1
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -20829,7 +20829,7 @@ focus_tree = {
 		x = 1
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -20870,7 +20870,7 @@ focus_tree = {
 		x = 1
 		y = 1
 
-		cost = 6
+		cost = 4
 
 		
 
@@ -20913,7 +20913,7 @@ focus_tree = {
 		x = -1
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -20952,7 +20952,7 @@ focus_tree = {
 		x = 1
 		y = 1
 
-		cost = 5
+		cost = 3
 
 		
 
@@ -21007,7 +21007,7 @@ shared_focus = POTEF001
 		icon = drone
 		x = 39
 		y = 11
-		cost = 3
+		cost = 2
 		search_filters = { FOCUS_FILTER_DEFENSE FOCUS_FILTER_RESEARCH }
 		prerequisite = { focus = SWE_the_New_army }
 		available = {

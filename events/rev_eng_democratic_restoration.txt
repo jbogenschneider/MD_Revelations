@@ -93,7 +93,7 @@ country_event = {
 		}
 		startup_politics = yes
 		update_dirty_subideology = yes
-		rev_eng_rejoin_existing_nato = yes
+		rev_rejoin_existing_nato_after_restoration = yes
 	}
 
 	option = { name = rev_eng_democratic_restoration.1.a }
@@ -108,7 +108,10 @@ country_event = {
 		tag = ENG
 		has_country_flag = rev_eng_democracy_restored
 		has_government = democratic
-		NOT = { has_country_flag = rev_eng_original_nato_restored }
+		NOR = {
+			has_country_flag = rev_eng_original_nato_restored
+			has_country_flag = rev_original_nato_restored
+		}
 	}
-	immediate = { rev_eng_rejoin_existing_nato = yes }
+	immediate = { rev_rejoin_existing_nato_after_restoration = yes }
 }

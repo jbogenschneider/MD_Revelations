@@ -5,6 +5,15 @@ on_actions = {
 				limit = { rev_ger_democratic_restoration_ready = yes }
 				country_event = { id = rev_ger_democratic_restoration.1 }
 			}
+			else_if = {
+				limit = {
+					has_country_flag = rev_ger_democracy_restored
+					has_government = democratic
+					is_subject = no
+					NOT = { has_country_flag = rev_original_nato_restored }
+				}
+				rev_rejoin_existing_nato_after_restoration = yes
+			}
 		}
 	}
 }

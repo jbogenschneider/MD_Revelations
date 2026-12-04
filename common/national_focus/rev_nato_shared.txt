@@ -1395,7 +1395,10 @@ shared_focus = {
 	y = 5
 	relative_position_id = REV_HM_holy_monarchy
 	cost = 10
-	available = { has_idea = rev_holy_monarchy }
+	available = {
+		tag = FRA
+		has_idea = rev_holy_monarchy
+	}
 	search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_INTERNAL_FACTION }
 	completion_reward = {
 		swap_ideas = { remove_idea = pluralist add_idea = christian }

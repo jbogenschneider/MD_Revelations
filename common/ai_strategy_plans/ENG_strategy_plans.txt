@@ -81,15 +81,6 @@ ENG_RED_REPUBLIC = {
 		ENG_security_first
 		ENG_public_CCTV_systems
 		ENG_internet_surveillance
-		ENG_economic_stimulus
-		ENG_english_industry
-		ENG_scottish_industry
-		ENG_english_factories
-		ENG_scottish_factories
-		ENG_dockyards_1
-		ENG_dockyards_2
-		ENG_extra_research_slot_1
-		ENG_north_sea_oil
 	}
 
 
@@ -140,21 +131,6 @@ ENG_RULE_BRITANNIA = {
 		ENG_go_with_the_commonwealth
 		ENG_propose_the_CANZUK_alliance
 		ENG_invite_the_united_states
-		ENG_economic_stimulus
-		ENG_imperial_industry
-		ENG_imperial_dockyards
-		ENG_fortify_the_empire
-		ENG_british_armed_forces
-		ENG_focus_on_the_navy
-		ENG_naval_prototypes
-		ENG_develop_submarines
-		ENG_develop_carriers
-		ENG_naval_doctrine_1
-		ENG_naval_doctrine_2
-		ENG_improve_our_small_ships
-		ENG_improve_our_large_ships
-		ENG_naval_doctrine_3
-		ENG_britannia_rules_the_waves
 		ENG_imperialism
 		ENG_realm_of_britain
 		ENG_restore_the_british_empire

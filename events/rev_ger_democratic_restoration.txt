@@ -21,17 +21,17 @@ country_event = {
 			limit = { OR = { has_idea = MeccaPact_member rev_is_meccapact_faction = yes } }
 			MeccaPact_leave = yes
 		}
-		if = {
-			limit = { NOT = { rev_is_nato_faction = yes } }
-			MeccaPact_leave_previous_alliance = yes
-			clr_global_flag = rev_nato_lock_ger_leader
-		}
-
 		# End the defeated government's wars before restoring NATO membership.
 		every_other_country = {
 			limit = { exists = yes has_war_with = GER }
 			white_peace = GER
 		}
+		remove_wargoal = { type = puppet_wargoal_focus target = BEL }
+		remove_wargoal = { type = puppet_wargoal_focus target = HOL }
+		remove_wargoal = { type = puppet_wargoal_focus target = DEN }
+		remove_wargoal = { type = annex_everything target = BEL }
+		remove_wargoal = { type = annex_everything target = HOL }
+		remove_wargoal = { type = annex_everything target = DEN }
 		45 = {
 			if = {
 				limit = { is_owned_by = GER }
@@ -83,17 +83,13 @@ country_event = {
 		promote_character = GER_matthias_von_falkenberg
 		startup_politics = yes
 		update_dirty_subideology = yes
-		endtimes_ensure_nato_membership = yes
-		if = {
-			limit = { NOT = { rev_is_nato_faction = yes } }
-			country_event = { id = rev_ger_democratic_restoration.2 days = 1 }
-		}
+		rev_rejoin_existing_nato_after_restoration = yes
 	}
 
 	option = { name = rev_ger_democratic_restoration.1.a }
 }
 
-# Give the peace and alliance transitions a day to settle if entry was deferred.
+# Retain compatibility with older saves that have this retry queued.
 country_event = {
 	id = rev_ger_democratic_restoration.2
 	hidden = yes
@@ -102,7 +98,7 @@ country_event = {
 		tag = GER
 		has_country_flag = rev_ger_democracy_restored
 		has_government = democratic
-		NOT = { rev_is_nato_faction = yes }
+		NOT = { has_country_flag = rev_original_nato_restored }
 	}
-	immediate = { endtimes_ensure_nato_membership = yes }
+	immediate = { rev_rejoin_existing_nato_after_restoration = yes }
 }
