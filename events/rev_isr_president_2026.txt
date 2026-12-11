@@ -1,0 +1,37 @@
+add_namespace = rev_isr_president_2026
+
+country_event = {
+	id = rev_isr_president_2026.1
+	title = rev_isr_president_2026.1.t
+	desc = rev_isr_president_2026.1.d
+	is_triggered_only = yes
+
+	trigger = {
+		tag = ISR
+		has_country_leader = {
+			name = "Benjamin Netanyahu"
+			ruling_only = yes
+		}
+		NOT = { has_country_flag = rev_isr_eizenkot_appointed }
+	}
+
+	immediate = {
+		set_country_flag = rev_isr_eizenkot_appointed
+		if = {
+			limit = { NOT = { has_character = ISR_gadi_eizenkot } }
+			recruit_character = ISR_gadi_eizenkot
+		}
+		retire_country_leader = yes
+		add_country_leader_role = {
+			character = ISR_gadi_eizenkot
+			promote_leader = yes
+			country_leader = {
+				ideology = conservatism
+			}
+		}
+	}
+
+	option = {
+		name = rev_isr_president_2026.1.a
+	}
+}

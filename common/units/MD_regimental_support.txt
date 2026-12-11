@@ -29,7 +29,7 @@ sub_units = {
 		max_strength = 15
 		max_organisation = 20
 		default_morale = 0.06
-		manpower = 300
+		manpower = 360
 		entrenchment = -0.3
 
 		#Misc Abilities
@@ -112,7 +112,7 @@ sub_units = {
 		max_strength = 15
 		max_organisation = 10
 		default_morale = 0.1
-		manpower = 320
+		manpower = 390
 		entrenchment = -0.15
 
 		#Misc Abilities
@@ -198,7 +198,7 @@ sub_units = {
 		max_strength = 10
 		max_organisation = 15
 		default_morale = 0.08
-		manpower = 250
+		manpower = 300
 		entrenchment = -0.15
 
 		#Misc Abilities
@@ -285,7 +285,7 @@ sub_units = {
 		combat_width = 0
 
 		#Size Definitions
-		manpower = 95
+		manpower = 120
 		max_organisation = 5
 		default_morale = 0.025
 		max_strength = 0.25
@@ -378,7 +378,7 @@ sub_units = {
 			medium_tank_chassis = 21
 		}
 
-		manpower = 95
+		manpower = 120
 		max_organisation = 10
 		default_morale = 0.025
 		max_strength = 0.25
@@ -461,7 +461,7 @@ sub_units = {
 			medium_tank_destroyer_chassis = 21
 		}
 
-		manpower = 95
+		manpower = 120
 		max_organisation = 15
 		default_morale = 0.025
 		max_strength = 0.25
@@ -542,7 +542,7 @@ sub_units = {
 			medium_tank_artillery_chassis
 		}
 
-		manpower = 95
+		manpower = 120
 		max_organisation = 1
 		default_morale = 0.025
 		max_strength = 0.25
@@ -613,7 +613,7 @@ sub_units = {
 			medium_tank_rocket_chassis
 		}
 
-		manpower = 95
+		manpower = 120
 		max_organisation = 1
 		default_morale = 0.025
 		max_strength = 0.5
@@ -678,7 +678,7 @@ sub_units = {
 		need = {
 			medium_tank_aa_chassis = 9
 		}
-		manpower = 60
+		manpower = 80
 		max_organisation = 1
 		default_morale = 0.025
 		max_strength = 0.5
@@ -715,7 +715,7 @@ sub_units = {
 			command_control_equipment = 6
 		}
 
-		manpower = 80
+		manpower = 100
 		training_time = 120
 		max_organisation = 1.6
 		default_morale = 0.05
@@ -764,7 +764,7 @@ sub_units = {
 
 		essential = { medium_tank_rocket_chassis }
 
-		manpower = 50
+		manpower = 60
 		max_organisation = 1.2
 		default_morale = 0.05
 		max_strength = 0.25
@@ -812,7 +812,7 @@ sub_units = {
 
 		essential = { medium_tank_artillery_chassis }
 
-		manpower = 50
+		manpower = 60
 		max_organisation = 1.2
 		default_morale = 0.05
 		max_strength = 0.25
@@ -857,7 +857,7 @@ sub_units = {
 			command_control_equipment = 4
 			util_vehicle_equipment = 6
 		}
-		manpower = 40
+		manpower = 50
 		max_organisation = 1.2
 		default_morale = 0.05
 		max_strength = 0.25
@@ -905,7 +905,7 @@ sub_units = {
 		}
 		urban = { attack = -0.05 }
 
-		manpower = 80
+		manpower = 100
 		training_time = 120
 		max_organisation = 1.6
 		default_morale = 0.05
@@ -953,7 +953,7 @@ sub_units = {
 			command_control_equipment = 10
 		}
 
-		manpower = 80
+		manpower = 100
 		max_organisation = 6
 		max_strength = 4
 		default_morale = 0.05
@@ -1024,7 +1024,7 @@ sub_units = {
 		max_strength = 4
 		max_organisation = 5
 		default_morale = 0.12
-		manpower = 80
+		manpower = 100
 
 		#Misc Abilities
 		training_time = 200
@@ -1115,7 +1115,7 @@ sub_units = {
 			util_vehicle_equipment = 20
 		}
 
-		manpower = 80
+		manpower = 100
 		training_time = 120
 		max_organisation = 1.1
 		default_morale = 0.06
@@ -1197,7 +1197,7 @@ sub_units = {
 		max_strength = 5
 		max_organisation = 30
 		default_morale = 0.3
-		manpower = 40
+		manpower = 50
 
 		#Misc Abilities
 		training_time = 120
@@ -1256,7 +1256,7 @@ sub_units = {
 		max_strength = 18
 		max_organisation = 16
 		default_morale = 0.3
-		manpower = 250
+		manpower = 300
 
 		#Misc Abilities
 		training_time = 120
@@ -1328,7 +1328,7 @@ sub_units = {
 		max_strength = 13
 		max_organisation = 16
 		default_morale = 0.25
-		manpower = 275
+		manpower = 330
 
 		#Misc Abilities
 		training_time = 120
@@ -1400,7 +1400,7 @@ sub_units = {
 		max_strength = 11
 		max_organisation = 16
 		default_morale = 0.23
-		manpower = 260
+		manpower = 320
 
 		defense = -0.5
 		breakthrough = -0.5
@@ -1482,7 +1482,7 @@ sub_units = {
 		max_strength = 10
 		max_organisation = 14
 		default_morale = 0.2
-		manpower = 215
+		manpower = 260
 
 		#Misc Abilities
 		training_time = 120
@@ -1580,7 +1580,7 @@ sub_units = {
 		urban = { attack = 0.03 defence = 0.01 }
 		supercity = { attack = -0.01 defence = -0.01 }
 
-		manpower = 80
+		manpower = 100
 		max_organisation = 6
 		default_morale = 0.05
 		max_strength = 4
@@ -1648,7 +1648,7 @@ sub_units = {
 			Inf_equipment
 		}
 
-		manpower = 100
+		manpower = 120
 		max_organisation = 30
 		default_morale = 0.05
 		max_strength = 5
@@ -1702,7 +1702,7 @@ sub_units = {
 			util_vehicle_equipment
 		}
 
-		manpower = 90
+		manpower = 110
 		max_organisation = 25
 		default_morale = 0.05
 		max_strength = 5
@@ -1755,7 +1755,7 @@ sub_units = {
 			Inf_equipment
 		}
 
-		manpower = 90
+		manpower = 110
 		max_organisation = 30
 		default_morale = 0.05
 		max_strength = 5
@@ -1809,7 +1809,7 @@ sub_units = {
 			Inf_equipment
 		}
 
-		manpower = 180
+		manpower = 220
 		max_organisation = 20
 		default_morale = 0.05
 		max_strength = 1
@@ -1862,7 +1862,7 @@ sub_units = {
 			Inf_equipment
 		}
 
-		manpower = 90
+		manpower = 110
 		max_organisation = 30
 		default_morale = 0.05
 		max_strength = 5
@@ -1916,7 +1916,7 @@ sub_units = {
 			Inf_equipment
 		}
 
-		manpower = 100
+		manpower = 120
 		max_organisation = 30
 		default_morale = 0.10
 		max_strength = 5
@@ -1978,7 +1978,7 @@ sub_units = {
 			H_AT_Equipment = 5
 		}
 
-		manpower = 100
+		manpower = 120
 		training_time = 120
 		max_organisation = 20
 		default_morale = 0.06

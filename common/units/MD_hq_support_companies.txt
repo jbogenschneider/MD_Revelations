@@ -35,7 +35,7 @@ sub_units = {
 		max_strength = 1
 		max_organisation = 30
 		default_morale = 0.05
-		manpower = 200
+		manpower = 240
 		deployment_cost = 1
 		training_time = 120
 
@@ -92,7 +92,7 @@ sub_units = {
 		max_strength = 1
 		max_organisation = 30
 		default_morale = 0.05
-		manpower = 200
+		manpower = 240
 		deployment_cost = 1
 		training_time = 120
 
@@ -153,7 +153,7 @@ sub_units = {
 		max_strength = 1
 		max_organisation = 30
 		default_morale = 0.05
-		manpower = 200
+		manpower = 240
 		deployment_cost = 1
 		training_time = 120
 
@@ -212,7 +212,7 @@ sub_units = {
 		max_strength = 1
 		max_organisation = 30
 		default_morale = 0.05
-		manpower = 200
+		manpower = 240
 		deployment_cost = 1
 		training_time = 120
 
@@ -273,7 +273,7 @@ sub_units = {
 		max_strength = 1
 		max_organisation = 30
 		default_morale = 0.05
-		manpower = 200
+		manpower = 240
 		deployment_cost = 1
 		training_time = 120
 
@@ -333,7 +333,7 @@ sub_units = {
 		max_strength = 1
 		max_organisation = 30
 		default_morale = 0.05
-		manpower = 200
+		manpower = 240
 		deployment_cost = 1
 		training_time = 120
 
@@ -391,7 +391,7 @@ sub_units = {
 		max_strength = 1
 		max_organisation = 30
 		default_morale = 0.05
-		manpower = 200
+		manpower = 240
 		deployment_cost = 1
 		training_time = 120
 
@@ -449,7 +449,7 @@ sub_units = {
 		max_strength = 1
 		max_organisation = 30
 		default_morale = 0.05
-		manpower = 200
+		manpower = 240
 		deployment_cost = 1
 		training_time = 120
 
@@ -508,7 +508,7 @@ sub_units = {
 		max_strength = 1
 		max_organisation = 30
 		default_morale = 0.05
-		manpower = 200
+		manpower = 240
 		deployment_cost = 1
 		training_time = 120
 
@@ -576,7 +576,7 @@ sub_units = {
 		max_strength = 1
 		max_organisation = 30
 		default_morale = 0.05
-		manpower = 200
+		manpower = 240
 		deployment_cost = 1
 		training_time = 120
 
@@ -637,7 +637,7 @@ sub_units = {
 		max_strength = 1
 		max_organisation = 30
 		default_morale = 0.05
-		manpower = 200
+		manpower = 240
 		deployment_cost = 1
 		training_time = 120
 
@@ -695,7 +695,7 @@ sub_units = {
 		max_strength = 50
 		max_organisation = 40
 		default_morale = 0.15
-		manpower = 150
+		manpower = 180
 		entrenchment = -0.3
 
 		defense = -0.33
@@ -749,7 +749,7 @@ sub_units = {
 		max_strength = 45
 		max_organisation = 40
 		default_morale = 0.13
-		manpower = 150
+		manpower = 180
 		entrenchment = -0.3
 		suppression = 2
 
@@ -838,7 +838,7 @@ sub_units = {
 		max_strength = 40
 		max_organisation = 35
 		default_morale = 0.12
-		manpower = 150
+		manpower = 180
 		entrenchment = -0.3
 		suppression = 1.5
 
@@ -936,7 +936,7 @@ sub_units = {
 		max_strength = 35
 		max_organisation = 30
 		default_morale = 0.1
-		manpower = 135
+		manpower = 170
 		entrenchment = -0.3
 		suppression = 1.5
 
@@ -1038,7 +1038,7 @@ sub_units = {
 		max_strength = 40
 		max_organisation = 35
 		default_morale = 0.13
-		manpower = 150
+		manpower = 180
 		entrenchment = -0.3
 		suppression = 1
 
@@ -1133,7 +1133,7 @@ sub_units = {
 		max_strength = 40
 		max_organisation = 35
 		default_morale = 0.13
-		manpower = 150
+		manpower = 180
 		entrenchment = -0.3
 		suppression = 1
 

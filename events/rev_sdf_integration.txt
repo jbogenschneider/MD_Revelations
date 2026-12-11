@@ -1,0 +1,32 @@
+add_namespace = rev_sdf_integration
+
+country_event = {
+	id = rev_sdf_integration.1
+	title = rev_sdf_integration.1.t
+	desc = rev_sdf_integration.1.d
+	picture = GFX_SYR_rojava
+	is_triggered_only = yes
+
+	trigger = {
+		tag = FSA
+		country_exists = ROJ
+		NOT = { has_country_flag = rev_sdf_integration_completed }
+	}
+
+	immediate = {
+		set_country_flag = rev_sdf_integration_completed
+		# Move the full stockpile before annexation applies the normal stockpile ratio.
+		ROJ = {
+			transfer_units_fraction = {
+				target = ROOT
+				size = 0
+				stockpile_ratio = 1
+			}
+		}
+		annex_country = { target = ROJ transfer_troops = yes }
+	}
+
+	option = {
+		name = rev_sdf_integration.1.a
+	}
+}

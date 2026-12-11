@@ -1,0 +1,59 @@
+on_actions = {
+	on_daily = {
+		effect = {
+			if = {
+				limit = {
+					tag = FRA
+					NOT = { date < 2029.2.25 }
+					date < 2029.2.26
+					endtimes_scenario_enabled = yes
+					NOT = { has_global_flag = rev_holy_empire_announced }
+				}
+				# A human Italy leads the two-country agreement. Otherwise France retains priority.
+				if = {
+					limit = {
+						ITA = { exists = yes is_ai = no }
+						OR = {
+							is_ai = yes
+							GER = { has_emerging_aligned_government = yes }
+						}
+					}
+					ITA = { country_event = { id = rev_holy_empire.1 } }
+				}
+				else_if = {
+					limit = { is_ai = no }
+					country_event = { id = rev_holy_empire.1 }
+				}
+				else_if = {
+					limit = {
+						GER = {
+							exists = yes
+							is_ai = no
+							NOT = { has_emerging_aligned_government = yes }
+						}
+					}
+					GER = { country_event = { id = rev_holy_empire.1 } }
+				}
+				else = { country_event = { id = rev_holy_empire.1 } }
+			}
+
+			if = {
+				limit = {
+					NOT = { date < 2029.3.2 }
+					date < 2029.3.3
+					OR = { tag = GER tag = FRA tag = ITA }
+				}
+				if = {
+					limit = { tag = GER }
+					country_event = { id = rev_holy_empire.2 }
+					country_event = { id = rev_holy_empire.5 }
+				}
+				else_if = {
+					limit = { tag = FRA }
+					country_event = { id = rev_holy_empire.3 }
+				}
+				else = { country_event = { id = rev_holy_empire.4 } }
+			}
+		}
+	}
+}

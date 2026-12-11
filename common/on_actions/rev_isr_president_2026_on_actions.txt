@@ -1,0 +1,15 @@
+on_actions = {
+	on_daily = {
+		effect = {
+			if = {
+				limit = {
+					tag = ISR
+					NOT = { date < 2026.12.10 }
+					date < 2026.12.11
+					NOT = { has_country_flag = rev_isr_eizenkot_appointed }
+				}
+				country_event = { id = rev_isr_president_2026.1 }
+			}
+		}
+	}
+}

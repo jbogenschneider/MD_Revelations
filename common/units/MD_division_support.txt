@@ -21,7 +21,7 @@ sub_units = {
 		max_strength = 2
 		max_organisation = 20
 		default_morale = 0.1
-		manpower = 250
+		manpower = 300
 		training_time = 120
 
 		#Misc Abilities
@@ -74,7 +74,7 @@ sub_units = {
 		max_strength = 2
 		max_organisation = 20
 		default_morale = 0.1
-		manpower = 250
+		manpower = 300
 		training_time = 120
 
 		#Misc Abilities
@@ -157,7 +157,7 @@ sub_units = {
 		max_strength = 1
 		max_organisation = 23
 		default_morale = 0.1
-		manpower = 200
+		manpower = 240
 		training_time = 120
 
 		#Misc Abilities
@@ -217,7 +217,7 @@ sub_units = {
 		max_strength = 0.6
 		max_organisation = 20
 		default_morale = 0.1
-		manpower = 200
+		manpower = 240
 		training_time = 120
 
 		#Misc Abilities
@@ -277,7 +277,7 @@ sub_units = {
 		max_strength = 12.5
 		max_organisation = 10
 		default_morale = 0.05
-		manpower = 250
+		manpower = 300
 
 		#Misc Abilities
 		training_time = 120
@@ -370,7 +370,7 @@ sub_units = {
 		max_strength = 13.5
 		max_organisation = 10
 		default_morale = 0.05
-		manpower = 180
+		manpower = 220
 
 		#Misc Abilities
 		training_time = 120
@@ -495,7 +495,7 @@ sub_units = {
 			Inf_equipment = 100
 		}
 
-		manpower = 50
+		manpower = 60
 		training_time = 120
 		max_organisation = 15
 		default_morale = 0.06
@@ -539,7 +539,7 @@ sub_units = {
 		max_strength = 19.8
 		max_organisation = 17.6
 		default_morale = 0.33
-		manpower = 250
+		manpower = 300
 
 		#Misc Abilities
 		training_time = 120
@@ -614,7 +614,7 @@ sub_units = {
 		max_strength = 3
 		max_organisation = 15
 		default_morale = 0.2
-		manpower = 50
+		manpower = 60
 
 		#Misc Abilities
 		training_time = 120

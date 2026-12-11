@@ -1,0 +1,187 @@
+add_namespace = rev_holy_empire
+
+country_event = {
+	id = rev_holy_empire.1
+	title = rev_holy_empire.1.t
+	desc = rev_holy_empire.1.d
+	picture = GFX_religious_meeting
+	is_triggered_only = yes
+
+	trigger = {
+		OR = {
+			tag = FRA
+			tag = ITA
+			AND = {
+				tag = GER
+				NOT = { has_emerging_aligned_government = yes }
+			}
+		}
+		endtimes_scenario_enabled = yes
+		FRA = { exists = yes has_government = democratic }
+		ITA = { exists = yes has_government = democratic }
+		GER = {
+			exists = yes
+			OR = {
+				has_government = democratic
+				has_emerging_aligned_government = yes
+			}
+		}
+		NOT = { has_global_flag = rev_holy_empire_announced }
+	}
+
+	immediate = {
+		set_global_flag = rev_holy_empire_announced
+		GER = {
+			if = {
+				limit = { NOT = { has_emerging_aligned_government = yes } }
+				if = {
+					limit = { NOT = { has_character = GER_matthias_von_falkenberg } }
+					recruit_character = GER_matthias_von_falkenberg
+				}
+				promote_character = GER_matthias_von_falkenberg
+			}
+		}
+		ITA = {
+			retire_country_leader = yes
+			create_country_leader = {
+				name = "Lorenzo Bellandi"
+				picture = "gfx/leaders/ITA/Lorenzo_Bellandi.dds"
+				ideology = conservatism
+				traits = { military_career }
+			}
+		}
+	}
+
+	option = {
+		name = rev_holy_empire.1.fra
+		trigger = { tag = FRA }
+		if = {
+			limit = { GER = { has_government = democratic NOT = { has_emerging_aligned_government = yes } } }
+			puppet = { target = GER end_wars = no end_civil_wars = no }
+		}
+		puppet = { target = ITA end_wars = no end_civil_wars = no }
+	}
+
+	option = {
+		name = rev_holy_empire.1.ita
+		trigger = { tag = ITA }
+		if = {
+			limit = { GER = { has_government = democratic NOT = { has_emerging_aligned_government = yes } } }
+			puppet = { target = GER end_wars = no end_civil_wars = no }
+		}
+		puppet = { target = FRA end_wars = no end_civil_wars = no }
+	}
+
+	option = {
+		name = rev_holy_empire.1.ger
+		trigger = { tag = GER }
+		puppet = { target = FRA end_wars = no end_civil_wars = no }
+		puppet = { target = ITA end_wars = no end_civil_wars = no }
+	}
+}
+
+country_event = {
+	id = rev_holy_empire.2
+	title = rev_holy_empire.2.t
+	desc = rev_holy_empire.2.d
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	trigger = {
+		tag = GER
+		endtimes_scenario_enabled = yes
+		has_western_aligned_government = yes
+		HOL = {
+			exists = yes
+			is_ai = yes
+			has_western_aligned_government = yes
+		}
+	}
+
+	immediate = {
+		annex_country = { target = HOL transfer_troops = yes }
+	}
+
+	option = { name = rev_holy_empire.2.a }
+}
+
+country_event = {
+	id = rev_holy_empire.3
+	title = rev_holy_empire.3.t
+	desc = rev_holy_empire.3.d
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	trigger = {
+		tag = FRA
+		endtimes_scenario_enabled = yes
+		has_western_aligned_government = yes
+		BEL = {
+			exists = yes
+			is_ai = yes
+			has_western_aligned_government = yes
+		}
+	}
+
+	immediate = {
+		annex_country = { target = BEL transfer_troops = yes }
+	}
+
+	option = { name = rev_holy_empire.3.a }
+}
+
+country_event = {
+	id = rev_holy_empire.4
+	title = rev_holy_empire.4.t
+	desc = rev_holy_empire.4.d
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	trigger = {
+		tag = ITA
+		endtimes_scenario_enabled = yes
+		has_western_aligned_government = yes
+		OR = {
+			CRO = { exists = yes is_ai = yes has_western_aligned_government = yes }
+			SLV = { exists = yes is_ai = yes has_western_aligned_government = yes }
+		}
+	}
+
+	immediate = {
+		if = {
+			limit = { CRO = { exists = yes is_ai = yes has_western_aligned_government = yes } }
+			annex_country = { target = CRO transfer_troops = yes }
+		}
+		if = {
+			limit = { SLV = { exists = yes is_ai = yes has_western_aligned_government = yes } }
+			annex_country = { target = SLV transfer_troops = yes }
+		}
+	}
+
+	option = { name = rev_holy_empire.4.a }
+}
+
+country_event = {
+	id = rev_holy_empire.5
+	title = rev_holy_empire.5.t
+	desc = rev_holy_empire.5.d
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	trigger = {
+		tag = GER
+		endtimes_scenario_enabled = yes
+		has_western_aligned_government = yes
+		LUX = {
+			exists = yes
+			is_ai = yes
+			has_western_aligned_government = yes
+		}
+	}
+
+	immediate = {
+		annex_country = { target = LUX transfer_troops = yes }
+	}
+
+	option = { name = rev_holy_empire.5.a }
+}

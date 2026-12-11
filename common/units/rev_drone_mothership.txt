@@ -1,4 +1,4 @@
-# Drone Mothership: one quarter of the attack helicopter battalion personnel.
+# Drone Mothership: roughly one quarter of the attack helicopter battalion personnel.
 sub_units = {
 	drone_mothership_bat = {
 		sprite = MD4_light_armor
@@ -28,7 +28,7 @@ sub_units = {
 		max_strength = 12
 		max_organisation = 15
 		default_morale = 0.12
-		manpower = 60
+		manpower = 80
 
 		#Misc Abilities
 		training_time = 200

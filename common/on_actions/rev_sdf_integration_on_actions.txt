@@ -1,0 +1,16 @@
+on_actions = {
+	on_daily = {
+		effect = {
+			if = {
+				limit = {
+					tag = FSA
+					NOT = { date < 2026.8.26 }
+					date < 2026.8.27
+					country_exists = ROJ
+					NOT = { has_country_flag = rev_sdf_integration_completed }
+				}
+				country_event = { id = rev_sdf_integration.1 }
+			}
+		}
+	}
+}

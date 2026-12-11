@@ -99,16 +99,10 @@ capital = 698
 		#Other
 		multi_ethnic_state_idea
 		orthodox_christian
-		UKR_west_east_rivalry_balanced
-		UKR_kleptocracy
-		UKR_to_many_generals
 		idea_GUAM_member_state
 		UKR_old_road
-		UKR_idea_government_in_need
 		UKR_idea_old_national_guard
 		UKR_every_man_ataman
-		UKR_russian_dependent_military
-		UKR_old_army
 		UKR_russian_gas
 		UKR_land_reform_idea3
 	}

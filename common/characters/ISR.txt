@@ -138,6 +138,9 @@ characters = {
 	ISR_gadi_eizenkot = {
 		name = "Gadi Eizenkot"
 		portraits = {
+			civilian = {
+				large = "gfx/leaders/ISR/gen_Gadi_Eizenkot.dds"
+			}
 			army = {
 				small = "gfx/leaders/ISR/small/gen_Gadi_Eizenkot_small.dds"
 				large = "gfx/leaders/ISR/gen_Gadi_Eizenkot.dds"

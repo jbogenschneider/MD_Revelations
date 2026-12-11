@@ -344,7 +344,7 @@ add_to_array = { gov_coalition_array = 3 }
 startup_politics = yes
 
 create_country_leader = {
-name = "Abu Mohammad al-Julani"
+name = "Ahmed al-Sharaa"
 picture = "Abu_Mohammad_Al-Julani.dds"
 ideology = Neutral_Muslim_Brotherhood
 }

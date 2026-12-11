@@ -20,7 +20,7 @@ sub_units = {
 		max_strength = 2
 		max_organisation = 20
 		default_morale = 0.1
-		manpower = 250
+		manpower = 300
 		training_time = 120
 
 		# Misc Abilities
@@ -71,7 +71,7 @@ sub_units = {
 		max_strength = 20
 		max_organisation = 4
 		default_morale = 1000
-		manpower = 3000
+		manpower = 3600
 		training_time = 1
 
 		#Misc Abilities
@@ -112,7 +112,7 @@ sub_units = {
 		max_strength = 8
 		max_organisation = 2
 		default_morale = 1000
-		manpower = 1500
+		manpower = 1800
 		training_time = 15
 
 		#Misc Abilities
@@ -152,7 +152,7 @@ sub_units = {
 		max_strength = 25
 		max_organisation = 4
 		default_morale = 1000
-		manpower = 5000
+		manpower = 6000
 		training_time = 18
 
 		#Misc Abilities
@@ -198,7 +198,7 @@ sub_units = {
 			command_control_equipment = 24
 		}
 
-		manpower = 240
+		manpower = 290
 		max_organisation = 15
 		max_strength = 20
 		default_morale = 0.05
@@ -250,7 +250,7 @@ sub_units = {
 			command_control_equipment = 24
 		}
 
-		manpower = 240
+		manpower = 290
 		max_organisation = 15
 		max_strength = 20
 		default_morale = 0.05
@@ -302,7 +302,7 @@ sub_units = {
 			command_control_equipment = 24
 		}
 
-		manpower = 240
+		manpower = 290
 		max_organisation = 15
 		max_strength = 20
 		default_morale = 0.05
@@ -353,7 +353,7 @@ sub_units = {
 			super_heavy_tank_chassis = 12
 		}
 
-		manpower = 240
+		manpower = 290
 		max_organisation = 15
 		max_strength = 20
 		default_morale = 0.05
@@ -405,7 +405,7 @@ sub_units = {
 			super_heavy_tank_destroyer_chassis = 12
 		}
 
-		manpower = 240
+		manpower = 290
 		max_organisation = 15
 		max_strength = 20
 		default_morale = 0.05
@@ -457,7 +457,7 @@ sub_units = {
 			super_heavy_tank_artillery_chassis = 12
 		}
 
-		manpower = 240
+		manpower = 290
 		max_organisation = 15
 		max_strength = 20
 		default_morale = 0.05
@@ -509,7 +509,7 @@ sub_units = {
 			space_artillery_equipment_type = 20
 		}
 
-		manpower = 25
+		manpower = 30
 		training_time = 180
 		max_organisation = 1.6
 		default_morale = 0.05
@@ -561,7 +561,7 @@ sub_units = {
 		max_strength = 105
 		max_organisation = 66
 		default_morale = 0.5
-		manpower = 100
+		manpower = 120
 		training_time = 300
 
 		soft_attack = 0.6
@@ -642,7 +642,7 @@ sub_units = {
 		max_strength = 116
 		max_organisation = 88
 		default_morale = 0.5
-		manpower = 100
+		manpower = 120
 		training_time = 250
 
 		soft_attack = 0.75
@@ -719,7 +719,7 @@ sub_units = {
 		max_strength = 132
 		max_organisation = 132
 		default_morale = 0.5
-		manpower = 100
+		manpower = 120
 		training_time = 225
 
 		soft_attack = 0.9
@@ -793,7 +793,7 @@ sub_units = {
 		max_strength = 125
 		max_organisation = 115
 		default_morale = 0.3
-		manpower = 150
+		manpower = 180
 
 		#Misc Abilities
 		training_time = 10
@@ -876,7 +876,7 @@ sub_units = {
 		max_strength = 100
 		max_organisation = 115
 		default_morale = 0.3
-		manpower = 150
+		manpower = 180
 
 		#Misc Abilities
 		training_time = 10
@@ -959,7 +959,7 @@ sub_units = {
 		max_strength = 95
 		max_organisation = 100
 		default_morale = 0.3
-		manpower = 150
+		manpower = 180
 
 		#Misc Abilities
 		training_time = 10
