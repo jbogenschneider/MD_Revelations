@@ -8868,8 +8868,11 @@ focus_tree = {
 			set_temp_variable = { party_popularity_increase = negative_lega_popularity }
 			set_temp_variable = { temp_outlook_increase = negative_lega_popularity }
 			add_relative_party_popularity = yes
-			country_event = MD4_election.0
-			hold_elections = yes
+			if = {
+				limit = { rev_holy_monarchy_elections_deferred = no }
+				country_event = MD4_election.0
+				hold_elections = yes
+			}
 			if = {
 				limit = {
 					NOT = {

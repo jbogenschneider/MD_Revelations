@@ -7,6 +7,15 @@ endtimes_scenario_enabled = {
 	}
 }
 
+rev_holy_monarchy_elections_deferred = {
+	endtimes_scenario_enabled = yes
+	date < 2034.1.1
+	OR = {
+		AND = { tag = ITA NOT = { date < 2029.2.25 } }
+		AND = { tag = SPR NOT = { date < 2029.3.4 } }
+	}
+}
+
 # Ireland can respond after December 20 if alignment or the war goal arrives late.
 endtimes_ireland_nato_accession_ready = {
 	endtimes_scenario_enabled = yes

@@ -157,6 +157,7 @@ generic_coalition_politics_decisions = {
 	hold_reelections = {
 		icon = GFX_decision_elections_button
 		visible = {
+			rev_holy_monarchy_elections_deferred = no
 			NOT = { original_tag = HLS }
 			if = {
 				limit = {

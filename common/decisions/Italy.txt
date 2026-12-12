@@ -8769,6 +8769,7 @@ low_stability_protests_category = {
 	lsp_snap_election = {
 		icon = generic_decision
 		available = {
+			rev_holy_monarchy_elections_deferred = no
 			has_country_flag = low_stability_protests_flag
 		}
 		visible = {

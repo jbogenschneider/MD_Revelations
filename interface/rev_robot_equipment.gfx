@@ -24,4 +24,25 @@ spriteTypes = {
 		name = "GFX_robot_equipment_3_medium"
 		texturefile = "gfx/interface/technologies/Generic/Hvy_Inf_Weapons/robot_equipment_3.dds"
 	}
+	spriteType = {
+		name = "GFX_unit_robotic_infantry_icon_medium"
+		texturefile = "gfx/interface/counters/divisions_large/Inf.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_unit_robotic_infantry_icon_medium_white"
+		texturefile = "gfx/interface/counters/divisions_small/onmap_unit_l_inf_bat_icon.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_unit_robotic_infantry_icon_small"
+		texturefile = "gfx/texticons/unit_l_inf_bat_icon.dds"
+		legacy_lazy_load = no
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_nato_unit_robotic_infantry_icon_small"
+		texturefile = "gfx/texticons/unit_l_inf_bat_icon.dds"
+		legacy_lazy_load = no
+	}
 }

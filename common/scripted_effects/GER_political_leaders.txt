@@ -1,3 +1,22 @@
+rev_ger_install_falkenberg = {
+	if = {
+		limit = { NOT = { has_country_leader = { name = "Matthias von Falkenberg" ruling_only = yes } } }
+		if = {
+			limit = { has_character = GER_matthias_von_falkenberg }
+			promote_character = GER_matthias_von_falkenberg
+		}
+		else = {
+			# Saves without the character can create the leader during play.
+			create_country_leader = {
+				name = "Matthias von Falkenberg"
+				picture = "gfx/leaders/GER/Matthias_von_Falkenberg.dds"
+				ideology = conservatism
+				traits = { western_conservatism military_career }
+			}
+		}
+	}
+}
+
 set_leader_GER = {
 
 	if = { limit = { has_country_flag = set_conservatism }

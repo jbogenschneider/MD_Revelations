@@ -1388,6 +1388,7 @@ SPR_political_policy_category = {
 		}
 
 		available = {
+			rev_holy_monarchy_elections_deferred = no
 			NOT = { has_country_flag = SPR_filed_a_motion_of_no_confidence }
 		}
 		cost = 100

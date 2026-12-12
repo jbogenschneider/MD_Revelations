@@ -105,8 +105,29 @@ endtimes_russia_ceasefire_transition = {
 	}
 	BLR = {
 		if = {
-			limit = { exists = yes is_subject = yes }
-			overlord = { set_autonomy = { target = BLR autonomy_state = autonomy_free } }
+			limit = { exists = yes }
+			if = {
+				limit = { is_subject = yes }
+				overlord = { set_autonomy = { target = BLR autonomy_state = autonomy_free } }
+			}
+			retire_country_leader = yes
+			set_politics = {
+				ruling_party = neutrality
+				elections_allowed = yes
+				last_election = "2025.6.7"
+				election_frequency = 48 # Retain Belarus's June 2029 election schedule.
+			}
+			clear_array = ruling_party
+			clear_array = gov_coalition_array
+			add_to_array = { ruling_party = 14 } # Neutral conservatism.
+			clr_country_flag = party15_banned
+			create_country_leader = {
+				name = "Vital Rymasheuski"
+				picture = "gfx/leaders/BLR/vital_rymasheuski.dds"
+				ideology = Neutral_conservatism
+				traits = { neutrality_Neutral_conservatism career_politician }
+			}
+			startup_politics = yes
 		}
 	}
 	endtimes_restore_ukraine_full_borders = yes

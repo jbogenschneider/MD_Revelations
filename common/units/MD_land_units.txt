@@ -609,6 +609,85 @@ sub_units = {
 			attack = -0.2
 		}
 	}
+	robotic_infantry = {
+		sprite = MD4_infantry_2
+		map_icon_category = infantry
+		ai_priority = 5
+		priority = 10
+		active = no
+		mountaineers = yes
+		type = { infantry }
+		group = infantry
+
+		categories = {
+			category_front_line
+			category_light_infantry
+			category_conventional_infantry
+			category_all_infantry
+			category_army
+			category_non_militia
+			category_foot_inf
+		}
+
+		combat_width = 3
+
+		max_strength = 50
+		max_organisation = 40
+		default_morale = 0.15
+		manpower = 450
+		entrenchment = -0.3
+
+		training_time = 120
+		suppression = 1
+		weight = 0.5
+		supply_consumption = 0.02
+		transport = command_control_equipment
+
+		need = {
+			Inf_equipment = 250
+			L_AT_Equipment = 12
+			AA_Equipment = 8
+			command_control_equipment = 20
+			robot_equipment_3 = 450
+		}
+
+		plains = {
+			attack = -0.3
+			defence = -0.2
+		}
+		desert = {
+			attack = -0.3
+			defence = -0.2
+		}
+		mountain = {
+			attack = 0.15
+			defence = 0.3
+		}
+		jungle = {
+			defence = 0.15
+		}
+		marsh = {
+			defence = 0.15
+		}
+		urban = {
+			attack = 0.25
+			defence = 0.5
+		}
+		supercity = {
+			attack = 0.35
+			defence = 0.5
+		}
+		hills = {
+			attack = -0.15
+		}
+		forest = {
+			attack = 0.15
+			defence = 0.3
+		}
+		amphibious = {
+			attack = -0.2
+		}
+	}
 	Mot_Inf_Bat = {
 		sprite = MD4_motorized
 		map_icon_category = infantry

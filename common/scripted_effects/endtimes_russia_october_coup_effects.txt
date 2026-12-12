@@ -59,6 +59,26 @@ endtimes_russia_suspend_october_elections = {
 		set_country_flag = rev_solomon_currency_adopted
 		endtimes_join_meccapact_and_cabal = yes
 
+		if = {
+			limit = { BLR = { exists = yes has_emerging_aligned_government = yes } }
+			BLR = {
+				# The pact can admit Belarus directly once it is independent.
+				if = {
+					limit = { is_subject = yes NOT = { rev_is_meccapact_faction = yes } }
+					overlord = { set_autonomy = { target = BLR autonomy_state = autonomy_free } }
+				}
+				every_other_country = {
+					limit = { rev_is_meccapact_faction = yes has_war_with = BLR }
+					white_peace = BLR
+				}
+				MeccaPact_join = yes
+			}
+		}
+		else_if = {
+			limit = { BLR = { exists = yes } }
+			create_wargoal = { target = BLR type = annex_everything }
+		}
+
 		# Empty the recruitable pool without deleting population or deployed units.
 		set_temp_variable = { endtimes_russia_manpower_to_remove = manpower }
 		multiply_temp_variable = { endtimes_russia_manpower_to_remove = -1 }

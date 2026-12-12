@@ -3149,10 +3149,11 @@ technologies = {
 	humanoid_fire_support_robot = {
 		# Each new robot replaces one soldier; retain at least one soldier in small HQ units.
 		enable_equipments = { robot_equipment_3 }
+		enable_subunits = { robotic_infantry }
 
 		allow = {
 			ROOT = {
-				is_special_project_completed = sp:sp_fire_support_land_drone
+				is_special_project_completed = sp:sp_humanoid_combat_robot
 			}
 		}
 

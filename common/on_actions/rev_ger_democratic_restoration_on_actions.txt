@@ -14,6 +14,16 @@ on_actions = {
 				}
 				rev_rejoin_existing_nato_after_restoration = yes
 			}
+
+			if = {
+				limit = {
+					NOT = { has_country_flag = rev_ger_falkenberg_checked }
+					NOT = { date < 2029.2.25 }
+					endtimes_scenario_enabled = yes
+					has_government = democratic
+				}
+				country_event = { id = rev_ger_democratic_restoration.3 }
+			}
 		}
 	}
 }

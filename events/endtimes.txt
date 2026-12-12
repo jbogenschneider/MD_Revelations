@@ -1605,8 +1605,7 @@ country_event = {
 	immediate = {
 		set_country_flag = endtimes_german_monarchy_restored
 		set_global_flag = endtimes_german_monarchy_restored
-		recruit_character = GER_matthias_von_falkenberg
-		promote_character = GER_matthias_von_falkenberg
+		rev_ger_install_falkenberg = yes
 		rev_grant_holy_monarchy = yes
 	}
 

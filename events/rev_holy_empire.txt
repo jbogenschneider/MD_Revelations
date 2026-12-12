@@ -8,76 +8,27 @@ country_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		OR = {
-			tag = FRA
-			tag = ITA
-			AND = {
-				tag = GER
-				NOT = { has_emerging_aligned_government = yes }
-			}
-		}
+		tag = ITA
 		endtimes_scenario_enabled = yes
-		FRA = { exists = yes has_government = democratic }
-		ITA = { exists = yes has_government = democratic }
-		GER = {
-			exists = yes
-			OR = {
-				has_government = democratic
-				has_emerging_aligned_government = yes
-			}
-		}
+		has_government = democratic
 		NOT = { has_global_flag = rev_holy_empire_announced }
 	}
 
 	immediate = {
+		log = "[GetDateText] rev_holy_empire.1: Starting the coronation event."
 		set_global_flag = rev_holy_empire_announced
-		GER = {
-			if = {
-				limit = { NOT = { has_emerging_aligned_government = yes } }
-				if = {
-					limit = { NOT = { has_character = GER_matthias_von_falkenberg } }
-					recruit_character = GER_matthias_von_falkenberg
-				}
-				promote_character = GER_matthias_von_falkenberg
-			}
+		retire_country_leader = yes
+		create_country_leader = {
+			name = "Lorenzo Bellandi"
+			picture = "gfx/leaders/ITA/Lorenzo_Bellandi.dds"
+			ideology = conservatism
+			traits = { military_career }
 		}
-		ITA = {
-			retire_country_leader = yes
-			create_country_leader = {
-				name = "Lorenzo Bellandi"
-				picture = "gfx/leaders/ITA/Lorenzo_Bellandi.dds"
-				ideology = conservatism
-				traits = { military_career }
-			}
-		}
+		rev_grant_holy_monarchy = yes
+		log = "[GetDateText] rev_holy_empire.1: Finished applying the coronation effects."
 	}
 
-	option = {
-		name = rev_holy_empire.1.fra
-		trigger = { tag = FRA }
-		if = {
-			limit = { GER = { has_government = democratic NOT = { has_emerging_aligned_government = yes } } }
-			puppet = { target = GER end_wars = no end_civil_wars = no }
-		}
-		puppet = { target = ITA end_wars = no end_civil_wars = no }
-	}
-
-	option = {
-		name = rev_holy_empire.1.ita
-		trigger = { tag = ITA }
-		if = {
-			limit = { GER = { has_government = democratic NOT = { has_emerging_aligned_government = yes } } }
-			puppet = { target = GER end_wars = no end_civil_wars = no }
-		}
-		puppet = { target = FRA end_wars = no end_civil_wars = no }
-	}
-
-	option = {
-		name = rev_holy_empire.1.ger
-		trigger = { tag = GER }
-		puppet = { target = FRA end_wars = no end_civil_wars = no }
-		puppet = { target = ITA end_wars = no end_civil_wars = no }
-	}
+	option = { name = rev_holy_empire.1.a }
 }
 
 country_event = {
@@ -184,4 +135,47 @@ country_event = {
 	}
 
 	option = { name = rev_holy_empire.5.a }
+}
+
+country_event = {
+	id = rev_holy_empire.6
+	title = rev_holy_empire.6.t
+	desc = rev_holy_empire.6.d
+	picture = GFX_news_press_conference
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	trigger = {
+		tag = SPR
+		endtimes_scenario_enabled = yes
+	}
+
+	immediate = {
+		retire_country_leader = yes
+		set_politics = {
+			ruling_party = democratic
+			last_election = "2029.3.4"
+			election_frequency = 60 # Next regular election in March 2034.
+			elections_allowed = yes
+		}
+		clear_array = ruling_party
+		clear_array = gov_coalition_array
+		add_to_array = { ruling_party = 1 } # Western conservatism.
+		clr_country_flag = party2_banned
+		create_country_leader = {
+			name = "Gabriel Valcazar"
+			picture = "gfx/leaders/generic_generals/europe/spain_general_1.dds"
+			ideology = conservatism
+			traits = { western_conservatism military_career }
+		}
+		startup_politics = yes
+		rev_grant_holy_monarchy = yes
+
+		if = {
+			limit = { POR = { exists = yes is_ai = yes } }
+			annex_country = { target = POR transfer_troops = yes }
+		}
+	}
+
+	option = { name = rev_holy_empire.6.a }
 }

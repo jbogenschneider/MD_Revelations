@@ -9,4 +9,8 @@
  robot_equipment_2_desc:0 "A partial or fully Autonomous AI Land Drone with coordinated movement and targeting. It provides balanced breakthrough and anti-personnel firepower, with improved capability against lightly armored vehicles. Advanced components and sustained support make it expensive to field."
  humanoid_fire_support_robot:0 "Humanoid Fire Support Robot"
  humanoid_fire_support_robot_desc:0 "A humanoid combat platform with supervised autonomy and improved mobility. It brings sustained assault firepower to terrain that limits tracked sentry drones, while retaining human oversight of combat operations."
+ robotic_infantry:0 "Robotic Infantry"
+ robotic_infantry_desc:0 "A light infantry battalion that replaces half its personnel with humanoid combat robots."
+ sp_humanoid_combat_robot:0 "Humanoid Combat Robot"
+ sp_humanoid_combat_robot_desc:0 "Develop a humanoid combat platform that can operate alongside infantry in terrain where tracked fire support drones struggle. The project opens research into Humanoid Fire Support Robots and the battalions that field them."
  REV_ROBOT_EQUIPMENT_2_STATS_TT:0 "§Y$robot_equipment_2$ — base equipment stats§!\nSoft attack: §Y14§!   Hard attack: §Y4§!   Air attack: §Y0§!\nDefense: §Y19§!   Breakthrough: §Y8§!\nArmor: §Y5§!   Piercing: §Y16§!   Hardness: §Y15%§!\nMaximum speed: §Y5 km/h§!   Recon: §Y3§!\nReliability: §Y87%§!   Supply consumption: §Y0.10§!\nAdditional collateral damage: §Y15%§!   Lend-lease cost: §Y3§!\nProduction cost: §Y1.55 IC§!   Resources: §Y2 steel, 1 chromium§!"

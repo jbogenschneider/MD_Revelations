@@ -76,11 +76,7 @@ country_event = {
 		set_variable = { party_pop_array^20 = 0.02 }
 		add_to_array = { ruling_party = 1 } # Western conservatism.
 		add_to_array = { gov_coalition_array = 2 }
-		if = {
-			limit = { NOT = { has_character = GER_matthias_von_falkenberg } }
-			recruit_character = GER_matthias_von_falkenberg
-		}
-		promote_character = GER_matthias_von_falkenberg
+		rev_ger_install_falkenberg = yes
 		startup_politics = yes
 		update_dirty_subideology = yes
 		rev_rejoin_existing_nato_after_restoration = yes
@@ -101,4 +97,24 @@ country_event = {
 		NOT = { has_country_flag = rev_original_nato_restored }
 	}
 	immediate = { rev_rejoin_existing_nato_after_restoration = yes }
+}
+
+# Check the German chancellorship once, including in saves past February 25.
+country_event = {
+	id = rev_ger_democratic_restoration.3
+	hidden = yes
+	is_triggered_only = yes
+
+	trigger = {
+		tag = GER
+		endtimes_scenario_enabled = yes
+		has_government = democratic
+		NOT = { has_country_flag = rev_ger_falkenberg_checked }
+	}
+
+	immediate = {
+		rev_ger_install_falkenberg = yes
+		set_country_flag = rev_ger_falkenberg_checked
+		log = "[GetDateText] rev_ger_democratic_restoration.3: Finished checking the German chancellorship."
+	}
 }

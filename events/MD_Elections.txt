@@ -1374,6 +1374,7 @@ country_event = {
 
 	trigger = {
 		NOT = { has_country_flag = generic_election_killswitch }
+		rev_holy_monarchy_elections_deferred = no
 	}
 
 	immediate = {
@@ -2205,6 +2206,7 @@ country_event = {
 	desc = MD4_election.0.d
 	hidden = yes
 	is_triggered_only = yes
+	trigger = { rev_holy_monarchy_elections_deferred = no }
 
 	immediate = {
 		clear_variable = campaign_funding_count
