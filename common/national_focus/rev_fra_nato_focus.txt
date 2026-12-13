@@ -332,6 +332,7 @@ focus_tree = {
 		ai_will_do = { base = 1 }
 		completion_reward = {
 			army_experience = 15
+			rev_learn_from_ukraine_breakthroughs = yes
 			if = {
 				limit = { NOT = { has_template = "Drone Defense Brigade" } }
 				division_template = {
@@ -401,6 +402,27 @@ focus_tree = {
 		completion_reward = {
 			set_technology = { land_Drone_equipment4 = 1 }
 			army_experience = 15
+		}
+	}
+
+	focus = {
+		id = REV_FRA_NATO_ukraine_ai_drone_data
+		icon = drone2
+		relative_position_id = REV_FRA_NATO_autonomous_targeting_cells
+		x = 2
+		y = 1
+		cost = 10
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_NATO }
+		prerequisite = { focus = REV_FRA_NATO_autonomous_targeting_cells }
+		available = {
+			NOT = { is_special_project_completed = sp:sp_fully_autonomous_computers_framework }
+		}
+		ai_will_do = { base = 1 }
+		completion_reward = {
+			if = {
+				limit = { NOT = { is_special_project_completed = sp:sp_fully_autonomous_computers_framework } }
+				complete_special_project = sp:sp_fully_autonomous_computers_framework
+			}
 		}
 	}
 

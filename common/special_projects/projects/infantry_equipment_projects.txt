@@ -211,6 +211,16 @@ sp_humanoid_combat_robot = {
 	project_tags = sp_tag_infantry_equipment
 	icon = GFX_sp_fire_support_land_drone
 
+	ai_will_do = {
+		base = 1
+		modifier = {
+			factor = 50
+			FROM = {
+				OR = { tag = USA tag = GER tag = CHI }
+			}
+		}
+	}
+
 	available = {
 		FROM = { has_tech = rc_fire_support_drone }
 	}

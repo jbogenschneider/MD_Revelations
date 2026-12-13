@@ -1312,7 +1312,7 @@ capital = 547
 	548 = { add_dynamic_modifier = { modifier = CHI_tianjin_municipality } }
 	540 = { add_dynamic_modifier = { modifier = CHI_shanghai_municipality } }
 	583 = { add_dynamic_modifier = { modifier = CHI_chongqing_municipality } }
-	595 = { add_dynamic_modifier = { modifier = CHI_hong_kong } }
+	595 = { add_dynamic_modifier = { modifier = CHI_special_economic_zone } }
 	1106 = { add_dynamic_modifier = { modifier = CHI_macau } }
 	574 = { add_dynamic_modifier = { modifier = CHI_guangxi_zhuang_autonomous_region } }
 	1072 = { add_dynamic_modifier = { modifier = CHI_ningxia_hui_autonomous_region } }
@@ -1337,7 +1337,6 @@ capital = 547
 	548 = { add_dynamic_modifier = { modifier = CHI_tianjin_municipality } }
 	540 = { add_dynamic_modifier = { modifier = CHI_shanghai_municipality } }
 	583 = { add_dynamic_modifier = { modifier = CHI_chongqing_municipality } }
-	595 = { add_dynamic_modifier = { modifier = CHI_hong_kong } }
 	1106 = { add_dynamic_modifier = { modifier = CHI_macau } }
 	574 = { add_dynamic_modifier = { modifier = CHI_guangxi_zhuang_autonomous_region } }
 	1072 = { add_dynamic_modifier = { modifier = CHI_ningxia_hui_autonomous_region } }
@@ -1346,10 +1345,6 @@ capital = 547
 	591 = { add_dynamic_modifier = { modifier = CHI_xinjiang_uygur_autonomous_region } }
 	592 = { add_dynamic_modifier = { modifier = CHI_xinjiang_uygur_autonomous_region } }
 	589 = { add_dynamic_modifier = { modifier = CHI_tibet_autonomous_region } }
-	set_autonomy = {
-		target = HKG
-		autonomy_state = autonomy_special_administrative_region_HKG
-	}
 	set_autonomy = {
 		target = MAC
 		autonomy_state = autonomy_special_administrative_region_MAC
@@ -1622,10 +1617,12 @@ capital = 547
 	set_variable = { var = treasury value = 252 }
 	set_variable = { var = corporate_tax_rate value = 18 }
 	set_variable = { var = population_tax_rate value = 22 }
-	every_controlled_state = {
-		set_variable = { productivity_state_var = 584 }
+	every_owned_state = {
+		set_variable = { productivity_state_var = 784 }
 	}
-	set_variable = { overall_productivity = 584 }
+	# Hong Kong had a separate starting productivity of 789.
+	595 = { set_variable = { productivity_state_var = 989 } }
+	set_variable = { overall_productivity = 784 }
 
 	add_opinion_modifier = { target = JAP modifier = maritime_border_dispute }
 	reverse_add_opinion_modifier = { target = JAP modifier = maritime_border_dispute }

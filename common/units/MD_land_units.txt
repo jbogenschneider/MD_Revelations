@@ -632,23 +632,23 @@ sub_units = {
 		combat_width = 3
 
 		max_strength = 50
-		max_organisation = 40
-		default_morale = 0.15
+		max_organisation = 50
+		default_morale = 0.25
 		manpower = 450
 		entrenchment = -0.3
 
-		training_time = 120
+		training_time = 100
 		suppression = 1
 		weight = 0.5
 		supply_consumption = 0.02
 		transport = command_control_equipment
 
 		need = {
-			Inf_equipment = 250
+			Inf_equipment = 100
 			L_AT_Equipment = 12
-			AA_Equipment = 8
+			AA_Equipment = 12
 			command_control_equipment = 20
-			robot_equipment_3 = 450
+			robot_equipment_3 = 400
 		}
 
 		plains = {

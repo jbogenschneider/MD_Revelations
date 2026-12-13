@@ -142,6 +142,10 @@ technologies = {
 			leads_to_tech = AA_upgrade_4
 			research_cost_coeff = 1
 		}
+		path = {
+			leads_to_tech = smart_grenades
+			research_cost_coeff = 1
+		}
 
 		sub_technologies = {
 			SP_Anti_Air_3
@@ -174,6 +178,30 @@ technologies = {
 			}
 		}
 	}
+	smart_grenades = {
+		force_use_small_tech_layout = yes
+		allow_branch = { NOT = { has_dlc = "No Step Back" } }
+
+		category_all_infantry = {
+			air_attack = 0.01
+			defense = 0.03
+		}
+
+		research_cost = 1
+		start_year = 2025
+		xp_research_type = army
+		xp_boost_cost = 50
+		xp_research_bonus = 1.50
+
+		folder = {
+			name = artillery_folder
+			position = { x = 12 y = @2025 }
+		}
+
+		categories = { CAT_aa CAT_Military }
+		ai_will_do = { factor = 1 }
+	}
+
 	#2035
 	Anti_Air_4 = {
 

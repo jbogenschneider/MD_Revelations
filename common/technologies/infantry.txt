@@ -1978,6 +1978,13 @@ technologies = {
 	land_Drone_equipment6 = {
 		enable_equipments = { land_drone_equipment_5 }
 
+		dependencies = {
+			ai_datacenters = 1
+		}
+		allow = {
+			ROOT = { is_special_project_completed = sp:sp_fully_autonomous_computers_framework }
+		}
+		is_special_project_tech = yes
 
 		L_Recce_Comp = {
 			# Additional equipment required by this research level.
@@ -3025,6 +3032,7 @@ technologies = {
 		allow = {
 			ROOT = {
 				is_special_project_completed = sp:sp_fire_support_land_drone
+				is_special_project_completed = sp:sp_fully_autonomous_computers_framework
 			}
 		}
 		is_special_project_tech = yes

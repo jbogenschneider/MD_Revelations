@@ -41,6 +41,28 @@ focus_tree = {
 	}
 
 	focus = {
+		id = REV_UKR_battlefield_drone_lessons
+		icon = drone2
+		relative_position_id = REV_UKR_multisource_land_drone_field_trials
+		x = 0
+		y = 1
+		cost = 10
+		search_filters = { FOCUS_FILTER_DEFENSE FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = REV_UKR_multisource_land_drone_field_trials }
+		available = {
+			date > 2026.8.1
+			NOT = { is_special_project_completed = sp:sp_fully_autonomous_computers_framework }
+		}
+		ai_will_do = { base = 25 }
+		completion_reward = {
+			if = {
+				limit = { NOT = { is_special_project_completed = sp:sp_fully_autonomous_computers_framework } }
+				complete_special_project = sp:sp_fully_autonomous_computers_framework
+			}
+		}
+	}
+
+	focus = {
 		id = REV_UKR_wartime_defense_directorate
 		icon = military_planning
 		x = 14

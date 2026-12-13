@@ -615,7 +615,6 @@ sp_ramjet_engines = {
 #	}
 #}
 sp_fully_autonomous_computers_framework = {
-	allowed = { has_dlc = "By Blood Alone" }
 	specialization = specialization_air
 	icon = GFX_sp_fully_autonomous_computer_frameworks
 	project_tags = sp_tag_pilotless_vehicles
@@ -625,33 +624,40 @@ sp_fully_autonomous_computers_framework = {
 	complexity = sp_complexity.large
 
 	breakthrough_cost = {
-		specialization_air = 3
+		specialization_air = 2
 	}
 
 	visible = {
-		FROM = {
-			OR = {
-				has_tech = fully_automated_drones
-				has_tech = human_imitation_ai
-			}
-		}
+		FROM = { has_tech = human_imitation_ai }
 	}
 	available = {
-		FROM = {
-			has_tech = fully_automated_drones
-			has_tech = human_imitation_ai
-		}
+		FROM = { has_tech = human_imitation_ai }
 	}
 
 	project_output = {
 		country_effects = {
-			custom_effect_tooltip = {
-				localization_key = SP_UNLOCK_PROJECT
-				PROJECT = sp_fully_autonomous_fighters
+			if = {
+				limit = { has_dlc = "By Blood Alone" }
+				custom_effect_tooltip = {
+					localization_key = SP_UNLOCK_PROJECT
+					PROJECT = sp_fully_autonomous_fighters
+				}
+				custom_effect_tooltip = {
+					localization_key = SP_UNLOCK_PROJECT
+					PROJECT = sp_fully_autonomous_bombers
+				}
 			}
 			custom_effect_tooltip = {
-				localization_key = SP_UNLOCK_PROJECT
-				PROJECT = sp_fully_autonomous_bombers
+				localization_key = SP_UNLOCK_TECH
+				TECH = autonomous_combat_drones
+			}
+			custom_effect_tooltip = {
+				localization_key = SP_UNLOCK_TECH
+				TECH = autonomous_fire_support_drone
+			}
+			custom_effect_tooltip = {
+				localization_key = SP_UNLOCK_TECH
+				TECH = land_Drone_equipment6
 			}
 		}
 	}
@@ -703,7 +709,7 @@ sp_fully_autonomous_computers_framework = {
 	}
 
 	ai_will_do = {
-		base = 1
+		base = 20
 	}
 }
 

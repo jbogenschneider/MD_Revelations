@@ -26,8 +26,7 @@ spriteTypes = {
 	}
 	spriteType = {
 		name = "GFX_unit_robotic_infantry_icon_medium"
-		texturefile = "gfx/interface/counters/divisions_large/Inf.dds"
-		noOfFrames = 2
+		texturefile = "gfx/interface/counters/division_templates_large/EH_custom_template_000.dds"
 	}
 	spriteType = {
 		name = "GFX_unit_robotic_infantry_icon_medium_white"

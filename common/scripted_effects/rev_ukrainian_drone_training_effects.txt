@@ -1,0 +1,4 @@
+rev_learn_from_ukraine_breakthroughs = {
+	add_breakthrough_points = { specialization = specialization_land value = 1 }
+	add_breakthrough_points = { specialization = specialization_air value = 1 }
+}

@@ -2517,7 +2517,13 @@ technologies = {
 		}
 
 		ai_will_do = {
-			factor = 0
+			base = 0
+			modifier = {
+				add = 3
+				date > 2024.12.31
+				has_tech = cloud_datacenters
+				NOT = { has_tech = utility_scale_battery_storage3 }
+			}
 		}
 	}
 	utility_scale_battery_storage2 = {
@@ -2545,7 +2551,13 @@ technologies = {
 		}
 
 		ai_will_do = {
-			factor = 0
+			base = 0
+			modifier = {
+				add = 3
+				date > 2024.12.31
+				has_tech = cloud_datacenters
+				NOT = { has_tech = utility_scale_battery_storage3 }
+			}
 		}
 	}
 	utility_scale_battery_storage3 = {
@@ -2573,7 +2585,12 @@ technologies = {
 		}
 
 		ai_will_do = {
-			factor = 0
+			base = 0
+			modifier = {
+				add = 3
+				date > 2024.12.31
+				has_tech = cloud_datacenters
+			}
 		}
 	}
 	utility_scale_battery_storage4 = {

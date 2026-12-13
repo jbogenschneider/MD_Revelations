@@ -5398,7 +5398,10 @@ focus_tree = {
 
 		cost = 4
 		available = {
-			HKG = { is_subject_of = CHI }
+			OR = {
+				owns_state = 595
+				HKG = { is_subject_of = CHI }
+			}
 			MAC = { is_subject_of = CHI }
 		}
 
@@ -5460,9 +5463,12 @@ focus_tree = {
 
 		cost = 3
 		available = {
-			HKG = {
-				is_subject_of = CHI
-				influence_higher_70 = yes
+			OR = {
+				owns_state = 595
+				HKG = {
+					is_subject_of = CHI
+					influence_higher_70 = yes
+				}
 			}
 			MAC = {
 				is_subject_of = CHI
@@ -5473,13 +5479,26 @@ focus_tree = {
 		completion_reward = {
 			set_temp_variable = { temp_opinion = 10 }
 			change_the_military_opinion = yes
-			595 = {
-				add_core_of = CHI
-				remove_dynamic_modifier = { modifier = CHI_hong_kong }
-				add_dynamic_modifier = { modifier = CHI_special_economic_zone }
-				remove_core_of = HKG
+			if = {
+				limit = { HKG = { is_subject_of = CHI } }
+				595 = {
+					add_core_of = CHI
+					remove_dynamic_modifier = { modifier = CHI_hong_kong }
+					add_dynamic_modifier = { modifier = CHI_special_economic_zone }
+					remove_core_of = HKG
+				}
+				annex_country = { target = HKG transfer_troops = yes }
+
+				if = {
+					limit = { country_exists = TAI }
+					add_ideas = CHI_Hong_Kong_Protests_01
+				}
+				every_other_country = {
+					limit = { NOT = { original_tag = ENG } }
+					country_event = { id = hongkong.3 }
+				}
+				ENG = { country_event = { id = hongkong.4 } }
 			}
-			annex_country = { target = HKG transfer_troops = yes }
 			1106 = {
 				add_core_of = CHI
 				remove_dynamic_modifier = { modifier = CHI_macau }
@@ -5488,15 +5507,6 @@ focus_tree = {
 			}
 			annex_country = { target = MAC transfer_troops = yes }
 
-			if = {
-				limit = { country_exists = TAI }
-				add_ideas = CHI_Hong_Kong_Protests_01
-			}
-			every_other_country = {
-				limit = { NOT = { original_tag = ENG } }
-				country_event = { id = hongkong.3 }
-			}
-			ENG = { country_event = { id = hongkong.4 } }
 			set_temp_variable = { modify_chinese_aggression = 2 }
 			CHI_modify_chinese_aggression = yes
 			log = "[GetDateText]: [This.GetName]: focus CHI_Formal_Annexation executed"
@@ -9715,16 +9725,8 @@ focus_tree = {
 		available = {
 			532 = { controls_or_subject_of = yes }
 			534 = { controls_or_subject_of = yes }
-			OR = {
-				AND = {
-					controls_state = 595
-					controls_state = 1106
-				}
-				AND = {
-					HKG = { is_subject_of = CHI }
-					MAC = { is_subject_of = CHI }
-				}
-			}
+			595 = { controls_or_subject_of = yes }
+			1106 = { controls_or_subject_of = yes }
 		}
 
 		completion_reward = {

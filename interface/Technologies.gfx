@@ -2756,6 +2756,14 @@ spriteTypes = {
 		texturefile = "gfx/interface/technologies/Generic/Subtechs/Strapdown_FireForget_System.dds"
 	}
 	SpriteType = {
+		name = "GFX_smart_grenades_medium"
+		texturefile = "gfx/interface/technologies/Generic/Subtechs/Smart_Grenades.dds"
+	}
+	SpriteType = {
+		name = "GFX_nsb_smart_grenades_medium"
+		texturefile = "gfx/interface/technologies/Generic/Subtechs/Smart_Grenades.dds"
+	}
+	SpriteType = {
 		name = "GFX_AT_upgrade_3_medium"
 		texturefile = "gfx/interface/technologies/Generic/Subtechs/Improved_Tandem_Charge.dds"
 	}
@@ -3949,6 +3957,14 @@ spriteTypes = {
 			texturefile = "gfx/interface/technologies/Generic/Industry/computing5.dds"
 		}
 		SpriteType = {
+			name = "GFX_cloud_datacenters_medium"
+			texturefile = "gfx/interface/technologies/Generic/Industry/computing1.dds"
+		}
+		SpriteType = {
+			name = "GFX_ai_datacenters_medium"
+			texturefile = "gfx/interface/technologies/Generic/Industry/computing1.dds"
+		}
+		SpriteType = {
 			name = "GFX_computing6_medium"
 			texturefile = "gfx/interface/technologies/Generic/Industry/computing6.dds"
 		}
@@ -4139,6 +4155,10 @@ spriteTypes = {
 		SpriteType = {
 			name = "GFX_fully_automated_drones_medium"
 			texturefile = "gfx/interface/technologies/Generic/Industry/fully_automated_drones.dds"
+		}
+		SpriteType = {
+			name = "GFX_autonomous_combat_drones_medium"
+			texturefile = "gfx/interface/technologies/Generic/Industry/autonomous_combat_drones.dds"
 		}
 		SpriteType = {
 			name = "GFX_gene_targeting_pesticides_medium"

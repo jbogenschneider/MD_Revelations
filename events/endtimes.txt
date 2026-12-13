@@ -2338,3 +2338,21 @@ news_event = {
 		name = endtimeseal.5.a
 	}
 }
+
+# Worldwide WNN disclaimer for the scenario's religious war.
+news_event = {
+	id = endtimeseal.8
+	title = endtimeseal.8.t
+	desc = endtimeseal.8.d
+	picture = GFX_news_press_conference
+	is_triggered_only = yes
+	major = yes
+
+	trigger = {
+		endtimes_scenario_enabled = yes
+		NOT = { date < 2029.1.3 }
+		date < 2029.1.4
+	}
+
+	option = { name = endtimeseal.8.a }
+}

@@ -166,10 +166,6 @@ technologies = {
 		energy_use_modifier_offices = 0.03
 		on_research_complete = {
 			log = "[GetDateText]: [Root.GetName]: add tech machine_learning"
-			custom_effect_tooltip = {
-				localization_key = SP_UNLOCK_PROJECT
-				PROJECT = sp_fully_autonomous_computers_framework
-			}
 		}
 		research_cost = 2.5
 		start_year = 1990
@@ -571,10 +567,6 @@ technologies = {
 	fully_automated_drones = {
 		on_research_complete = {
 			log = "[GetDateText]: [Root.GetName]: add tech fully_automated_drones"
-			custom_effect_tooltip = {
-				localization_key = SP_UNLOCK_PROJECT
-				PROJECT = sp_fully_autonomous_computers_framework
-			}
 		}
 		research_cost = 2.5
 		start_year = 2020
@@ -592,6 +584,11 @@ technologies = {
 		offices_worker_requirement_modifier = -0.05
 		energy_use_modifier_offices = 0.03
 		recon_factor = 0.10
+
+		path = {
+			leads_to_tech = autonomous_combat_drones
+			research_cost_coeff = 1
+		}
 
 		folder = {
 			name = electronics_folder #civilian_folder
@@ -645,6 +642,52 @@ technologies = {
 		}
 		show_effect_as_desc = yes
 		special_project_specialization = { specialization_nuclear }
+	}
+
+	autonomous_combat_drones = {
+		force_use_small_tech_layout = yes
+		research_cost = 2.5
+		start_year = 2025
+
+		allow = {
+			ROOT = {
+				is_special_project_completed = sp:sp_fully_autonomous_computers_framework
+			}
+		}
+		is_special_project_tech = yes
+		special_project_specialization = { specialization_air }
+
+		industrial_capacity_factory = 0.10
+		industrial_capacity_dockyard = 0.10
+
+		on_research_complete = {
+			add_tech_bonus = {
+				name = autonomous_combat_drones
+				bonus = 0.50
+				uses = 1
+				technology = humanoid_fire_support_robot
+			}
+			add_tech_bonus = {
+				name = autonomous_combat_drones_land_drone_bonus
+				bonus = 0.50
+				uses = 1
+				technology = land_Drone_equipment6
+			}
+		}
+
+		folder = {
+			name = electronics_folder
+			position = { x = 6 y = @2025 }
+		}
+
+		categories = {
+			CAT_ai
+			CAT_industry
+			CAT_Military
+		}
+
+		ai_will_do = { factor = 1 }
+		show_effect_as_desc = yes
 	}
 
 	advanced_ai = {
@@ -793,6 +836,13 @@ technologies = {
 		energy_use_modifier_offices = 0.03
 		research_cost = 5
 		start_year = 2020
+
+		on_research_complete = {
+			custom_effect_tooltip = {
+				localization_key = SP_UNLOCK_PROJECT
+				PROJECT = sp_fully_autonomous_computers_framework
+			}
+		}
 
 		research_speed_factor = 0.03
 		production_factory_max_efficiency_factor = 0.05
@@ -1532,7 +1582,7 @@ technologies = {
 		}
 
 		path = {
-			leads_to_tech = computing6
+			leads_to_tech = cloud_datacenters
 			research_cost_coeff = 1
 		}
 
@@ -1640,6 +1690,62 @@ technologies = {
 			CAT_encryption_tech
 			CAT_Civilian
 		}
+	}
+
+	cloud_datacenters = {
+		force_use_small_tech_layout = yes
+		start_year = 2020
+		research_cost = 1.5
+		productivity_growth_modifier = 0.25
+
+		path = {
+			leads_to_tech = ai_datacenters
+			research_cost_coeff = 1
+		}
+
+		folder = {
+			name = electronics_folder
+			position = { x = 2 y = @2020 }
+		}
+
+		categories = {
+			CAT_computing_tech
+			CAT_Civilian
+		}
+
+		ai_will_do = { factor = 1 }
+	}
+
+	ai_datacenters = {
+		force_use_small_tech_layout = yes
+		start_year = 2025
+		research_cost = 1.5
+		productivity_growth_modifier = 0.25
+		research_speed_factor = 0.05
+		offices_worker_requirement_modifier = -0.05
+		offices_productivity = 0.05
+
+		dependencies = {
+			utility_scale_battery_storage3 = 1
+		}
+
+		path = {
+			leads_to_tech = computing6
+			research_cost_coeff = 1
+		}
+
+		folder = {
+			name = electronics_folder
+			position = { x = 2 y = @2025 }
+		}
+
+		categories = {
+			CAT_computing_tech
+			CAT_ai
+			CAT_Civilian
+		}
+
+		ai_will_do = { factor = 1 }
 	}
 
 	computing6 = {

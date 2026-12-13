@@ -38,7 +38,7 @@ state = {
 			infrastructure = 1
 			internet_station = 1
 			industrial_complex = 5
-			offices = 1
+			offices = 2
 			arms_factory = 4
 			air_base = 4
 

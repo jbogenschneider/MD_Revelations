@@ -1,4 +1,12 @@
 ﻿l_english:
+ REV_GER_NATO_ukraine_ai_drone_data:0 "Ukraine AI Drone Data"
+ REV_GER_NATO_ukraine_ai_drone_data_desc:0 "We can shortcut to future autonomous systems using their mission data Ukraine is willing to share with us."
+ REV_FRA_NATO_ukraine_ai_drone_data:0 "$REV_GER_NATO_ukraine_ai_drone_data$"
+ REV_FRA_NATO_ukraine_ai_drone_data_desc:0 "$REV_GER_NATO_ukraine_ai_drone_data_desc$"
+ REV_ENG_NATO_ukraine_ai_drone_data:0 "$REV_GER_NATO_ukraine_ai_drone_data$"
+ REV_ENG_NATO_ukraine_ai_drone_data_desc:0 "$REV_GER_NATO_ukraine_ai_drone_data_desc$"
+ REV_POL_NATO_ukraine_ai_drone_data:0 "$REV_GER_NATO_ukraine_ai_drone_data$"
+ REV_POL_NATO_ukraine_ai_drone_data_desc:0 "$REV_GER_NATO_ukraine_ai_drone_data_desc$"
  REV_FRA_learn_ukrainian_ground_robotics:0 "Learn from Ukrainian Ground Robotics"
  REV_FRA_learn_ukrainian_ground_robotics_desc:0 "Ukraine has established a practical ground robotics programme. Exchange engineers, production methods and frontline lessons on unmanned sentry guns, lorries, demining and rescue vehicles. Learning from Ukrainian experience will satisfy our fire-support land-drone special-project requirement and open the way to normal combat robot research."
  REV_GER_learn_ukrainian_ground_robotics:0 "Learn from Ukrainian Ground Robotics"
