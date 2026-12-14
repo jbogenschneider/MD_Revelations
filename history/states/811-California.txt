@@ -83,11 +83,12 @@ state = {
 			add_manpower = 1002022
 			buildings = {
 				internet_station = 5
-				synthetic_refinery = 6
+				synthetic_refinery = 8
 				infrastructure = 5
 				industrial_complex = 21
-				arms_factory = 7
+				arms_factory = 8
 				offices = 22
+				fuel_silo = 2
 				agriculture_district = 6
 			}
 		}

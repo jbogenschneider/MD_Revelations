@@ -252,26 +252,26 @@ capital = 81
 	set_variable = { var = corporate_tax_rate value = 25 }
 	set_variable = { var = population_tax_rate value = 40 }
 	#productivity
-	set_variable = { overall_productivity = 1218 }
+	set_variable = { overall_productivity = 1118 }
 	#north
-	77 = { set_variable = { productivity_state_var = 1500 } }
-	78 = { set_variable = { productivity_state_var = 1500 } }
-	80 = { set_variable = { productivity_state_var = 1500 } }
-	265 = { set_variable = { productivity_state_var = 1500 } }
-	285 = { set_variable = { productivity_state_var = 1500 } }
-	1059 = { set_variable = { productivity_state_var = 1500 } }
-	1060 = { set_variable = { productivity_state_var = 1500 } }
-	1061 = { set_variable = { productivity_state_var = 1500 } }
+	77 = { set_variable = { productivity_state_var = 1400 } }
+	78 = { set_variable = { productivity_state_var = 1400 } }
+	80 = { set_variable = { productivity_state_var = 1400 } }
+	265 = { set_variable = { productivity_state_var = 1400 } }
+	285 = { set_variable = { productivity_state_var = 1400 } }
+	1059 = { set_variable = { productivity_state_var = 1400 } }
+	1060 = { set_variable = { productivity_state_var = 1400 } }
+	1061 = { set_variable = { productivity_state_var = 1400 } }
 	#center
-	79 = { set_variable = { productivity_state_var = 1200 } }
-	81 = { set_variable = { productivity_state_var = 1200 } }
-	960 = { set_variable = { productivity_state_var = 1200 } }
+	79 = { set_variable = { productivity_state_var = 1100 } }
+	81 = { set_variable = { productivity_state_var = 1100 } }
+	960 = { set_variable = { productivity_state_var = 1100 } }
 	#south
-	82 = { set_variable = { productivity_state_var = 850 } }
-	83 = { set_variable = { productivity_state_var = 850 } }
-	84 = { set_variable = { productivity_state_var = 850 } }
-	956 = { set_variable = { productivity_state_var = 850 } }
-	957 = { set_variable = { productivity_state_var = 850 } }
+	82 = { set_variable = { productivity_state_var = 750 } }
+	83 = { set_variable = { productivity_state_var = 750 } }
+	84 = { set_variable = { productivity_state_var = 750 } }
+	956 = { set_variable = { productivity_state_var = 750 } }
+	957 = { set_variable = { productivity_state_var = 750 } }
 
 	# Investment Targets
 	add_to_array = { ITA.investment_targets = SWI }

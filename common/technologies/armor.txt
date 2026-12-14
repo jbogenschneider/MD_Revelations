@@ -1162,4 +1162,31 @@ technologies = {
 		}
 	}
 
+	motorcycles_for_robots = {
+		research_cost = 1.5
+		start_year = 2035
+		folder = {
+			name = armour_folder
+			position = { x = @row5 y = @2035 }
+		}
+
+		allow = {
+			ROOT = {
+				is_special_project_completed = sp:sp_humanoid_combat_robot
+			}
+		}
+		is_special_project_tech = yes
+		special_project_specialization = { specialization_land }
+
+		robotic_infantry = {
+			soft_attack = 0.05
+			hard_attack = 0.05
+			maximum_speed = 0.05
+			build_cost_ic = 0.05
+		}
+
+		categories = { CAT_Military }
+		ai_will_do = { factor = 1 }
+	}
+
 }

@@ -65,7 +65,7 @@ state = {
 			industrial_complex = 10
 			dockyard = 1
 			fuel_silo = 1
-			agriculture_district = 4
+			agriculture_district = 6
 			11981 = {
 				naval_base = 10
 			}

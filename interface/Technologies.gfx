@@ -247,6 +247,10 @@ spriteTypes = {
 		name = "GFX_autonomous_fire_support_drone_medium"
 		texturefile = "gfx/interface/technologies/Generic/Hvy_Inf_Weapons/autonomous_fire_support_drone.dds"
 	}
+	spriteType = {
+		name = "GFX_motorcycles_for_robots_medium"
+		texturefile = "gfx/interface/technologies/Generic/Hvy_Inf_Weapons/autonomous_fire_support_drone.dds"
+	}
 
 	##Generic Special Forces
 	spriteType = {

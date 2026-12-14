@@ -1826,9 +1826,9 @@ capital = 207
 	recruit_character = ISR_yoel_strik
 
 	every_controlled_state = {
-		set_variable = { productivity_state_var = 935 }
+		set_variable = { productivity_state_var = 1055 }
 	}
-	set_variable = { overall_productivity = 935 }
+	set_variable = { overall_productivity = 1055 }
 }
 2025.1.1 = {
 	declare_war_on = {

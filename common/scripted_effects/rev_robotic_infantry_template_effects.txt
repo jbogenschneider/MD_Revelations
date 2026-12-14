@@ -1,0 +1,34 @@
+rev_grant_robotic_infantry_template = {
+	if = {
+		limit = { NOT = { has_country_flag = rev_robotic_infantry_template_granted } }
+		rev_ensure_robotic_infantry_template = yes
+		if = {
+			limit = { has_template = "Robotic Infantry Division" }
+			set_country_flag = rev_robotic_infantry_template_granted
+		}
+	}
+}
+
+rev_ensure_robotic_infantry_template = {
+	if = {
+		limit = { NOT = { has_template = "Robotic Infantry Division" } }
+		division_template = {
+			name = "Robotic Infantry Division"
+			regiments = {
+				robotic_infantry = { x = 0 y = 0 }
+				robotic_infantry = { x = 0 y = 1 }
+				robotic_infantry = { x = 0 y = 2 }
+				robotic_infantry = { x = 1 y = 0 }
+				robotic_infantry = { x = 1 y = 1 }
+				robotic_infantry = { x = 1 y = 2 }
+				robotic_infantry = { x = 2 y = 0 }
+				robotic_infantry = { x = 2 y = 1 }
+				robotic_infantry = { x = 2 y = 2 }
+			}
+			support = {
+				drone_tactical_company = { x = 0 y = 0 }
+				L_Engi_Comp = { x = 0 y = 1 }
+			}
+		}
+	}
+}

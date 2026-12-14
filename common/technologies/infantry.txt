@@ -3157,7 +3157,12 @@ technologies = {
 	humanoid_fire_support_robot = {
 		# Each new robot replaces one soldier; retain at least one soldier in small HQ units.
 		enable_equipments = { robot_equipment_3 }
-		enable_subunits = { robotic_infantry }
+		enable_subunits = { robotic_infantry drone_tactical_company }
+
+		on_research_complete = {
+			custom_effect_tooltip = REV_ROBOTIC_INFANTRY_TEMPLATE_TT
+			hidden_effect = { rev_grant_robotic_infantry_template = yes }
+		}
 
 		allow = {
 			ROOT = {

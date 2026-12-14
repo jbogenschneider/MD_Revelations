@@ -28,6 +28,7 @@ state = {
 		2025.1.1 = {
 			buildings = {
 				internet_station = 4
+				agriculture_district = 1
 			}
 			add_manpower = 500000
 		}

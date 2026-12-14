@@ -962,7 +962,10 @@ capital = 150
 	recruit_character = ROM_marian_botea
 	recruit_character = ROM_marius_harabagiu
 
-	set_variable = { overall_productivity = 547 }
+	every_controlled_state = {
+		set_variable = { productivity_state_var = 600 }
+	}
+	set_variable = { overall_productivity = 600 }
 	set_variable = { var_reactor_material_stockpile = 5000 }
 
 

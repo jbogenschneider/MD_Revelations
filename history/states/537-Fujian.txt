@@ -55,7 +55,7 @@ state = {
 			nuclear_reactor = 1
 			radar_station = 1
 			anti_air_building = 1
-			agriculture_district = 6
+			agriculture_district = 7
 			7071 = {
 				naval_base = 6
 			}

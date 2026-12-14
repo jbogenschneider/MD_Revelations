@@ -1,6 +1,16 @@
 ﻿l_english:
  # Focus Tree
  china_focus: "China Focus Tree"
+ CHI_AI_Gears_for_War: "AI Gears for War"
+ CHI_AI_Gears_for_War_desc: "China's AI has ordered an expansion of military production in the capital."
+ CHI_Research_Humanoid_Combat_Drones: "Research Humanoid Combat Drones"
+ CHI_Research_Humanoid_Combat_Drones_desc: "China already has plenty of humanoid robots, and many of them carry guns. These new models are designed specifically for combat."
+ CHI_Build_First_Robo_Divisions: "Build First Robo Divisions"
+ CHI_Build_First_Robo_Divisions_desc: "Let's form our first robotic assault divisions."
+ CHI_Send_Robo_Divisions_into_Combat: "Send Robo Divisions into Combat"
+ CHI_Send_Robo_Divisions_into_Combat_desc: "Let's deploy these divisions alongside our Middle Eastern allies and collect battlefield data."
+ CHI_Research_Robo_Motorcycles: "Research Robo Motorcycles"
+ CHI_Research_Robo_Motorcycles_desc: "Our combat robots need motorcycles and ATVs they can control through a direct interface. That would leave both hands free to fire weapons while on the move."
 
  #Focus Shortcut Localisation
  china_party_policy: "The CPC Policy"

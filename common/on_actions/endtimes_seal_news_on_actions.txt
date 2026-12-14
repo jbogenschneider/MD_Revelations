@@ -38,7 +38,35 @@ on_actions = {
 					}
 					else = { news_event = { id = endtimeseal.8 } }
 				}
-				# October 2: announce and found the Saudi-led MeccaPact.
+			# September 1, 2030: China's AI coup and worldwide WNN report.
+			if = {
+				limit = {
+					NOT = { date < 2030.9.1 }
+					date < 2030.9.2
+					CHI = {
+						exists = yes
+						NOT = { has_country_flag = rev_china_ai_coup }
+					}
+				}
+				CHI = {
+					set_country_flag = rev_china_ai_coup
+					mark_focus_tree_layout_dirty = yes
+					if = {
+						limit = { NOT = { is_special_project_completed = sp:sp_fire_support_land_drone } }
+						complete_special_project = sp:sp_fire_support_land_drone
+					}
+					if = {
+						limit = { NOT = { is_special_project_completed = sp:sp_fully_autonomous_computers_framework } }
+						complete_special_project = sp:sp_fully_autonomous_computers_framework
+					}
+					if = {
+						limit = { NOT = { is_special_project_completed = sp:sp_humanoid_combat_robot } }
+						complete_special_project = sp:sp_humanoid_combat_robot
+					}
+					news_event = { id = endtimeseal.9 }
+				}
+			}
+			# October 2: announce and found the Saudi-led MeccaPact.
 				if = {
 					limit = {
 						NOT = { date < 2028.10.2 }

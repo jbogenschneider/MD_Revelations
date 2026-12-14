@@ -61,7 +61,7 @@ state = {
 			dockyard = 1
 			offices = 2
 			air_base = 6
-			agriculture_district = 2
+			agriculture_district = 4
 			11928 = {
 				naval_base = 6
 			}

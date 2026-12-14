@@ -20,6 +20,7 @@ PRC_CHINESE_HEGEMONY = {
 	}
 
 	ai_national_focuses = {
+		CHI_AI_Gears_for_War
 		CHI_Chairman_Jiang_Reign
 		CHI_Three_Represents_Thought
 		CHI_Permit_Entrepreneurs_to_Join_the_CPC
@@ -320,6 +321,7 @@ PRC_A_LONG_PEACE = {
 	}
 
 	ai_national_focuses = {
+		CHI_AI_Gears_for_War
 		CHI_Chairman_Jiang_Reign
 		CHI_Three_Represents_Thought
 		CHI_Permit_Entrepreneurs_to_Join_the_CPC
@@ -529,6 +531,7 @@ PRC_RED_DAWN = {
 	}
 
 	ai_national_focuses = {
+		CHI_AI_Gears_for_War
 		CHI_Chairman_Jiang_Reign
 		CHI_Future_of_the_CPC
 		CHI_Youth_League_Dominance

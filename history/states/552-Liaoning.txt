@@ -54,11 +54,11 @@ state = {
 		}
 
 		buildings = {
-			infrastructure = 2
-			internet_station = 1
-			industrial_complex = 4
+			infrastructure = 3
+			internet_station = 2
+			industrial_complex = 3
 			offices = 2
-			arms_factory = 1
+			arms_factory = 2
 			dockyard = 1
 			air_base = 10
 			1150 = {
@@ -76,7 +76,7 @@ state = {
 			add_manpower = 2000000
 			add_manpower = 26540
 			buildings = {
-				industrial_complex = 4
+				industrial_complex = 5
 				offices = 3
 				arms_factory = 3
 				dockyard = 2

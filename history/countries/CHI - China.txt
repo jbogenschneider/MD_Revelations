@@ -1618,11 +1618,19 @@ capital = 547
 	set_variable = { var = corporate_tax_rate value = 18 }
 	set_variable = { var = population_tax_rate value = 22 }
 	every_owned_state = {
-		set_variable = { productivity_state_var = 784 }
+		set_variable = { productivity_state_var = 904 }
 	}
-	# Hong Kong had a separate starting productivity of 789.
-	595 = { set_variable = { productivity_state_var = 989 } }
-	set_variable = { overall_productivity = 784 }
+	# Eastern China strategic region (164).
+	536 = { set_variable = { productivity_state_var = 984 } } # Nanjing
+	537 = { set_variable = { productivity_state_var = 984 } } # Fujian
+	538 = { set_variable = { productivity_state_var = 984 } } # Zhejiang
+	540 = { set_variable = { productivity_state_var = 984 } } # Shanghai
+	541 = { set_variable = { productivity_state_var = 984 } } # Jiangsu
+	562 = { set_variable = { productivity_state_var = 984 } } # Jiangxi
+	564 = { set_variable = { productivity_state_var = 984 } } # Anhui
+	# Hong Kong has a separate starting value.
+	595 = { set_variable = { productivity_state_var = 1109 } }
+	set_variable = { overall_productivity = 923 }
 
 	add_opinion_modifier = { target = JAP modifier = maritime_border_dispute }
 	reverse_add_opinion_modifier = { target = JAP modifier = maritime_border_dispute }

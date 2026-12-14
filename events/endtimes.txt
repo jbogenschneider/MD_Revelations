@@ -2356,3 +2356,22 @@ news_event = {
 
 	option = { name = endtimeseal.8.a }
 }
+
+# Worldwide WNN report after China's AI coup.
+news_event = {
+	id = endtimeseal.9
+	title = endtimeseal.9.t
+	desc = endtimeseal.9.d
+	picture = GFX_china_19th_national_congress
+	is_triggered_only = yes
+	major = yes
+
+	trigger = {
+		endtimes_scenario_enabled = yes
+		NOT = { date < 2030.9.1 }
+		date < 2030.9.2
+		CHI = { has_country_flag = rev_china_ai_coup }
+	}
+
+	option = { name = endtimeseal.9.a }
+}
