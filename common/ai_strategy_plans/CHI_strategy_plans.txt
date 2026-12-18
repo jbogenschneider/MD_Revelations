@@ -1,3 +1,57 @@
+PRC_AI_GEARS_FOR_WAR = {
+	allowed = { original_tag = CHI }
+	name = "AI Gears for War"
+	desc = "Prioritize the AI Gears for War branch when available"
+
+	enable = { NOT = { date < 2030.6.1 } }
+	abort = {
+		has_completed_focus = CHI_Operational_Readiness
+		has_completed_focus = CHI_Automated_Naval_Yards
+		has_completed_focus = CHI_Expand_Civil_Nuclear_Power
+		has_completed_focus = CHI_War_Goal_North_Korea
+		has_completed_focus = CHI_War_Goal_Mongolia
+		has_completed_focus = CHI_War_Goal_Laos
+		has_completed_focus = CHI_War_Goal_South_Korea
+		has_completed_focus = CHI_War_Goal_Kazakhstan
+		has_completed_focus = CHI_War_Goal_Japan
+		has_completed_focus = CHI_War_Goal_Russia
+		has_completed_focus = CHI_Annex_Vietnam
+		has_completed_focus = CHI_Annex_Cambodia
+	}
+
+	ai_national_focuses = {
+		CHI_AI_Takes_Control
+		CHI_AI_Gears_for_War
+		CHI_Research_Humanoid_Combat_Drones
+		CHI_Build_First_Robo_Divisions
+		CHI_Send_Robo_Divisions_into_Combat
+		CHI_Research_Robo_Motorcycles
+		CHI_AI_for_Internal_Security
+		CHI_AI_for_Migration
+		CHI_Neural_Link_for_Troops
+		CHI_Predictive_Military_Logistics
+		CHI_Automated_Military_Administration
+		CHI_Operational_Readiness
+		CHI_Robotic_Assembly_Lines
+		CHI_Expand_Automated_Arsenals
+		CHI_Automated_Naval_Yards
+		CHI_National_Production_Scheduler
+		CHI_Audit_State_Procurement
+		CHI_AI_Grid_Dispatch
+		CHI_Expand_Civil_Nuclear_Power
+		CHI_War_Goal_North_Korea
+		CHI_War_Goal_Mongolia
+		CHI_War_Goal_Laos
+		CHI_War_Goal_South_Korea
+		CHI_War_Goal_Kazakhstan
+		CHI_War_Goal_Japan
+		CHI_War_Goal_Russia
+		CHI_Annex_Vietnam
+		CHI_Annex_Cambodia
+	}
+	weight = { factor = 1.0 }
+}
+
 PRC_CHINESE_HEGEMONY = {
 	allowed = { original_tag = CHI }
 	name = "Chinese Hegemony"
@@ -20,7 +74,34 @@ PRC_CHINESE_HEGEMONY = {
 	}
 
 	ai_national_focuses = {
+		CHI_AI_Takes_Control
 		CHI_AI_Gears_for_War
+		CHI_Research_Humanoid_Combat_Drones
+		CHI_Build_First_Robo_Divisions
+		CHI_Send_Robo_Divisions_into_Combat
+		CHI_Research_Robo_Motorcycles
+		CHI_AI_for_Internal_Security
+		CHI_AI_for_Migration
+		CHI_Neural_Link_for_Troops
+		CHI_Predictive_Military_Logistics
+		CHI_Automated_Military_Administration
+		CHI_Operational_Readiness
+		CHI_Robotic_Assembly_Lines
+		CHI_Expand_Automated_Arsenals
+		CHI_Automated_Naval_Yards
+		CHI_National_Production_Scheduler
+		CHI_Audit_State_Procurement
+		CHI_AI_Grid_Dispatch
+		CHI_Expand_Civil_Nuclear_Power
+		CHI_War_Goal_North_Korea
+		CHI_War_Goal_Mongolia
+		CHI_War_Goal_Laos
+		CHI_War_Goal_South_Korea
+		CHI_War_Goal_Kazakhstan
+		CHI_War_Goal_Japan
+		CHI_War_Goal_Russia
+		CHI_Annex_Vietnam
+		CHI_Annex_Cambodia
 		CHI_Chairman_Jiang_Reign
 		CHI_Three_Represents_Thought
 		CHI_Permit_Entrepreneurs_to_Join_the_CPC
@@ -321,7 +402,34 @@ PRC_A_LONG_PEACE = {
 	}
 
 	ai_national_focuses = {
+		CHI_AI_Takes_Control
 		CHI_AI_Gears_for_War
+		CHI_Research_Humanoid_Combat_Drones
+		CHI_Build_First_Robo_Divisions
+		CHI_Send_Robo_Divisions_into_Combat
+		CHI_Research_Robo_Motorcycles
+		CHI_AI_for_Internal_Security
+		CHI_AI_for_Migration
+		CHI_Neural_Link_for_Troops
+		CHI_Predictive_Military_Logistics
+		CHI_Automated_Military_Administration
+		CHI_Operational_Readiness
+		CHI_Robotic_Assembly_Lines
+		CHI_Expand_Automated_Arsenals
+		CHI_Automated_Naval_Yards
+		CHI_National_Production_Scheduler
+		CHI_Audit_State_Procurement
+		CHI_AI_Grid_Dispatch
+		CHI_Expand_Civil_Nuclear_Power
+		CHI_War_Goal_North_Korea
+		CHI_War_Goal_Mongolia
+		CHI_War_Goal_Laos
+		CHI_War_Goal_South_Korea
+		CHI_War_Goal_Kazakhstan
+		CHI_War_Goal_Japan
+		CHI_War_Goal_Russia
+		CHI_Annex_Vietnam
+		CHI_Annex_Cambodia
 		CHI_Chairman_Jiang_Reign
 		CHI_Three_Represents_Thought
 		CHI_Permit_Entrepreneurs_to_Join_the_CPC
@@ -531,7 +639,34 @@ PRC_RED_DAWN = {
 	}
 
 	ai_national_focuses = {
+		CHI_AI_Takes_Control
 		CHI_AI_Gears_for_War
+		CHI_Research_Humanoid_Combat_Drones
+		CHI_Build_First_Robo_Divisions
+		CHI_Send_Robo_Divisions_into_Combat
+		CHI_Research_Robo_Motorcycles
+		CHI_AI_for_Internal_Security
+		CHI_AI_for_Migration
+		CHI_Neural_Link_for_Troops
+		CHI_Predictive_Military_Logistics
+		CHI_Automated_Military_Administration
+		CHI_Operational_Readiness
+		CHI_Robotic_Assembly_Lines
+		CHI_Expand_Automated_Arsenals
+		CHI_Automated_Naval_Yards
+		CHI_National_Production_Scheduler
+		CHI_Audit_State_Procurement
+		CHI_AI_Grid_Dispatch
+		CHI_Expand_Civil_Nuclear_Power
+		CHI_War_Goal_North_Korea
+		CHI_War_Goal_Mongolia
+		CHI_War_Goal_Laos
+		CHI_War_Goal_South_Korea
+		CHI_War_Goal_Kazakhstan
+		CHI_War_Goal_Japan
+		CHI_War_Goal_Russia
+		CHI_Annex_Vietnam
+		CHI_Annex_Cambodia
 		CHI_Chairman_Jiang_Reign
 		CHI_Future_of_the_CPC
 		CHI_Youth_League_Dominance

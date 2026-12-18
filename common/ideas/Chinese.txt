@@ -1,5 +1,138 @@
 ideas = {
 	country = {
+		CHI_aging_workforce = {
+			picture = population_stagnation
+			allowed = { original_tag = CHI }
+			allowed_civil_war = { always = yes }
+
+			modifier = {
+				# Approximately seven percentage points on the 60% workforce base.
+				total_workforce_modifier = -0.1167
+				# The 6% base and China's starting social_02 law supply the other seven points.
+				high_unemployment_threshold_modifier = 0.03
+			}
+		}
+
+		CHI_AI_internal_security_idea = {
+			picture = public_service_investment_idea
+			allowed = { original_tag = CHI }
+			allowed_civil_war = { always = yes }
+
+			modifier = {
+				police_cost_multiplier_modifier = -0.20
+			}
+		}
+
+		CHI_AI_migration_idea = {
+			picture = population_stagnation
+			allowed = { original_tag = CHI }
+			allowed_civil_war = { always = yes }
+
+			modifier = {
+				border_control_multiplier_modifier = -0.25
+			}
+		}
+
+		CHI_neural_link_spirit = {
+			picture = intelligence_community
+			allowed = { original_tag = CHI }
+			allowed_civil_war = { always = yes }
+
+			modifier = {
+				army_org_factor = 0.10
+				army_morale_factor = 0.10
+				army_attack_factor = 0.05
+			}
+		}
+
+		CHI_predictive_military_logistics_idea = {
+			picture = intelligence_community
+			allowed = { original_tag = CHI }
+			allowed_civil_war = { always = yes }
+
+			modifier = {
+				supply_consumption_factor = -0.10
+				attrition = -0.10
+			}
+		}
+
+		CHI_automated_military_administration_idea = {
+			picture = public_service_investment_idea
+			allowed = { original_tag = CHI }
+			allowed_civil_war = { always = yes }
+
+			modifier = {
+				personnel_cost_multiplier_modifier = -0.15
+				equipment_cost_multiplier_modifier = -0.10
+			}
+		}
+
+		CHI_operational_readiness_idea = {
+			picture = the_military
+			allowed = { original_tag = CHI }
+			allowed_civil_war = { always = yes }
+
+			modifier = {
+				planning_speed = 0.15
+				max_planning_factor = 0.10
+			}
+		}
+
+		CHI_robotic_assembly_lines_idea = {
+			picture = production_bonus
+			allowed = { original_tag = CHI }
+			allowed_civil_war = { always = yes }
+
+			modifier = {
+				industrial_capacity_factory = 0.10
+				production_factory_max_efficiency_factor = 0.05
+			}
+		}
+
+		CHI_national_production_scheduler_idea = {
+			picture = production_bonus
+			allowed = { original_tag = CHI }
+			allowed_civil_war = { always = yes }
+
+			modifier = {
+				productivity_growth_modifier = 0.25
+				civilian_factories_productivity = 0.05
+				offices_productivity = 0.05
+			}
+		}
+
+		CHI_audit_state_procurement_idea = {
+			picture = public_service_investment_idea
+			allowed = { original_tag = CHI }
+			allowed_civil_war = { always = yes }
+
+			modifier = {
+				bureaucracy_cost_multiplier_modifier = -0.15
+				offices_worker_requirement_modifier = -0.05
+			}
+		}
+
+		CHI_ai_grid_dispatch_idea = {
+			picture = energy_preferred_renewable_idea
+			allowed = { original_tag = CHI }
+			allowed_civil_war = { always = yes }
+
+			modifier = {
+				renewable_energy_gain_multiplier = 0.15
+				energy_use_modifier_offices = -0.10
+			}
+		}
+
+		CHI_expand_civil_nuclear_power_idea = {
+			picture = nuclear_energy
+			allowed = { original_tag = CHI }
+			allowed_civil_war = { always = yes }
+
+			modifier = {
+				nuclear_energy_generation_modifier = 0.20
+			}
+		}
+
 		CHI_PLA_Business_Ventures = {
 			picture = army_problems
 			modifier = {

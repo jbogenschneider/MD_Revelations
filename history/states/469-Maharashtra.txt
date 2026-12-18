@@ -58,9 +58,10 @@ state = {
 			buildings = {
 				internet_station = 1
 				offices = 2
-				industrial_complex = 5
-				arms_factory = 3
+				industrial_complex = 3
+				arms_factory = 2
 				dockyard = 1
+				agriculture_district = 6
 			}
 		}
 	}

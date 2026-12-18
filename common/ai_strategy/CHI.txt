@@ -841,6 +841,57 @@ CHI_the_great_chinese_highway_projects = {
 	ai_strategy = { type = building_target id = infrastructure value = 100 }
 }
 
+# Rearm after the AI coup's mobilization focus.
+rev_chi_ai_gears_for_war_buildup = {
+	allowed = { original_tag = CHI }
+	enable = {
+		is_ai = yes
+		has_completed_focus = CHI_AI_Gears_for_War
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = added_military_to_civilian_factory_ratio value = 40 }
+	ai_strategy = { type = ai_wanted_divisions_factor value = 25 }
+}
+
+# Push harder on the expansion branch's fronts once fighting begins.
+rev_chi_ai_gears_for_war_offensive = {
+	allowed = { original_tag = CHI }
+	enable = {
+		is_ai = yes
+		has_completed_focus = CHI_AI_Gears_for_War
+		OR = {
+			has_war_with = NKO
+			has_war_with = MON
+			has_war_with = LAO
+			has_war_with = KOR
+			has_war_with = KAZ
+			has_war_with = JAP
+			has_war_with = SOV
+			has_war_with = VIE
+			has_war_with = CBD
+		}
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = NKO
+		tag = MON
+		tag = LAO
+		tag = KOR
+		tag = KAZ
+		tag = JAP
+		tag = SOV
+		tag = VIE
+		tag = CBD
+		ratio = 0.5
+		priority = 100
+		ordertype = front
+		execution_type = rush_weak
+	}
+}
+
 # Russians war
 CHI_concentrates_forces_vs_RUS = {
 	allowed = { original_tag = CHI }

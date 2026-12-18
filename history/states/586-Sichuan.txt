@@ -67,7 +67,7 @@ state = {
 			internet_station = 1
 			industrial_complex = 8
 			arms_factory = 2
-			offices = 3
+			offices = 4
 			air_base = 10
 			4925 = {
 				# Chengdu

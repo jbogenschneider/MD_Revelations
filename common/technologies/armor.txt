@@ -297,6 +297,10 @@ technologies = {
 	#2035
 	MBT_8 = {
 
+		dependencies = {
+			autonomous_fire_support_drone = 1
+		}
+
 		enable_equipments = {
 			MBT_8
 		}
@@ -1130,6 +1134,10 @@ technologies = {
 	}
 	#2035
 	Rec_tank_5 = {
+
+		dependencies = {
+			autonomous_fire_support_drone = 1
+		}
 
 		enable_equipments = {
 			Rec_tank_5

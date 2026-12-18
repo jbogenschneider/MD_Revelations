@@ -466,6 +466,7 @@ capital = 835
 }
 
 2026.1.1 = {
+	add_stability = 0.10
 	# MORENA keeps its existing support as it moves to the Non-Aligned outlook.
 	set_popularities = {
 		democratic = 53

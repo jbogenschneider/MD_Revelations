@@ -30,6 +30,7 @@ state = {
 			buildings = {
 				internet_station = 0
 				offices = 1
+				agriculture_district = 5
 			}
 		}
 	}

@@ -1,7 +1,7 @@
 state = {
 	id = 766
 	name = "STATE_766"
-	manpower = 608827
+	manpower = 668827
 	state_category = state_01
 
 	history = {

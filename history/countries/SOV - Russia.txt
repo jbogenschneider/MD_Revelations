@@ -5590,6 +5590,7 @@ capital = 652
 	capital = 652
 
 2025.1.1 = {
+	add_stability = 0.10
 	puppet = ABK
 	declare_war_on = {
 			target = UKR

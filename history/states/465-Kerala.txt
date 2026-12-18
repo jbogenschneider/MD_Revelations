@@ -39,9 +39,10 @@ state = {
 			add_manpower = 1769897
 			buildings = {
 				internet_station = 2
-				offices = 2
+				offices = 4
 				industrial_complex = 1
 				radar_station = 2
+				arms_factory = 1
 			}
 		}
 	}

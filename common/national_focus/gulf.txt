@@ -11733,5 +11733,836 @@ focus_tree = {
 		ai_will_do = { base = 1 }
 	}
 
+
+	# Saudi AI Takes Control
+	focus = {
+		id = SAU_AI_Takes_Control
+		icon = cyber_police
+		x = 76
+		y = 0
+		cost = 10
+		allow_branch = { original_tag = SAU }
+		available = { NOT = { date < 2029.1.1 } }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_CORRUPTION FOCUS_FILTER_EXPENDITURE }
+
+		completion_reward = {
+			if = {
+				limit = {
+					OR = {
+						has_idea = medium_corruption
+						has_idea = widespread_corruption
+						has_idea = systematic_corruption
+						has_idea = unrestrained_corruption
+						has_idea = rampant_corruption
+						has_idea = crippling_corruption
+						has_idea = paralyzing_corruption
+					}
+				}
+				remove_ideas = {
+					medium_corruption
+					widespread_corruption
+					systematic_corruption
+					unrestrained_corruption
+					rampant_corruption
+					crippling_corruption
+					paralyzing_corruption
+				}
+				add_ideas = modest_corruption
+			}
+			if = {
+				limit = { NOT = { has_idea = police_05 } }
+				remove_ideas = { police_01 police_02 police_03 police_04 }
+				add_ideas = police_05
+			}
+			if = {
+				limit = { NOT = { has_idea = defence_05 } }
+				remove_ideas = {
+					defence_00 defence_01 defence_02 defence_03 defence_04
+					defence_06 defence_07 defence_08 defence_09
+				}
+				add_ideas = defence_05
+			}
+		}
+
+		ai_will_do = { base = 1000 }
+	}
+	focus = {
+		id = SAU_AI_Gears_for_War
+		icon = rearmament
+		x = 0
+		y = 1
+		relative_position_id = SAU_AI_Takes_Control
+		prerequisite = { focus = SAU_AI_Takes_Control }
+		cost = 7
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			capital_scope = {
+				add_extra_state_shared_building_slots = 4
+				add_building_construction = {
+					type = arms_factory
+					level = 4
+					instant_build = yes
+				}
+			}
+		}
+
+		ai_will_do = { base = 1000 }
+	}
+
+	focus = {
+		id = SAU_Research_Humanoid_Combat_Drones
+		icon = economic_robots
+		x = 0
+		y = 1
+		relative_position_id = SAU_AI_Gears_for_War
+		prerequisite = { focus = SAU_AI_Gears_for_War }
+		cost = 7
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			if = {
+				limit = { NOT = { has_tech = autonomous_fire_support_drone } }
+				set_technology = { autonomous_fire_support_drone = 1 }
+			}
+		}
+
+		ai_will_do = { base = 1000 }
+	}
+
+	focus = {
+		id = SAU_Build_First_Robo_Divisions
+		icon = combined_arms
+		x = 0
+		y = 1
+		relative_position_id = SAU_Research_Humanoid_Combat_Drones
+		prerequisite = { focus = SAU_Research_Humanoid_Combat_Drones }
+		cost = 7
+
+		completion_reward = {
+			capital_scope = {
+				create_unit = {
+					owner = ROOT
+					division = "division_template = \"Mechanized Brigade\" start_manpower_factor = 1.0 start_equipment_factor = 1.0"
+					count = 2
+				}
+			}
+		}
+
+		ai_will_do = { base = 1000 }
+	}
+
+	focus = {
+		id = SAU_Send_Robo_Divisions_into_Combat
+		icon = rearmament
+		x = 0
+		y = 1
+		relative_position_id = SAU_Build_First_Robo_Divisions
+		prerequisite = { focus = SAU_Build_First_Robo_Divisions }
+		cost = 3
+
+		completion_reward = {
+			log = "[GetDateText]: [This.GetName]: focus SAU_Send_Robo_Divisions_into_Combat executed"
+			army_experience = 15
+			air_experience = 15
+			if = {
+				limit = { NOT = { has_tech = land_Drone_equipment5 } }
+				set_technology = { land_Drone_equipment5 = 1 }
+			}
+			if = {
+				limit = { NOT = { has_tech = land_Drone_equipment3 } }
+				set_technology = { land_Drone_equipment3 = 1 }
+			}
+			if = {
+				limit = { NOT = { has_tech = rc_fire_support_drone } }
+				set_technology = { rc_fire_support_drone = 1 }
+			}
+			if = {
+				limit = { NOT = { has_template = "Saudi Drone Brigade" } }
+				division_template = {
+					name = "Saudi Drone Brigade"
+					regiments = {
+						L_Inf_Bat = { x = 0 y = 0 }
+						L_Inf_Bat = { x = 0 y = 1 }
+						L_Inf_Bat = { x = 1 y = 0 }
+					}
+					support = {
+						drone_tactical_company = { x = 0 y = 0 }
+					}
+				}
+			}
+			capital_scope = {
+				create_unit = {
+					owner = ROOT
+					division = "division_template = \"Saudi Drone Brigade\" start_manpower_factor = 1.0 start_equipment_factor = 1.0"
+					count = 2
+				}
+			}
+			add_equipment_to_stockpile = {
+				type = land_drone_equipment_4
+				amount = 200
+				producer = ROOT
+			}
+			add_equipment_to_stockpile = {
+				type = robot_equipment_2
+				amount = 100
+				producer = ROOT
+			}
+		}
+
+		ai_will_do = { base = 1000 }
+	}
+
+	focus = {
+		id = SAU_Research_Robo_Motorcycles
+		icon = motorized
+		x = 0
+		y = 1
+		relative_position_id = SAU_Send_Robo_Divisions_into_Combat
+		prerequisite = { focus = SAU_Send_Robo_Divisions_into_Combat }
+		cost = 5
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			if = {
+				limit = { NOT = { has_tech = motorcycles_for_robots } }
+				set_technology = { motorcycles_for_robots = 1 }
+			}
+		}
+
+		ai_will_do = { base = 1000 }
+	}
+
+	focus = {
+		id = SAU_AI_for_Internal_Security
+		icon = Generic_Policeman
+		x = 2
+		y = 1
+		relative_position_id = SAU_Build_First_Robo_Divisions
+		prerequisite = { focus = SAU_Build_First_Robo_Divisions }
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_ideas = SAU_AI_internal_security_idea
+		}
+
+		ai_will_do = { base = 1000 }
+	}
+
+	focus = {
+		id = SAU_AI_for_Migration
+		icon = anti_immigration1
+		x = 0
+		y = 1
+		relative_position_id = SAU_AI_for_Internal_Security
+		prerequisite = { focus = SAU_AI_for_Internal_Security }
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_ideas = SAU_AI_migration_idea
+			if = {
+				limit = { NOT = { has_idea = closed_borders } }
+				remove_ideas = {
+					open_borders
+					slightly_regulated_immigration
+					regulated_immigration
+					heavily_regulated_immigration
+				}
+				add_ideas = closed_borders
+			}
+		}
+
+		ai_will_do = { base = 1000 }
+	}
+
+	focus = {
+		id = SAU_Neural_Link_for_Troops
+		icon = army_cyberwar
+		x = -2
+		y = 1
+		relative_position_id = SAU_Build_First_Robo_Divisions
+		prerequisite = { focus = SAU_Build_First_Robo_Divisions }
+		cost = 5
+
+		completion_reward = {
+			add_ideas = SAU_neural_link_spirit
+		}
+
+		ai_will_do = { base = 1000 }
+	}
+
+	focus = {
+		id = SAU_Predictive_Military_Logistics
+		icon = army_logistics
+		x = 0
+		y = 1
+		relative_position_id = SAU_Neural_Link_for_Troops
+		prerequisite = { focus = SAU_Neural_Link_for_Troops }
+		cost = 6
+
+		completion_reward = {
+			add_ideas = SAU_predictive_military_logistics_idea
+		}
+
+		ai_will_do = { base = 1000 }
+	}
+
+	focus = {
+		id = SAU_Automated_Military_Administration
+		icon = army_cyberwar
+		x = 0
+		y = 1
+		relative_position_id = SAU_Predictive_Military_Logistics
+		prerequisite = { focus = SAU_Predictive_Military_Logistics }
+		cost = 7
+
+		completion_reward = {
+			add_ideas = SAU_automated_military_administration_idea
+		}
+
+		ai_will_do = { base = 1000 }
+	}
+
+	focus = {
+		id = SAU_Operational_Readiness
+		icon = combined_arms
+		x = 0
+		y = 1
+		relative_position_id = SAU_Automated_Military_Administration
+		prerequisite = { focus = SAU_Automated_Military_Administration }
+		cost = 8
+
+		completion_reward = {
+			add_ideas = SAU_operational_readiness_idea
+		}
+
+		ai_will_do = { base = 1000 }
+	}
+
+	focus = {
+		id = SAU_Robotic_Assembly_Lines
+		icon = economic_robots
+		x = 0
+		y = 1
+		relative_position_id = SAU_Research_Robo_Motorcycles
+		prerequisite = { focus = SAU_Research_Robo_Motorcycles }
+		cost = 7
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			add_ideas = SAU_robotic_assembly_lines_idea
+		}
+
+		ai_will_do = { base = 1000 }
+	}
+
+	focus = {
+		id = SAU_Expand_Automated_Arsenals
+		icon = construct_factory
+		x = 0
+		y = 1
+		relative_position_id = SAU_Robotic_Assembly_Lines
+		prerequisite = { focus = SAU_Robotic_Assembly_Lines }
+		cost = 8
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			capital_scope = {
+				add_extra_state_shared_building_slots = 6
+				add_building_construction = {
+					type = arms_factory
+					level = 6
+					instant_build = yes
+				}
+			}
+		}
+
+		ai_will_do = { base = 1000 }
+	}
+
+	focus = {
+		id = SAU_Automated_Naval_Yards
+		icon = naval_dockyard
+		x = 0
+		y = 1
+		relative_position_id = SAU_Expand_Automated_Arsenals
+		prerequisite = { focus = SAU_Expand_Automated_Arsenals }
+		cost = 6
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = {
+			any_owned_state = { is_controlled_by = ROOT is_core_of = ROOT is_coastal = yes dockyard > 0 dockyard < 17 }
+		}
+
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT is_coastal = yes dockyard > 0 dockyard < 17 }
+				add_extra_state_shared_building_slots = 4
+				add_building_construction = {
+					type = dockyard
+					level = 4
+					instant_build = yes
+				}
+			}
+		}
+
+		ai_will_do = { base = 1000 }
+	}
+
+	focus = {
+		id = SAU_National_Production_Scheduler
+		icon = factory_planning
+		x = 0
+		y = 1
+		relative_position_id = SAU_AI_for_Migration
+		prerequisite = { focus = SAU_AI_for_Migration }
+		cost = 7
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			add_ideas = SAU_national_production_scheduler_idea
+		}
+
+		ai_will_do = { base = 1000 }
+	}
+
+	focus = {
+		id = SAU_Audit_State_Procurement
+		icon = economic_machina_tools_factory
+		x = 0
+		y = 1
+		relative_position_id = SAU_National_Production_Scheduler
+		prerequisite = { focus = SAU_National_Production_Scheduler }
+		cost = 6
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_ideas = SAU_audit_state_procurement_idea
+		}
+
+		ai_will_do = { base = 1000 }
+	}
+
+	focus = {
+		id = SAU_AI_Grid_Dispatch
+		icon = generic_solar
+		x = 0
+		y = 1
+		relative_position_id = SAU_Audit_State_Procurement
+		prerequisite = { focus = SAU_Audit_State_Procurement }
+		cost = 7
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			add_ideas = SAU_ai_grid_dispatch_idea
+		}
+
+		ai_will_do = { base = 1000 }
+	}
+
+	focus = {
+		id = SAU_Expand_Civil_Nuclear_Power
+		icon = nuclear_energy
+		x = 0
+		y = 1
+		relative_position_id = SAU_AI_Grid_Dispatch
+		prerequisite = { focus = SAU_AI_Grid_Dispatch }
+		cost = 8
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			add_ideas = SAU_expand_civil_nuclear_power_idea
+			capital_scope = {
+				add_building_construction = {
+					type = nuclear_reactor
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+
+		ai_will_do = { base = 1000 }
+	}
+
+	focus = {
+		id = SAU_War_Goal_North_Korea
+		icon = attack_north_korea
+		x = -4
+		y = 1
+		relative_position_id = SAU_Operational_Readiness
+		prerequisite = { focus = SAU_Operational_Readiness }
+		cost = 7
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+
+		bypass = {
+			OR = {
+				NOT = { country_exists = NKO }
+				has_war_with = NKO
+			}
+		}
+
+		completion_reward = {
+			if = {
+				limit = { is_in_faction_with = NKO }
+				if = {
+					limit = { NKO = { is_faction_leader = yes } }
+					NKO = { leave_faction = yes }
+				}
+				else = {
+					faction_leader = { remove_from_faction = NKO }
+				}
+			}
+			declare_war_on = {
+				target = NKO
+				type = annex_everything
+			}
+		}
+
+		ai_will_do = { base = 30 }
+	}
+
+	focus = {
+		id = SAU_War_Goal_Mongolia
+		icon = attack_mongolia
+		x = -2
+		y = 1
+		relative_position_id = SAU_Operational_Readiness
+		prerequisite = { focus = SAU_Operational_Readiness }
+		cost = 7
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+
+		bypass = {
+			OR = {
+				NOT = { country_exists = MON }
+				has_war_with = MON
+			}
+		}
+
+		completion_reward = {
+			if = {
+				limit = { is_in_faction_with = MON }
+				if = {
+					limit = { MON = { is_faction_leader = yes } }
+					MON = { leave_faction = yes }
+				}
+				else = {
+					faction_leader = { remove_from_faction = MON }
+				}
+			}
+			declare_war_on = {
+				target = MON
+				type = annex_everything
+			}
+		}
+
+		ai_will_do = { base = 20 }
+	}
+
+	focus = {
+		id = SAU_War_Goal_Laos
+		icon = combined_arms
+		x = 0
+		y = 1
+		relative_position_id = SAU_Operational_Readiness
+		prerequisite = { focus = SAU_Operational_Readiness }
+		cost = 7
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+
+		bypass = {
+			OR = {
+				NOT = { country_exists = LAO }
+				has_war_with = LAO
+			}
+		}
+
+		completion_reward = {
+			if = {
+				limit = { is_in_faction_with = LAO }
+				if = {
+					limit = { LAO = { is_faction_leader = yes } }
+					LAO = { leave_faction = yes }
+				}
+				else = {
+					faction_leader = { remove_from_faction = LAO }
+				}
+			}
+			declare_war_on = {
+				target = LAO
+				type = annex_everything
+			}
+		}
+
+		ai_will_do = { base = 10 }
+	}
+
+	focus = {
+		id = SAU_War_Goal_South_Korea
+		icon = attack_south_korea
+		x = 0
+		y = 1
+		relative_position_id = SAU_War_Goal_North_Korea
+		prerequisite = { focus = SAU_War_Goal_North_Korea }
+		cost = 7
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+
+		available = {
+			OR = {
+				has_country_flag = rev_north_korea_capitulated
+				NKO = { has_capitulated = yes }
+				AND = {
+					NOT = { country_exists = NKO }
+					owns_state = 602
+				}
+			}
+		}
+
+		bypass = {
+			OR = {
+				NOT = { country_exists = KOR }
+				has_war_with = KOR
+			}
+		}
+
+		completion_reward = {
+			if = {
+				limit = { is_in_faction_with = KOR }
+				if = {
+					limit = { KOR = { is_faction_leader = yes } }
+					KOR = { leave_faction = yes }
+				}
+				else = {
+					faction_leader = { remove_from_faction = KOR }
+				}
+			}
+			declare_war_on = {
+				target = KOR
+				type = annex_everything
+			}
+		}
+
+		ai_will_do = { base = 8 }
+	}
+
+	focus = {
+		id = SAU_War_Goal_Kazakhstan
+		icon = attack_kazakhstan
+		x = 0
+		y = 1
+		relative_position_id = SAU_War_Goal_Mongolia
+		prerequisite = { focus = SAU_War_Goal_Mongolia }
+		cost = 7
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+
+		available = {
+			OR = {
+				has_country_flag = rev_mongolia_capitulated
+				MON = { has_capitulated = yes }
+				AND = {
+					NOT = { country_exists = MON }
+					owns_state = 596
+				}
+			}
+		}
+
+		bypass = {
+			OR = {
+				NOT = { country_exists = KAZ }
+				has_war_with = KAZ
+			}
+		}
+
+		completion_reward = {
+			if = {
+				limit = { is_in_faction_with = KAZ }
+				if = {
+					limit = { KAZ = { is_faction_leader = yes } }
+					KAZ = { leave_faction = yes }
+				}
+				else = {
+					faction_leader = { remove_from_faction = KAZ }
+				}
+			}
+			declare_war_on = {
+				target = KAZ
+				type = annex_everything
+			}
+		}
+
+		ai_will_do = { base = 7 }
+	}
+
+	focus = {
+		id = SAU_War_Goal_Japan
+		icon = attack_japan
+		x = 0
+		y = 1
+		relative_position_id = SAU_War_Goal_South_Korea
+		prerequisite = { focus = SAU_War_Goal_South_Korea }
+		cost = 7
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+
+		available = {
+			OR = {
+				has_country_flag = rev_south_korea_capitulated
+				KOR = { has_capitulated = yes }
+				AND = {
+					NOT = { country_exists = KOR }
+					owns_state = 604
+				}
+			}
+		}
+
+		bypass = {
+			OR = {
+				NOT = { country_exists = JAP }
+				has_war_with = JAP
+			}
+		}
+
+		completion_reward = {
+			if = {
+				limit = { is_in_faction_with = JAP }
+				if = {
+					limit = { JAP = { is_faction_leader = yes } }
+					JAP = { leave_faction = yes }
+				}
+				else = {
+					faction_leader = { remove_from_faction = JAP }
+				}
+			}
+			declare_war_on = {
+				target = JAP
+				type = annex_everything
+			}
+		}
+
+		ai_will_do = { base = 6 }
+	}
+
+	focus = {
+		id = SAU_War_Goal_Russia
+		icon = attack_russia
+		x = 0
+		y = 1
+		relative_position_id = SAU_War_Goal_Kazakhstan
+		prerequisite = { focus = SAU_War_Goal_Kazakhstan }
+		cost = 7
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+
+		available = {
+			OR = {
+				has_country_flag = rev_kazakhstan_capitulated
+				KAZ = { has_capitulated = yes }
+				AND = {
+					NOT = { country_exists = KAZ }
+					owns_state = 716
+				}
+			}
+		}
+
+		bypass = {
+			OR = {
+				NOT = { country_exists = SOV }
+				has_war_with = SOV
+			}
+		}
+
+		completion_reward = {
+			if = {
+				limit = { is_in_faction_with = SOV }
+				if = {
+					limit = { SOV = { is_faction_leader = yes } }
+					SOV = { leave_faction = yes }
+				}
+				else = {
+					faction_leader = { remove_from_faction = SOV }
+				}
+			}
+			declare_war_on = {
+				target = SOV
+				type = annex_everything
+			}
+		}
+
+		ai_will_do = { base = 5 }
+	}
+
+	focus = {
+		id = SAU_Annex_Vietnam
+		icon = attack_vietnam
+		x = 0
+		y = 1
+		relative_position_id = SAU_War_Goal_Laos
+		prerequisite = { focus = SAU_War_Goal_Laos }
+		cost = 7
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+
+		bypass = {
+			OR = {
+				NOT = { country_exists = VIE }
+				has_war_with = VIE
+			}
+		}
+
+		completion_reward = {
+			if = {
+				limit = { VIE = { is_puppet = yes } }
+				annex_country = { target = VIE transfer_troops = yes }
+			}
+			else = {
+				if = {
+					limit = { is_in_faction_with = VIE }
+					if = {
+						limit = { VIE = { is_faction_leader = yes } }
+						VIE = { leave_faction = yes }
+					}
+					else = {
+						faction_leader = { remove_from_faction = VIE }
+					}
+				}
+				declare_war_on = {
+					target = VIE
+					type = annex_everything
+				}
+			}
+		}
+
+		ai_will_do = { base = 4 }
+	}
+
+	focus = {
+		id = SAU_Annex_Cambodia
+		icon = annex_country
+		x = 0
+		y = 1
+		relative_position_id = SAU_Annex_Vietnam
+		prerequisite = { focus = SAU_Annex_Vietnam }
+		cost = 7
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+
+		bypass = {
+			OR = {
+				NOT = { country_exists = CBD }
+				has_war_with = CBD
+			}
+		}
+
+		completion_reward = {
+			if = {
+				limit = { is_in_faction_with = CBD }
+				annex_country = { target = CBD transfer_troops = yes }
+			}
+			else = {
+				declare_war_on = {
+					target = CBD
+					type = annex_everything
+				}
+			}
+		}
+
+		ai_will_do = { base = 3 }
+	}
+
 	shared_focus = GCC_the_gcc
 }

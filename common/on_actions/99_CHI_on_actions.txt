@@ -1,4 +1,26 @@
 on_actions = {
+	on_capitulation = {
+		effect = {
+			# Keep the follow-up focuses available after the peace conference.
+			if = {
+				limit = { tag = NKO }
+				CHI = { set_country_flag = rev_north_korea_capitulated }
+			}
+			else_if = {
+				limit = { tag = MON }
+				CHI = { set_country_flag = rev_mongolia_capitulated }
+			}
+			else_if = {
+				limit = { tag = KOR }
+				CHI = { set_country_flag = rev_south_korea_capitulated }
+			}
+			else_if = {
+				limit = { tag = KAZ }
+				CHI = { set_country_flag = rev_kazakhstan_capitulated }
+			}
+		}
+	}
+
 	on_monthly_CHI = {
 		effect = {
 			#Chinese Aggression

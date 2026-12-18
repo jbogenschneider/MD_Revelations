@@ -1,6 +1,17 @@
 ideas = {
 
 	country = {
+		JAP_aging_workforce = {
+			picture = population_stagnation
+			allowed = { original_tag = JAP }
+			allowed_civil_war = { always = yes }
+
+			modifier = {
+				# The 60% workforce base turns this into an 8.89 percentage point reduction.
+				total_workforce_modifier = -0.1482
+			}
+		}
+
 		article_nine_jap = {
 
 			picture = JAP_Article_9

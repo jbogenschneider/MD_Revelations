@@ -1302,6 +1302,7 @@ capital = 547
 		nuclear_power_def
 		tac_and_strat_retaliation
 		CHI_china_economic_assistant
+		CHI_aging_workforce
 	}
 
 	add_timed_idea = {

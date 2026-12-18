@@ -37,6 +37,7 @@ state = {
 				internet_station = 4
 				synthetic_refinery = 9
 				infrastructure = 5
+				agriculture_district = 2
 			}
 		}
 	}

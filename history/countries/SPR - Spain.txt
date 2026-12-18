@@ -1138,6 +1138,7 @@ capital = 91
 	recruit_character = SPR_jose_jimenez_ruiz
 }
 2025.1.1 = {
+	add_stability = 0.10
 	clr_country_flag = generic_election_killswitch
 	clr_country_flag = SPR_initial_election_flag
 

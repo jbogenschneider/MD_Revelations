@@ -1,5 +1,7 @@
 ﻿l_english:
  #Starting Spirits:
+ RAJ_lower_workforce_participation: "Lower Workforce Participation"
+ RAJ_lower_workforce_participation_desc: "A smaller share of India's population is available to work."
  Cheap_Labor: "Cheap Labor"
  Cheap_Labor_desc: "Born out of historical patterns of colonial exploitation and mass unskilled labor, [ROOT.GetName]'s workforce remains abundant and inexpensive. Though this labor surplus has spurred post-independence industrial growth, it continues to feed into a cycle of inequality and social unrest that puts national stability on shaky ground."
  RAJ_iri_fake_ns: "Highly Corrupt Military Industry"

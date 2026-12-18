@@ -1039,6 +1039,7 @@ capital = 763
 	recruit_character = CAN_jeff_zwick
 }
 2025.1.1 = {
+	add_stability = 0.10
 	if = {
 		limit = { has_dlc = "No Step Back" }
 

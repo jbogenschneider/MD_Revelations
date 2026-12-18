@@ -48,6 +48,7 @@ state = {
 				internet_station = 0
 				offices = 2
 				industrial_complex = 2
+				agriculture_district = 6
 			}
 		}
 	}

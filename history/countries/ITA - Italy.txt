@@ -1985,6 +1985,7 @@ capital = 81
 	}
 }
 2025.1.1 = {
+	add_stability = -0.10
 	capital = 81
 	if = {
 		limit = { has_dlc = "No Step Back" }

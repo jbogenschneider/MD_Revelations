@@ -160,6 +160,8 @@ capital = 1182
 	set_variable = { domestic_monthly_pop = 0.32 }
 	set_variable = { domestic_research_speed = 0.10 }
 	set_variable = { domestic_unemployment_tolerance = 0.02 }
+	# Seven percentage points on the 60% workforce base.
+	set_variable = { domestic_workforce_participation = 0.1167 }
 	set_variable = { domestic_civ_intel = 0.12 }
 	set_variable = { domestic_encryption_factor = 0.15 }
 	set_variable = { domestic_decryption_factor = 0.05 }
@@ -4876,6 +4878,7 @@ capital = 1182
 	}
 }
 2025.1.1 = {
+	add_stability = 0.10
 	if = { limit = { has_dlc = "No Step Back" }
 		set_oob = "USA_2017_nsb"
 		else = {

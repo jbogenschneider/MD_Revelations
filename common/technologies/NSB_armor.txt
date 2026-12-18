@@ -350,6 +350,10 @@ technologies = {
 	}
 
 	mbt_tech_4 = {
+		dependencies = {
+			autonomous_fire_support_drone = 1
+		}
+
 		on_research_complete = {
 			log = "[GetDateText]: [Root.GetName]: add tech mbt_tech_4"
 			custom_effect_tooltip = {

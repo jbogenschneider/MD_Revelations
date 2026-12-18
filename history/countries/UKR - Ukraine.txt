@@ -866,7 +866,7 @@ capital = 698
 }
 2025.1.1 = {
 	capital = 698
-	add_stability = 0.20
+	add_stability = 0.30
 	add_war_support = 0.20
 	if = {
 		set_oob = "UKR_2017_nonnsb"

@@ -38,6 +38,7 @@ state = {
 			buildings = {
 				internet_station = 1
 				dockyard = 1
+				arms_factory = 1
 			}
 
 		}

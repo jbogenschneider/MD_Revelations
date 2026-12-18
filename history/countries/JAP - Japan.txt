@@ -67,6 +67,7 @@ capital = 615
 		nuclear_energy
 		small_medium_business_owners
 		JAP_deflation
+		JAP_aging_workforce
 		officer_military_school
 		heavily_regulated_immigration
 	}
@@ -122,7 +123,7 @@ capital = 615
 	set_variable = { industrial_conglomerates_opinion = 60 }
 	set_variable = { small_medium_business_owners_opinion = 50 }
 
-	set_variable = { var = debt value = 4267.287 }
+	set_variable = { var = debt value = 8000 }
 	set_variable = { var = treasury value = 528 }
 	set_variable = { var = corporate_tax_rate value = 23 }
 	set_variable = { var = population_tax_rate value = 40 }
@@ -1676,7 +1677,7 @@ capital = 615
 	recruit_character = JAP_shukaku_komuta
 
 	every_controlled_state = {
-		set_variable = { productivity_state_var = 985 }
+		set_variable = { productivity_state_var = 1085 }
 	}
-	set_variable = { overall_productivity = 985 }
+	set_variable = { overall_productivity = 1085 }
 }

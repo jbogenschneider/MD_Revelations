@@ -96,7 +96,7 @@ state = {
 			internet_station = 0
 			arms_factory = 1
 			industrial_complex = 4
-			offices = 2
+			offices = 3
 			air_base = 10
 			radar_station = 1
 		}

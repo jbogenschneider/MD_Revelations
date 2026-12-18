@@ -1,5 +1,16 @@
 ideas = {
 	country = {
+		RAJ_lower_workforce_participation = {
+			picture = population_stagnation
+			allowed = { original_tag = RAJ }
+			allowed_civil_war = { always = yes }
+
+			modifier = {
+				# Just under ten percentage points on the 60% workforce base.
+				total_workforce_modifier = -0.1666
+			}
+		}
+
 		RAJ_outer_doctrine_idea = {
 			name = RAJ_outer_doctrine_idea
 			picture = artillery_regiments
