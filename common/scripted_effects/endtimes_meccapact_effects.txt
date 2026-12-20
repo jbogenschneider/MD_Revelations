@@ -236,43 +236,92 @@ endtimes_report_iran_meccapact = {
 	}
 }
 
-# Saudi scope. Release the existing subject before changing its overlord.
+# Incoming subject scope. PREV refers to this country inside the overlord scopes.
 endtimes_saudi_take_subject = {
 	if = {
-		limit = { $TARGET$ = { exists = yes NOT = { is_subject_of = SAU } } }
-		$TARGET$ = {
-			if = {
-				limit = { is_subject = yes }
-				overlord = { set_autonomy = { target = $TARGET$ autonomy_state = autonomy_free } }
-			}
-			if = {
-				limit = { is_in_faction = yes NOT = { is_in_faction_with = SAU } }
-				MeccaPact_leave_previous_alliance = yes
-			}
+		limit = { exists = yes NOT = { is_subject_of = SAU } }
+		if = {
+			limit = { is_subject = yes }
+			overlord = { set_autonomy = { target = PREV autonomy_state = autonomy_free } }
 		}
-		if = { limit = { has_war_with = $TARGET$ } white_peace = $TARGET$ }
-		puppet = { target = $TARGET$ end_wars = no end_civil_wars = no }
+		if = {
+			limit = { is_in_faction = yes NOT = { is_in_faction_with = SAU } }
+			MeccaPact_leave_previous_alliance = yes
+		}
+		if = { limit = { has_war_with = SAU } white_peace = SAU }
+		SAU = { puppet = { target = PREV end_wars = no end_civil_wars = no } }
 	}
+}
+
+# Egypt and Jordan. Transfer the incumbent party's support between outlooks
+# before startup_politics rescales the individual parties to their outlook totals.
+endtimes_silent_shift = {
+	set_temp_variable = { shift_support = party_pop_array^0 }
+	set_temp_variable = { shift_western = party_popularity@democratic }
+	set_temp_variable = { shift_neutral = party_popularity@neutrality }
+	set_temp_variable = { shift_salafist = party_popularity@fascism }
+	set_temp_variable = { shift_nationalist = party_popularity@nationalist }
+	if = {
+		limit = { check_variable = { shift_support > shift_western } }
+		set_temp_variable = { shift_support = shift_western }
+	}
+	subtract_from_temp_variable = { shift_western = shift_support }
+	multiply_temp_variable = { shift_western = 100 }
+	multiply_temp_variable = { shift_neutral = 100 }
+	multiply_temp_variable = { shift_salafist = 100 }
+	multiply_temp_variable = { shift_nationalist = 100 }
+	# set_popularities needs a total of exactly 100, including rounding.
+	round_temp_variable = shift_western
+	round_temp_variable = shift_neutral
+	round_temp_variable = shift_salafist
+	round_temp_variable = shift_nationalist
+	set_temp_variable = { shift_emerging = 100 }
+	subtract_from_temp_variable = { shift_emerging = shift_western }
+	subtract_from_temp_variable = { shift_emerging = shift_neutral }
+	subtract_from_temp_variable = { shift_emerging = shift_salafist }
+	subtract_from_temp_variable = { shift_emerging = shift_nationalist }
+	set_popularities = {
+		democratic = shift_western
+		communism = shift_emerging
+		neutrality = shift_neutral
+		fascism = shift_salafist
+		nationalist = shift_nationalist
+	}
+
+	# Move the serving leader before changing the ruling outlook. Leave the
+	# coalition, election schedule and government laws in place.
+	set_country_leader_ideology = Autocracy
+	set_politics = { ruling_party = communism }
+	add_to_variable = { party_pop_array^7 = shift_support }
+	set_variable = { party_pop_array^0 = 0 }
+	clear_array = ruling_party
+	add_to_array = { ruling_party = 7 }
+	clr_country_flag = party8_banned
+	startup_politics = yes
 }
 
 # Saudi scope. The 2026 start gives Damascus to FSA, while SYR can return later.
 endtimes_saudi_regional_alignment = {
 	if = {
 		limit = { FSA = { exists = yes owns_state = 186 } }
-		endtimes_saudi_take_subject = { TARGET = FSA }
+		FSA = { endtimes_saudi_take_subject = yes }
 	}
 	else_if = {
 		limit = { country_exists = SYR }
-		endtimes_saudi_take_subject = { TARGET = SYR }
+		SYR = { endtimes_saudi_take_subject = yes }
 	}
-	else = { endtimes_saudi_take_subject = { TARGET = FSA } }
+	else = { FSA = { endtimes_saudi_take_subject = yes } }
 	if = {
 		limit = { IRQ = { exists = yes is_subject_of = PER } }
-		endtimes_saudi_take_subject = { TARGET = IRQ }
+		IRQ = { endtimes_saudi_take_subject = yes }
 	}
 	JOR = {
 		if = {
-			limit = { exists = yes NOT = { has_government = communism } }
+			limit = {
+				exists = yes
+				NOT = { has_country_flag = endtimes_silent_shift_completed }
+				NOT = { has_government = communism }
+			}
 			# Move the incumbent king to Emerging Autocracy before switching outlook.
 			if = {
 				limit = { has_country_leader = { name = "Abdullah II" ruling_only = yes } }
@@ -310,7 +359,11 @@ endtimes_saudi_regional_alignment = {
 # so existing wars between participants cannot block MeccaPact membership.
 endtimes_prepare_meccapact_realignment = {
 	if = {
-		limit = { tag = EGY NOT = { has_government = communism } }
+		limit = {
+			tag = EGY
+			NOT = { has_country_flag = endtimes_silent_shift_completed }
+			NOT = { has_government = communism }
+		}
 		set_country_leader_ideology = Autocracy
 		set_politics = { ruling_party = communism }
 		clear_array = ruling_party
@@ -368,6 +421,22 @@ endtimes_join_meccapact_and_cabal = {
 			set_country_flag = rev_solomon_currency_adopted
 			ingame_update_setup = yes
 		}
+	}
+}
+
+# Applicant scope. Confirm actual membership before marking the accession complete.
+endtimes_apply_october_accession = {
+	endtimes_join_meccapact_and_cabal = yes
+	if = {
+		limit = { rev_is_meccapact_faction = yes is_in_faction_with = SAU }
+		set_country_flag = endtimes_meccapact_realignment_completed
+		log = "[GetDateText]: [This.GetName]: endtimes.16 joined Saudi-led MeccaPact."
+		endtimes_report_meccapact_realignment = yes
+	}
+	else = {
+		log = "[GetDateText]: [This.GetName]: endtimes.16 FAILED to join Saudi-led MeccaPact."
+		if = { limit = { is_subject = yes } log = "[GetDateText]: [This.GetName]: still a subject after realignment." }
+		if = { limit = { has_war = yes } log = "[GetDateText]: [This.GetName]: still at war after realignment." }
 	}
 }
 
@@ -436,11 +505,12 @@ endtimes_report_meccapact_realignment = {
 		limit = {
 			NOT = { has_global_flag = endtimes_meccapact_realignment_news_dispatched }
 			SAU = { rev_is_meccapact_faction = yes is_faction_leader = yes }
-			any_country = {
-				NOT = { tag = SAU }
-				endtimes_meccapact_realignment_country = yes
-				rev_is_meccapact_faction = yes
-				has_country_flag = endtimes_meccapact_realignment_completed
+			any_country = { endtimes_meccapact_realignment_country = yes is_in_faction_with = SAU }
+			NOT = {
+				any_country = {
+					endtimes_meccapact_realignment_country = yes
+					NOT = { is_in_faction_with = SAU }
+				}
 			}
 		}
 		set_global_flag = endtimes_meccapact_realignment_news_dispatched

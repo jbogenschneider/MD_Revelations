@@ -710,6 +710,26 @@ news_event = {
 	option = { name = endtimes.26.a }
 }
 
+# Each government changes outlook on the scheduled day, even if the notice stays open.
+country_event = {
+	id = endtimes.85
+	title = endtimes.85.t
+	desc = endtimes.85.d
+	is_triggered_only = yes
+	trigger = {
+		endtimes_scenario_enabled = yes
+		OR = { tag = EGY tag = JOR }
+		has_government = democratic
+		NOT = { has_country_flag = endtimes_silent_shift_completed }
+	}
+	immediate = {
+		set_country_flag = endtimes_silent_shift_completed
+		endtimes_silent_shift = yes
+		log = "[GetDateText]: [Root.GetName]: Silent Shift (endtimes.85) completed."
+	}
+	option = { name = endtimes.85.a }
+}
+
 # Apply the handover once in Saudi scope before broadcasting the result.
 country_event = {
 	id = endtimes.83
@@ -1514,25 +1534,7 @@ country_event = {
 	}
 
 	immediate = {
-		# Explicit enrollment avoids relying on the generic join helper's leader search.
-		endtimes_prepare_meccapact_realignment = yes
-		if = {
-			limit = { NOT = { tag = SAU } NOT = { is_in_faction_with = SAU } }
-			save_event_target_as = endtimes_october4_applicant
-			SAU = { add_to_faction = event_target:endtimes_october4_applicant }
-		}
-		MeccaPact_enroll_member = yes
-		endtimes_join_meccapact_and_cabal = yes
-		if = {
-			limit = {
-				rev_is_meccapact_faction = yes
-				OR = { tag = SAU is_in_faction_with = SAU }
-			}
-			set_country_flag = endtimes_meccapact_realignment_completed
-			log = "[GetDateText]: [This.GetName]: endtimes.16 joined Saudi-led MeccaPact."
-			endtimes_report_meccapact_realignment = yes
-		}
-		else = { log = "[GetDateText]: [This.GetName]: endtimes.16 FAILED to join Saudi-led MeccaPact." }
+		endtimes_apply_october_accession = yes
 	}
 
 	option = {

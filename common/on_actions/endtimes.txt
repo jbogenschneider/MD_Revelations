@@ -553,6 +553,17 @@ on_actions = {
 					endtimes_install_pope_peter = yes
 					endtimes_broadcast_news_20 = yes
 				}
+				# September 17, 2028: Egypt and Jordan turn to their regional allies.
+				if = {
+					limit = {
+						OR = { tag = EGY tag = JOR }
+						NOT = { date < 2028.9.17 }
+						date < 2028.9.18
+						has_government = democratic
+						NOT = { has_country_flag = endtimes_silent_shift_completed }
+					}
+					country_event = { id = endtimes.85 }
+				}
 				# October 4: all applicants leave first, then join the Saudi-led pact.
 				if = {
 					limit = {
@@ -589,6 +600,20 @@ on_actions = {
 							country_event = { id = endtimes.16 }
 						}
 					}
+				}
+				# Give failed transfers three more daily ticks without repeating the notice.
+				if = {
+					limit = {
+						NOT = { date < 2028.10.5 }
+						date < 2028.10.8
+						endtimes_meccapact_realignment_country = yes
+						OR = {
+							NOT = { has_country_flag = endtimes_meccapact_realignment_completed }
+							NOT = { is_in_faction_with = SAU }
+						}
+						SAU = { exists = yes is_subject = no rev_is_meccapact_faction = yes is_faction_leader = yes }
+					}
+					endtimes_apply_october_accession = yes
 				}
 				if = {
 					limit = {
