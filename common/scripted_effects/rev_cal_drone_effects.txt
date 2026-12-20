@@ -1,0 +1,25 @@
+# CAL scope. Both drone deployments use the same formation.
+rev_cal_prepare_drone_brigade = {
+	if = {
+		limit = { NOT = { has_tech = land_Drone_equipment3 } }
+		set_technology = { land_Drone_equipment3 = 1 }
+	}
+	if = {
+		limit = { NOT = { has_tech = rc_fire_support_drone } }
+		set_technology = { rc_fire_support_drone = 1 }
+	}
+	if = {
+		limit = { NOT = { has_template = "California Drone Brigade" } }
+		division_template = {
+			name = "California Drone Brigade"
+			regiments = {
+				L_Inf_Bat = { x = 0 y = 0 }
+				L_Inf_Bat = { x = 0 y = 1 }
+				L_Inf_Bat = { x = 1 y = 0 }
+			}
+			support = {
+				drone_tactical_company = { x = 0 y = 0 }
+			}
+		}
+	}
+}

@@ -9,7 +9,9 @@ state = {
 			14515 22
 		}
 		buildings = {
-			offices = 1
+			infrastructure = 2
+			internet_station = 2
+			offices = 2
 		}
 	}
 

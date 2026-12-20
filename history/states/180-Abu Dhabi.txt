@@ -16,6 +16,7 @@ state = {
 			7960 6
 		}
 		buildings = {
+			synthetic_refinery = 2
 			infrastructure = 2
 			internet_station = 2
 			arms_factory = 5

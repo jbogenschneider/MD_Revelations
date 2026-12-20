@@ -1,0 +1,31 @@
+rev_cal_build_up_plan = {
+	allowed = { original_tag = CAL }
+	enable = {
+		is_ai = yes
+		has_completed_focus = CAL_Build_Up_Plan
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = added_military_to_civilian_factory_ratio value = 60 }
+	ai_strategy = { type = ai_wanted_divisions_factor value = 40 }
+	ai_strategy = { type = air_factory_balance value = 30 }
+}
+
+rev_cal_build_up_offensive = {
+	allowed = { original_tag = CAL }
+	enable = {
+		is_ai = yes
+		has_completed_focus = CAL_Build_Up_Plan
+		has_war = yes
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = force_concentration_factor value = 25 }
+	ai_strategy = {
+		type = front_control
+		country_trigger = { has_war_with = FROM }
+		priority = 100
+		ordertype = front
+		execution_type = rush
+	}
+}

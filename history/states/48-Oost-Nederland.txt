@@ -6,7 +6,7 @@ state = {
 	state_category = state_04
 
 	resources = {
-		oil = 22
+		oil = 5
 		steel = 35
 	}
 
@@ -26,7 +26,8 @@ state = {
 			arms_factory = 2
 			synthetic_refinery = 2
 			offices = 2
-			agriculture_district = 2
+			industrial_complex = 1
+			agriculture_district = 3
 			air_base = 2
 			6286 = {
 				air_facility = 1

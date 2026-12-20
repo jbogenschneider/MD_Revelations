@@ -902,66 +902,6 @@ units = {
 
 instant_effect = {
 
-	### Aircraft
-	add_equipment_to_stockpile = {
-		type = kamikaze_drone_1
-		amount = 1000
-	}
-	add_equipment_to_stockpile = {
-	type = AS_Fighter2 #MIG-31
-	amount = 34
-	}
-
-	add_equipment_to_stockpile = {
-	type = AS_Fighter2 #SU-27
-	amount = 42
-	}
-
-	add_equipment_to_stockpile = {
-	type = AS_Fighter2 #SU-35
-	amount = 41
-	}
-
-	add_equipment_to_stockpile = {
-	type = MR_Fighter2 #MiG-29
-	amount = 37
-	}
-
-	add_equipment_to_stockpile = {
-	type = Strike_fighter2 #Su-24
-	amount = 28
-	}
-
-	add_equipment_to_stockpile = {
-	type = Strike_fighter3 #Su-34
-	amount = 27
-	}
-
-	add_equipment_to_stockpile = {
-	type = cas2 #SU-25T
-	amount = 37
-	}
-
-	add_equipment_to_stockpile = {
-	type = strategic_bomber1 #tu95
-	amount = 20
-	}
-
-	add_equipment_to_stockpile = {
-	type = strategic_bomber2 #tu22
-	amount = 23
-	}
-
-	add_equipment_to_stockpile = {
-	type = strategic_bomber3 #tu160
-	amount = 10
-	}
-
-	add_equipment_to_stockpile = {
-	type = naval_plane2 #tu142
-	amount = 10
-	}
-
 	### Helicopters
 
 	add_equipment_to_stockpile = {
@@ -1027,22 +967,22 @@ instant_effect = {
 
 	add_equipment_to_stockpile = {
 		type = MBT_2
-		amount = 50
+		amount = 550
 	}
 
 	add_equipment_to_stockpile = {
 		type = util_vehicle_2 #GAZ-3132
-		amount = 100
+		amount = 1900
 	}
 
 	add_equipment_to_stockpile = {
 		type = util_vehicle_1 #UAZ-469
-		amount = 100
+		amount = 1400
 	}
 
 	add_equipment_to_stockpile = {
 		type = util_vehicle_3 #Tigr
-		amount = 30
+		amount = 230
 	}
 
 	add_equipment_to_stockpile = {
@@ -1052,7 +992,7 @@ instant_effect = {
 
 	add_equipment_to_stockpile = {
 		type = IFV_3 #BMP-2
-		amount = 200
+		amount = 500
 	}
 
 	add_equipment_to_stockpile = {
@@ -1105,7 +1045,7 @@ instant_effect = {
 
 	add_equipment_to_stockpile = {
 		type = IFV_4
-		amount = 10
+		amount = 110
 	}
 
 	add_equipment_to_stockpile = {
@@ -1128,12 +1068,12 @@ instant_effect = {
 
 	add_equipment_to_stockpile = {
 		type = IFV_3 #BMP-2
-		amount = 50
+		amount = 450
 	}
 
 	add_equipment_to_stockpile = {
 		type = APC_2 #MT-LB
-		amount = 50
+		amount = 450
 	}
 
 	add_equipment_to_stockpile = {
@@ -1201,7 +1141,7 @@ instant_effect = {
 
 	add_equipment_to_stockpile = {
 		type = Anti_Air_2 #SA-24 Igla-S
-		amount = 250
+		amount = 650
 	}
 
 	#ATGM
@@ -1219,17 +1159,17 @@ instant_effect = {
 
 	add_equipment_to_stockpile = {
 		type = Anti_tank_2 #AT-13 Metis-M
-		amount = 200
+		amount = 600
 	}
 
 	add_equipment_to_stockpile = {
 		type = Heavy_Anti_tank_1 #AT-5 Konkurs
-		amount = 410
+		amount = 310
 	}
 
 	add_equipment_to_stockpile = {
 		type = Heavy_Anti_tank_2 #AT-14 Kornet
-		amount = 450
+		amount = 350
 	}
 
 	### MLRS ###
@@ -1258,7 +1198,7 @@ instant_effect = {
 
 	add_equipment_to_stockpile = {
 		type = SP_R_arty_2 #Tornado
-		amount = 32
+		amount = 72
 	}
 
 	### Artillery ###
@@ -1294,28 +1234,28 @@ instant_effect = {
 
 	add_equipment_to_stockpile = {
 		type = infantry_weapons2 #1985 AK-74M
-		amount = 10000
+		amount = 24000
 	}
 
 	add_equipment_to_stockpile = {
 		type = infantry_weapons3 #1995
-		amount = 500
+		amount = 10500
 	}
 
 	add_equipment_to_stockpile = {
 		type = infantry_weapons4 #2005
-		amount = 500
+		amount = 10500
 	}
 	#C&C
 
 	add_equipment_to_stockpile = {
 		type = command_control_equipment2 #C3
-		amount = 1300
+		amount = 2300
 	}
 
 	add_equipment_to_stockpile = {
 		type = command_control_equipment3 #C4I
-		amount = 1000
+		amount = 2000
 	}
 
 	add_equipment_to_stockpile = {

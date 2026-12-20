@@ -173,7 +173,10 @@ endtimes_is_russia_surrender_occupier = {
 		tag = EST
 		tag = USA
 		endtimes_is_russia_surrender_nato = yes
-		overlord = { endtimes_is_russia_surrender_nato = yes }
+		AND = {
+			is_subject = yes
+			overlord = { endtimes_is_russia_surrender_nato = yes }
+		}
 	}
 }
 

@@ -125,7 +125,8 @@ endtimes_iran_join_meccapact = {
 	every_country = {
 		limit = {
 			exists = yes
-			OR = { tag = IRQ tag = FSA tag = HEZ }
+			# Leave Iraq's status for the Saudi handover three days after accession.
+			OR = { tag = FSA tag = HEZ }
 			is_subject_of = PER
 		}
 		save_event_target_as = endtimes_iran_released_subject
@@ -231,6 +232,77 @@ endtimes_report_iran_meccapact = {
 		set_global_flag = endtimes_iran_meccapact_news_dispatched
 		log = "[GetDateText]: Iran: broadcasting worldwide MeccaPact accession report endtimes.53."
 		news_event = { id = endtimes.53 }
+		SAU = { country_event = { id = endtimes.83 days = 3 } }
+	}
+}
+
+# Saudi scope. Release the existing subject before changing its overlord.
+endtimes_saudi_take_subject = {
+	if = {
+		limit = { $TARGET$ = { exists = yes NOT = { is_subject_of = SAU } } }
+		$TARGET$ = {
+			if = {
+				limit = { is_subject = yes }
+				overlord = { set_autonomy = { target = $TARGET$ autonomy_state = autonomy_free } }
+			}
+			if = {
+				limit = { is_in_faction = yes NOT = { is_in_faction_with = SAU } }
+				MeccaPact_leave_previous_alliance = yes
+			}
+		}
+		if = { limit = { has_war_with = $TARGET$ } white_peace = $TARGET$ }
+		puppet = { target = $TARGET$ end_wars = no end_civil_wars = no }
+	}
+}
+
+# Saudi scope. The 2026 start gives Damascus to FSA, while SYR can return later.
+endtimes_saudi_regional_alignment = {
+	if = {
+		limit = { FSA = { exists = yes owns_state = 186 } }
+		endtimes_saudi_take_subject = { TARGET = FSA }
+	}
+	else_if = {
+		limit = { country_exists = SYR }
+		endtimes_saudi_take_subject = { TARGET = SYR }
+	}
+	else = { endtimes_saudi_take_subject = { TARGET = FSA } }
+	if = {
+		limit = { IRQ = { exists = yes is_subject_of = PER } }
+		endtimes_saudi_take_subject = { TARGET = IRQ }
+	}
+	JOR = {
+		if = {
+			limit = { exists = yes NOT = { has_government = communism } }
+			# Move the incumbent king to Emerging Autocracy before switching outlook.
+			if = {
+				limit = { has_country_leader = { name = "Abdullah II" ruling_only = yes } }
+				set_country_flag = endtimes_jordan_keep_abdullah
+			}
+			set_country_leader_ideology = Autocracy
+			set_politics = { ruling_party = communism }
+			# Some saves already have a different leader for the Emerging party.
+			if = {
+				limit = {
+					has_country_flag = endtimes_jordan_keep_abdullah
+					NOT = { has_country_leader = { name = "Abdullah II" ruling_only = yes } }
+				}
+				retire_country_leader = yes
+				create_country_leader = {
+					name = "Abdullah II"
+					picture = "Western_Abdullah_II.dds"
+					ideology = Autocracy
+					traits = { western_Western_Autocracy }
+				}
+			}
+			clr_country_flag = endtimes_jordan_keep_abdullah
+			add_to_variable = { party_pop_array^7 = party_pop_array^0 }
+			set_variable = { party_pop_array^0 = 0 }
+			clear_array = ruling_party
+			clear_array = gov_coalition_array
+			add_to_array = { ruling_party = 7 }
+			clr_country_flag = party8_banned
+			startup_politics = yes
+		}
 	}
 }
 

@@ -1917,6 +1917,14 @@ calculate_additional_income_rate = {
 		multiply_variable = { Solomon_weekly_revenue_bonus = 0.04 }
 		add_to_variable = { additional_income_rate = Solomon_weekly_revenue_bonus }
 	}
+	if = {
+		limit = { has_variable = SAU_neural_link_weekly_income }
+		add_to_variable = { additional_income_rate = SAU_neural_link_weekly_income }
+	}
+	if = {
+		limit = { has_variable = CAL_neural_link_weekly_income }
+		add_to_variable = { additional_income_rate = CAL_neural_link_weekly_income }
+	}
 }
 #Updates interest rate, is called on init and on_daily in MD4_money_on_actions.txt
 calculate_interest_rate = {
@@ -4094,7 +4102,7 @@ update_state_variables = {
 	set_variable = { var = office_park_total value = 0 }
 	set_variable = { var = agriculture_district_total value = 0 }
 	set_variable = { var = industrial_complex_total value = 0 }
-	set_variable = { var = biofuel_refineries value = 0 }
+	set_variable = { var = renewable_energy_infra value = 0 }
 	set_variable = { var = nuclear_reactors value = 0 }
 	set_variable = { var = rocket_sites value = 0 }
 	set_variable = { var = military_fac value = 0 }
@@ -4119,6 +4127,8 @@ update_state_variables = {
 	set_temp_variable = { num_missile_silo = 0 }
 	# SHORAD Site
 	set_temp_variable = { num_anti_air_building = 0 }
+	set_temp_variable = { operating_fossil_powerplants = 0 }
+	set_temp_variable = { operating_nuclear_reactors = 0 }
 
 	# Calculate Consumer Goods Factor
 	set_temp_variable = { actual_consumer_goods_percent = modifier@consumer_goods_expected_value }
@@ -4139,13 +4149,15 @@ update_state_variables = {
 			add_to_variable = { PREV.industrial_complex_total = building_level@industrial_complex }
 			add_to_variable = { PREV.military_fac = building_level@arms_factory }
 			add_to_variable = { PREV.dockyard_fac = building_level@dockyard }
-			add_to_variable = { PREV.biofuel_refineries = building_level@synthetic_refinery }
+			add_to_variable = { PREV.renewable_energy_infra = building_level@synthetic_refinery }
 			add_to_variable = { PREV.nuclear_reactors = building_level@nuclear_reactor }
+			add_to_temp_variable = { PREV.operating_nuclear_reactors = non_damaged_building_level@nuclear_reactor }
 			add_to_variable = { PREV.hydroelectric_energy_generation = hydroelectric_energy_production_var }
 			add_to_variable = { PREV.geothermal_energy_generation = geothermal_energy_production_var }
 			add_to_variable = { PREV.max_stored_energy = hydroelectric_energy_storage_var }
 			add_to_variable = { PREV.number_of_battery_parks = number_of_battery_parks_state_var }
 			add_to_variable = { PREV.number_of_fossil_pps = building_level@fossil_powerplant }
+			add_to_temp_variable = { PREV.operating_fossil_powerplants = non_damaged_building_level@fossil_powerplant }
 			add_to_variable = { PREV.fuel_silos = building_level@fuel_silo }
 			add_to_variable = { PREV.nuclear_facility_total = building_level@nuclear_facility }
 			add_to_variable = { PREV.air_facility_total = building_level@air_facility }

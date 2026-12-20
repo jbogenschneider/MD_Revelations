@@ -86,10 +86,10 @@ state = {
 				synthetic_refinery = 8
 				infrastructure = 5
 				industrial_complex = 21
-				arms_factory = 8
-				offices = 22
-				fuel_silo = 2
-				agriculture_district = 6
+				arms_factory = 10
+				offices = 30
+				fuel_silo = 4
+				agriculture_district = 11
 			}
 		}
 		add_dynamic_modifier = { modifier = renewable_capacity_factor_dyn_mod }

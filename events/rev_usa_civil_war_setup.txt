@@ -863,8 +863,8 @@ country_event = {
 
 
 		CAL = {
-			load_oob = "CAL_From_USA"
 			rev_grant_california_split_technology = yes
+			load_oob = "CAL_From_USA"
 			set_variable = { var = civilian_factory_employment_var value = 1 }
 			set_variable = { var = military_factory_employment_var value = 1 }
 			set_variable = { var = naval_factory_employment_var value = 1 }

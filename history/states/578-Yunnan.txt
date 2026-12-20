@@ -7,7 +7,7 @@ state = {
 	resources = {
 		aluminium = 36
 		rubber = 50
-		oil = 45
+		oil = 5
 		chromium = 16
 	}
 

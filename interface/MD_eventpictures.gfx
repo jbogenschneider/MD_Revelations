@@ -9472,6 +9472,10 @@ spriteTypes = {
 		texturefile = "gfx/event_pictures/generic/news/news_press_conference.dds"
 	}
 	spriteType = {
+		name = "GFX_news_the_mark"
+		texturefile = "gfx/event_pictures/generic/news/themark.dds"
+	}
+	spriteType = {
 		name = "GFX_news_rocket_explosion"
 		texturefile = "gfx/event_pictures/generic/news/news_rocket_explosion.dds"
 	}

@@ -710,6 +710,36 @@ news_event = {
 	option = { name = endtimes.26.a }
 }
 
+# Apply the handover once in Saudi scope before broadcasting the result.
+country_event = {
+	id = endtimes.83
+	hidden = yes
+	is_triggered_only = yes
+	trigger = {
+		endtimes_scenario_enabled = yes
+		tag = SAU
+		is_subject = no
+		has_global_flag = endtimes_iran_meccapact_news_dispatched
+		NOT = { has_global_flag = endtimes_saudi_regional_alignment_completed }
+	}
+	immediate = {
+		set_global_flag = endtimes_saudi_regional_alignment_completed
+		endtimes_saudi_regional_alignment = yes
+		news_event = { id = endtimes.84 }
+	}
+}
+
+news_event = {
+	id = endtimes.84
+	title = endtimes.84.t
+	desc = endtimes.84.d
+	picture = GFX_news_generic_soldiers
+	is_triggered_only = yes
+	major = yes
+	trigger = { endtimes_scenario_enabled = yes has_global_flag = endtimes_saudi_regional_alignment_completed }
+	option = { name = endtimes.84.a }
+}
+
 # Worldwide WNN report, sent by China after installing the successor.
 news_event = {
 	id = endtimes.52
@@ -825,7 +855,7 @@ news_event = {
 	id = endtimeseal.7
 	title = endtimeseal.7.t
 	desc = endtimeseal.7.d
-	picture = GFX_crown_throne
+	picture = GFX_news_the_mark
 	is_triggered_only = yes
 	major = yes
 	trigger = {
@@ -874,7 +904,7 @@ news_event = {
 	id = endtimeseal.6
 	title = endtimeseal.6.t
 	desc = endtimeseal.6.d
-	picture = GFX_news_generic_soldiers
+	picture = GFX_news_the_mark
 	is_triggered_only = yes
 	major = yes
 	trigger = {
@@ -937,7 +967,7 @@ news_event = {
 	id = endtimes.46
 	title = endtimes.46.t
 	desc = endtimes.46.d
-	picture = GFX_news_generic_soldiers
+	picture = GFX_news_the_mark
 	is_triggered_only = yes
 	major = yes
 	trigger = { endtimes_scenario_enabled = yes has_global_flag = endtimes_join_or_war_completed }
@@ -2374,4 +2404,28 @@ news_event = {
 	}
 
 	option = { name = endtimeseal.9.a }
+}
+
+# Worldwide WNN report after California installs Chat Skynet.
+news_event = {
+	id = endtimeseal.10
+	title = endtimeseal.10.t
+	desc = endtimeseal.10.d
+	picture = GFX_news_press_conference
+	is_triggered_only = yes
+	major = yes
+
+	option = { name = endtimeseal.10.a }
+}
+
+# Worldwide WNN report on the Cabal's AI in Saudi Arabia.
+news_event = {
+	id = endtimeseal.11
+	title = endtimeseal.11.t
+	desc = endtimeseal.11.d
+	picture = GFX_news_press_conference
+	is_triggered_only = yes
+	major = yes
+
+	option = { name = endtimeseal.11.a }
 }

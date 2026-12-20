@@ -1,6 +1,10 @@
 # Author(s): AngriestBird, Kalkalash, Doolittle, Simone, Roemer99
 technologies = {
 
+	# Extraction bonuses per researched tier.
+	@excavation_standard_gain = 0.075
+	@excavation_oil_rubber_gain = 0.01
+
 	# X cords
 	@reactor_tech = 9
 	@ag_tech = 13
@@ -4820,7 +4824,13 @@ technologies = {
 		}
 	}
 	excavation1 = {
-		local_resources_factor = 0.075
+		local_resources_aluminium_factor = @excavation_standard_gain
+		local_resources_chromium_factor = @excavation_standard_gain
+		local_resources_coal_factor = @excavation_standard_gain
+		local_resources_oil_factor = @excavation_oil_rubber_gain
+		local_resources_rubber_factor = @excavation_oil_rubber_gain
+		local_resources_steel_factor = @excavation_standard_gain
+		local_resources_tungsten_factor = @excavation_standard_gain
 
 		path = {
 			research_cost_coeff = 1
@@ -4977,7 +4987,13 @@ technologies = {
 		}
 	}
 	excavation2 = {
-		local_resources_factor = 0.075
+		local_resources_aluminium_factor = @excavation_standard_gain
+		local_resources_chromium_factor = @excavation_standard_gain
+		local_resources_coal_factor = @excavation_standard_gain
+		local_resources_oil_factor = @excavation_oil_rubber_gain
+		local_resources_rubber_factor = @excavation_oil_rubber_gain
+		local_resources_steel_factor = @excavation_standard_gain
+		local_resources_tungsten_factor = @excavation_standard_gain
 
 		path = {
 			research_cost_coeff = 1
@@ -5085,7 +5101,13 @@ technologies = {
 		}
 	}
 	excavation3 = {
-		local_resources_factor = 0.075
+		local_resources_aluminium_factor = @excavation_standard_gain
+		local_resources_chromium_factor = @excavation_standard_gain
+		local_resources_coal_factor = @excavation_standard_gain
+		local_resources_oil_factor = @excavation_oil_rubber_gain
+		local_resources_rubber_factor = @excavation_oil_rubber_gain
+		local_resources_steel_factor = @excavation_standard_gain
+		local_resources_tungsten_factor = @excavation_standard_gain
 
 		path = {
 			research_cost_coeff = 1
@@ -5215,7 +5237,13 @@ technologies = {
 		}
 	}
 	excavation4 = {
-		local_resources_factor = 0.075
+		local_resources_aluminium_factor = @excavation_standard_gain
+		local_resources_chromium_factor = @excavation_standard_gain
+		local_resources_coal_factor = @excavation_standard_gain
+		local_resources_oil_factor = @excavation_oil_rubber_gain
+		local_resources_rubber_factor = @excavation_oil_rubber_gain
+		local_resources_steel_factor = @excavation_standard_gain
+		local_resources_tungsten_factor = @excavation_standard_gain
 
 		path = {
 			research_cost_coeff = 1
@@ -5317,7 +5345,13 @@ technologies = {
 		}
 	}
 	excavation5 = {
-		local_resources_factor = 0.075
+		local_resources_aluminium_factor = @excavation_standard_gain
+		local_resources_chromium_factor = @excavation_standard_gain
+		local_resources_coal_factor = @excavation_standard_gain
+		local_resources_oil_factor = @excavation_oil_rubber_gain
+		local_resources_rubber_factor = @excavation_oil_rubber_gain
+		local_resources_steel_factor = @excavation_standard_gain
+		local_resources_tungsten_factor = @excavation_standard_gain
 
 		path = {
 			research_cost_coeff = 1
@@ -5447,7 +5481,13 @@ technologies = {
 		}
 	}
 	excavation6 = {
-		local_resources_factor = 0.075
+		local_resources_aluminium_factor = @excavation_standard_gain
+		local_resources_chromium_factor = @excavation_standard_gain
+		local_resources_coal_factor = @excavation_standard_gain
+		local_resources_oil_factor = @excavation_oil_rubber_gain
+		local_resources_rubber_factor = @excavation_oil_rubber_gain
+		local_resources_steel_factor = @excavation_standard_gain
+		local_resources_tungsten_factor = @excavation_standard_gain
 
 		path = {
 			research_cost_coeff = 1
@@ -5573,7 +5613,13 @@ technologies = {
 		}
 	}
 	excavation7 = {
-		local_resources_factor = 0.075
+		local_resources_aluminium_factor = @excavation_standard_gain
+		local_resources_chromium_factor = @excavation_standard_gain
+		local_resources_coal_factor = @excavation_standard_gain
+		local_resources_oil_factor = @excavation_oil_rubber_gain
+		local_resources_rubber_factor = @excavation_oil_rubber_gain
+		local_resources_steel_factor = @excavation_standard_gain
+		local_resources_tungsten_factor = @excavation_standard_gain
 
 		path = {
 			research_cost_coeff = 1
@@ -5677,7 +5723,13 @@ technologies = {
 		}
 	}
 	excavation8 = {
-		local_resources_factor = 0.075
+		local_resources_aluminium_factor = @excavation_standard_gain
+		local_resources_chromium_factor = @excavation_standard_gain
+		local_resources_coal_factor = @excavation_standard_gain
+		local_resources_oil_factor = @excavation_oil_rubber_gain
+		local_resources_rubber_factor = @excavation_oil_rubber_gain
+		local_resources_steel_factor = @excavation_standard_gain
+		local_resources_tungsten_factor = @excavation_standard_gain
 
 		path = {
 			research_cost_coeff = 1
@@ -5770,7 +5822,13 @@ technologies = {
 		}
 	}
 	excavation9 = {
-		local_resources_factor = 0.075
+		local_resources_aluminium_factor = @excavation_standard_gain
+		local_resources_chromium_factor = @excavation_standard_gain
+		local_resources_coal_factor = @excavation_standard_gain
+		local_resources_oil_factor = @excavation_oil_rubber_gain
+		local_resources_rubber_factor = @excavation_oil_rubber_gain
+		local_resources_steel_factor = @excavation_standard_gain
+		local_resources_tungsten_factor = @excavation_standard_gain
 
 		path = {
 			research_cost_coeff = 1

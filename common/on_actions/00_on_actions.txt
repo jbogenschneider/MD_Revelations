@@ -2933,13 +2933,11 @@ on_actions = {
 				calculate_tax_rate = yes
 				calculate_influence_percentage = yes #set alignment drifts from influence
 				startup_politics = yes
+				random_renewable_variable_calculation = yes
+				setup_starting_reactor_stockpile = yes
 				update_state_variables = yes
 				ingame_update_setup = yes 	#money system
 				productivity_growth_effect = yes
-				random_renewable_variable_calculation = yes
-				setup_starting_reactor_stockpile = yes
-				setup_starting_fossil_powerplants = yes
-				ingame_update_setup = yes
 				setup_init_factions = yes 	#Initializes the Faction System
 				set_law_vars = yes 	#vars for change laws secondary effects
 				update_neighbors_effects = yes # Updates Neighbor Effects
@@ -3361,6 +3359,17 @@ on_actions = {
 				# Starting MIO Sizes
 				every_country = {
 					calculate_starting_mio_size = yes
+				}
+			}
+
+			# Size generating capacity after the rest of the starting economy is in place.
+			every_country = {
+				update_state_variables = yes
+				setup_starting_powerplants = yes
+				ingame_update_setup = yes
+				if = {
+					limit = { is_debug = yes is_ai = no }
+					log = "[GetDateText]: [THIS.GetName]: Starting grid: [?renewable_energy_infra] renewable buildings, [?nuclear_reactors] reactors, [?number_of_fossil_pps] thermal plants, [?renewable_energy_display_var] GW renewable, [?nuclear_energy_generation] GW nuclear, [?fossil_pp_energy_generation] GW thermal, [?energy_sum] GW total, [?energy_consumption] GW demand."
 				}
 			}
 

@@ -15,6 +15,27 @@ rev_ukr_keep_important_provinces = {
 	}
 }
 
+# Hold the Russian front until the eastern counteroffensive window opens.
+rev_ukr_hold_russian_front = {
+	allowed = { tag = UKR }
+	enable = {
+		is_ai = yes
+		has_war_with = SOV
+		NOT = { date > 2027.2.1 }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = SOV
+		priority = 260
+		ordertype = front
+		execution_type = careful
+		execute_order = no
+		manual_attack = no
+	}
+}
+
 rev_ukr_retake_key_eastern_targets_rush = {
 	allowed = { tag = UKR }
 

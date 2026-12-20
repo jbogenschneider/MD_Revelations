@@ -14,15 +14,51 @@ endtimes_restore_usa_at_christmas = {
 	set_country_flag = rev_solomon_currency_adopted
 
 	# Re-release the western bloc using its established cores, including those
-	# retained from the earlier resistance split. Only USA-owned land changes hands.
-	if = { limit = { NOT = { country_exists = CAL } } release = CAL }
+	# retained from the earlier resistance split.
+	if = {
+		limit = { NOT = { country_exists = CAL } }
+		release = CAL
+		if = {
+			limit = { country_exists = CAL }
+			CAL = {
+				inherit_technology = USA
+				rev_cal_start_laboratories = yes
+			}
+		}
+	}
 	every_state = {
-		limit = { is_owned_by = USA is_core_of = CAL }
+		limit = {
+			is_owned_by = USA
+			is_core_of = CAL
+			NOT = { state = 808 }
+			NOT = { state = 788 }
+			NOT = { state = 787 }
+		}
 		transfer_state_to = CAL
 	}
+
+	# The free release can also grant these old California cores.
+	808 = { if = { limit = { is_owned_by = CAL } transfer_state_to = USA } } # Idaho
+	788 = { if = { limit = { is_owned_by = CAL } transfer_state_to = USA } } # Montana
+	787 = { if = { limit = { is_owned_by = CAL } transfer_state_to = USA } } # North Dakota
+
+	if = {
+		limit = { country_exists = CAL }
+		every_state = {
+			limit = {
+				is_core_of = ASK
+				OR = { is_owned_by = USA is_owned_by = ASK }
+			}
+			transfer_state_to = CAL
+		}
+	}
+
 	CAL = {
 		if = {
 			limit = { exists = yes }
+			load_oob = "CAL_From_USA"
+			add_equipment_to_stockpile = { type = convoy_1 amount = 50 }
+			add_equipment_to_stockpile = { type = train_equipment_1 amount = 30 }
 			if = {
 				limit = { is_subject = yes }
 				overlord = { set_autonomy = { target = CAL autonomy_state = autonomy_free } }
@@ -72,6 +108,8 @@ endtimes_restore_usa_at_christmas = {
 					}
 				}
 			}
+			remove_ideas = { christian labour_unions draft_army drafted_women }
+			add_ideas = { pluralist industrial_conglomerates volunteer_army volunteer_women }
 			add_ideas = Solomon_one_world_currency
 			add_ideas = endtimes_cabal
 			add_ideas = endtimes_mark

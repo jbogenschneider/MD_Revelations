@@ -678,9 +678,9 @@ capital = 46
 	set_variable = { var = population_tax_rate value = 37 }
 	set_variable = { var = int_investments value = 398 }
 	every_controlled_state = {
-		set_variable = { productivity_state_var = 1048 }
+		set_variable = { productivity_state_var = 1118 }
 	}
-	set_variable = { overall_productivity = 1048 }
+	set_variable = { overall_productivity = 1118 }
 
 	set_variable = { enrichment_facilities = 1 }
 	add_to_array = { global.enrichment_countries = THIS.id }

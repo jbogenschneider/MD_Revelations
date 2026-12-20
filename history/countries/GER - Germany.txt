@@ -110,8 +110,8 @@ capital = 45
 		intervention_limited_interventionism
 		#Officer Training
 		officer_international_education
-		#nuclear tech
-		nuclear_energy
+		# Nuclear policy
+		non_nuclear_power
 
 		#Other
 		christian

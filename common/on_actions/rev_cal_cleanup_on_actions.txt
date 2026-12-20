@@ -2,6 +2,23 @@ on_actions = {
 	on_daily = {
 		effect = {
 			CAL = {
+				# Repair excess slots from older splits only once.
+				if = {
+					limit = {
+						exists = yes
+						NOT = { has_country_flag = rev_cal_laboratories_initialized }
+						check_variable = { research_slots_from_gdp > 0 }
+						check_variable = { research_slots_from_gdp_c > 0 }
+					}
+					set_temp_variable = { rev_cal_recorded_slots = research_slots_from_gdp }
+					add_to_temp_variable = { rev_cal_recorded_slots = research_slots_from_gdp_c }
+					if = {
+						limit = { check_variable = { amount_research_slots > rev_cal_recorded_slots } }
+						rev_cal_sync_laboratories = yes
+						update_education_rate = yes
+					}
+					set_country_flag = rev_cal_laboratories_initialized
+				}
 				if = {
 					limit = {
 						OR = {

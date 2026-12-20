@@ -5,7 +5,7 @@ state = {
 	state_category = state_14
 
 	resources = {
-		oil = 30
+		oil = 10
 	}
 
 	history = {

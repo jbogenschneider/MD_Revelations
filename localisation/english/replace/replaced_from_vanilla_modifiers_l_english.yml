@@ -481,6 +481,7 @@
  MODIFIER_LOCAL_RESOURCES: "£resources_texticon  Local Resources"
  MODIFIER_LOCAL_RESOURCES_FACTOR: "£resources_texticon  Resource Gain Efficiency"
  MODIFIER_LOCAL_RESOURCES_FACTOR_DESC: "Modifies the amount of resources gained"
+ local_resources_oil_factor: "Fossil Fuels Gain Efficiency"
  MODIFIER_LOCAL_MANPOWER: "£manpower_texticon  Local Manpower"
  MODIFIER_LOCAL_SUPPLIES: "£supply_texticon  Local Supplies"
  MODIFIER_LOCAL_INTEL_TO_ENEMIES: "£operatives_build_intel_network_texticon  Intel to Enemies"

@@ -1,0 +1,5 @@
+CAL_netwatch_bermuda = {
+	enable = { always = yes }
+	icon = GFX_idea_sov_oligarch
+	local_manpower = -0.20
+}
