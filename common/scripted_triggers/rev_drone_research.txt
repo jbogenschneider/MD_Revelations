@@ -1,0 +1,11 @@
+rev_prioritizes_drone_research = {
+	OR = {
+		tag = SOV
+		tag = USA
+		tag = GER
+		tag = JAP
+		tag = UKR
+		tag = ENG
+		tag = POL
+	}
+}

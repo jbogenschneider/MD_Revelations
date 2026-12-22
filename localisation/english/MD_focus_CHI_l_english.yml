@@ -64,8 +64,10 @@
  CHI_expand_civil_nuclear_power_idea: "$CHI_Expand_Civil_Nuclear_Power$"
  CHI_expand_civil_nuclear_power_idea_desc: "$CHI_Expand_Civil_Nuclear_Power_desc$"
 
- CHI_War_Goal_North_Korea: "War Goal North Korea"
- CHI_War_Goal_North_Korea_desc: "Supporting North Korea in its current state is illogical. Its people would live better under our wise governance. Let us overrun it while its guns are still pointed south."
+ CHI_Infiltrate_Philippines: "Infiltrate the Philippines"
+ CHI_Infiltrate_Philippines_desc: "Our allies and agents on Luzon are ready to act. With their help, we can land enough special forces to seize Manila and occupy the entire archipelago."
+ CHI_War_Goal_North_Korea: "Make North Korea a State of China"
+ CHI_War_Goal_North_Korea_desc: "North Koreans are starving. They are in no position to refuse our merciful takeover."
  CHI_War_Goal_Mongolia: "War Goal Mongolia"
  CHI_War_Goal_Mongolia_desc: "Supporting Mongolia's current government is illogical. Its people would live better under our wise governance. Let us bring Mongolia under our control and secure the northern frontier."
  CHI_War_Goal_Laos: "War Goal Laos"

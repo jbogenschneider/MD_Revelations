@@ -130,22 +130,28 @@ types = {
 		success_levels = {
 			failure = {
 				victim_effects = {
-					var:target_state = {
-						meta_effect = {
-							text = {
-								damage_building = {
-									type = air_base
-									damage = [DAM]
+					if = {
+						limit = { rev_raid_target_is_current = yes }
+						log = "REV_RAID_BEGIN special_reconassiance failure victim_effects state=[?target_state]"
+						var:target_state = {
+							meta_effect = {
+								text = {
+									damage_building = {
+										type = air_base
+										damage = [DAM]
+									}
+									damage_building = {
+										type = naval_base
+										damage = [DAM]
+									}
 								}
-								damage_building = {
-									type = naval_base
-									damage = [DAM]
-								}
+								DAM = "[?building_damage_by_missile]"
 							}
-							DAM = "[?building_damage_by_missile]"
 						}
-					}
 
+						log = "REV_RAID_END special_reconassiance failure victim_effects"
+					}
+					else = { log = "REV_RAID_SKIPPED special_reconassiance failure victim_effects invalid participant or target" }
 				}
 				actor_effects = {
 					raid_damage_units = {
@@ -184,21 +190,27 @@ types = {
 			}
 			success = {
 				victim_effects = {
-					var:target_state = {
-						meta_effect = {
-							text = {
-								damage_building = {
-									type = air_base
-									damage = [DAM]
+					if = {
+						limit = { rev_raid_target_is_current = yes }
+						log = "REV_RAID_BEGIN special_reconassiance success victim_effects state=[?target_state]"
+						var:target_state = {
+							meta_effect = {
+								text = {
+									damage_building = {
+										type = air_base
+										damage = [DAM]
+									}
+									damage_building = {
+										type = naval_base
+										damage = [DAM]
+									}
 								}
-								damage_building = {
-									type = naval_base
-									damage = [DAM]
-								}
+								DAM = "[?building_damage_by_missile]"
 							}
-							DAM = "[?building_damage_by_missile]"
 						}
+						log = "REV_RAID_END special_reconassiance success victim_effects"
 					}
+					else = { log = "REV_RAID_SKIPPED special_reconassiance success victim_effects invalid participant or target" }
 				}
 				actor_effects = {
 					raid_damage_units = {
@@ -228,24 +240,30 @@ types = {
 			}
 			critical_success = {
 				victim_effects = {
-					var:target_state = {
-						meta_effect = {
-							text = {
-								damage_building = {
-									type = air_base
-									damage = [DAM]
+					if = {
+						limit = { rev_raid_target_is_current = yes }
+						log = "REV_RAID_BEGIN special_reconassiance critical_success victim_effects state=[?target_state]"
+						var:target_state = {
+							meta_effect = {
+								text = {
+									damage_building = {
+										type = air_base
+										damage = [DAM]
+									}
+									damage_building = {
+										type = naval_base
+										damage = [DAM]
+									}
 								}
-								damage_building = {
-									type = naval_base
-									damage = [DAM]
-								}
+								DAM = "[?building_damage_by_missile]"
 							}
-							DAM = "[?building_damage_by_missile]"
 						}
-					}
-					var:victim_country = {
+						var:victim_country = {
 
+						}
+						log = "REV_RAID_END special_reconassiance critical_success victim_effects"
 					}
+					else = { log = "REV_RAID_SKIPPED special_reconassiance critical_success victim_effects invalid participant or target" }
 				}
 				actor_effects = {
 					raid_damage_units = {
@@ -578,27 +596,41 @@ types = {
 			}
 			limited_success = {
 				victim_effects = {
-					var:target_state = {
-						set_temp_variable = { num_supply_node = THIS.building_level@supply_node }
+					if = {
+						limit = { rev_raid_target_is_current = yes }
+						log = "REV_RAID_BEGIN direct_action_raid_supply limited_success victim_effects state=[?target_state]"
+						var:target_state = {
+							set_temp_variable = { num_supply_node = 0 }
+							if = {
+								limit = { supply_node > 0 }
+								set_temp_variable = { num_supply_node = THIS.building_level@supply_node }
+							}
+								for_loop_effect = {
+									end = num_supply_node
+									value = temp_hold
+									damage_building = {
+									type = supply_node
+									damage = 0.25
+								}
+							}
+							set_temp_variable = { num_rail_way = 0 }
+							if = {
+								limit = { rail_way > 0 }
+								set_temp_variable = { num_rail_way = THIS.building_level@rail_way }
+							}
 							for_loop_effect = {
-								end = num_supply_node
+								end = num_rail_way
 								value = temp_hold
 								damage_building = {
-								type = supply_node
-								damage = 0.25
+									type = rail_way
+									damage = 0.25
+								}
 							}
 						}
-						set_temp_variable = { num_rail_way = THIS.building_level@rail_way }
-						for_loop_effect = {
-							end = num_rail_way
-							value = temp_hold
-							damage_building = {
-								type = rail_way
-								damage = 0.25
-							}
-						}
+						send_raid_event_to_victim = yes
+						log = "REV_RAID_END direct_action_raid_supply limited_success victim_effects"
 					}
-					send_raid_event_to_victim = yes
+					else = { log = "REV_RAID_SKIPPED direct_action_raid_supply limited_success victim_effects invalid participant or target" }
 				}
 				actor_effects = {
 					# Damage to unit
@@ -624,9 +656,15 @@ types = {
 			}
 			success = {
 				victim_effects = {
-					var:target_state = {
+					if = {
+						limit = { rev_raid_target_is_current = yes }
+						log = "REV_RAID_BEGIN direct_action_raid_supply success victim_effects state=[?target_state]"
 						var:target_state = {
-							set_temp_variable = { num_supply_node = THIS.building_level@supply_node }
+							set_temp_variable = { num_supply_node = 0 }
+							if = {
+								limit = { supply_node > 0 }
+								set_temp_variable = { num_supply_node = THIS.building_level@supply_node }
+							}
 							for_loop_effect = {
 								end = num_supply_node
 								value = temp_hold
@@ -635,7 +673,11 @@ types = {
 									damage = 0.5 # levels of damage
 								}
 							}
-							set_temp_variable = { num_rail_way = THIS.building_level@rail_way }
+							set_temp_variable = { num_rail_way = 0 }
+							if = {
+								limit = { rail_way > 0 }
+								set_temp_variable = { num_rail_way = THIS.building_level@rail_way }
+							}
 							for_loop_effect = {
 								end = num_rail_way
 								value = temp_hold
@@ -646,7 +688,9 @@ types = {
 							}
 						}
 						send_raid_event_to_victim = yes
+						log = "REV_RAID_END direct_action_raid_supply success victim_effects"
 					}
+					else = { log = "REV_RAID_SKIPPED direct_action_raid_supply success victim_effects invalid participant or target" }
 				}
 				actor_effects = {
 					raid_damage_units = {
@@ -678,27 +722,41 @@ types = {
 			}
 			critical_success = {
 				victim_effects = {
-					var:target_state = {
-						set_temp_variable = { num_supply_node = THIS.building_level@supply_node }
-						for_loop_effect = {
-							end = num_supply_node
-							value = temp_hold
-							damage_building = {
-								type = supply_node
-								damage = 1.00 # levels of damage
+					if = {
+						limit = { rev_raid_target_is_current = yes }
+						log = "REV_RAID_BEGIN direct_action_raid_supply critical_success victim_effects state=[?target_state]"
+						var:target_state = {
+							set_temp_variable = { num_supply_node = 0 }
+							if = {
+								limit = { supply_node > 0 }
+								set_temp_variable = { num_supply_node = THIS.building_level@supply_node }
 							}
-						}
-						set_temp_variable = { num_rail_way = THIS.building_level@rail_way }
-						for_loop_effect = {
-							end = num_rail_way
-							value = temp_hold
-							damage_building = {
-								type = rail_way
-								damage = 1.0 # levels of damage
+							for_loop_effect = {
+								end = num_supply_node
+								value = temp_hold
+								damage_building = {
+									type = supply_node
+									damage = 1.00 # levels of damage
+								}
 							}
+							set_temp_variable = { num_rail_way = 0 }
+							if = {
+								limit = { rail_way > 0 }
+								set_temp_variable = { num_rail_way = THIS.building_level@rail_way }
+							}
+							for_loop_effect = {
+								end = num_rail_way
+								value = temp_hold
+								damage_building = {
+									type = rail_way
+									damage = 1.0 # levels of damage
+								}
+							}
+							send_raid_event_to_victim = yes
 						}
-						send_raid_event_to_victim = yes
+						log = "REV_RAID_END direct_action_raid_supply critical_success victim_effects"
 					}
+					else = { log = "REV_RAID_SKIPPED direct_action_raid_supply critical_success victim_effects invalid participant or target" }
 				}
 				actor_effects = {
 					raid_damage_units = {
@@ -1016,18 +1074,28 @@ types = {
 			}
 			limited_success = {
 				victim_effects = {
-					var:target_state = {
-						set_temp_variable = { num_air_base = THIS.building_level@air_base }
-						for_loop_effect = {
-							end = num_air_base
-							value = temp_hold
-							damage_building = {
-								type = air_base
-								damage = 0.25 # levels of damage
+					if = {
+						limit = { rev_raid_target_is_current = yes }
+						log = "REV_RAID_BEGIN direct_action_raid_air limited_success victim_effects state=[?target_state]"
+						var:target_state = {
+							set_temp_variable = { num_air_base = 0 }
+							if = {
+								limit = { air_base > 0 }
+								set_temp_variable = { num_air_base = THIS.building_level@air_base }
+							}
+							for_loop_effect = {
+								end = num_air_base
+								value = temp_hold
+								damage_building = {
+									type = air_base
+									damage = 0.25 # levels of damage
+								}
 							}
 						}
+						send_raid_event_to_victim = yes
+						log = "REV_RAID_END direct_action_raid_air limited_success victim_effects"
 					}
-					send_raid_event_to_victim = yes
+					else = { log = "REV_RAID_SKIPPED direct_action_raid_air limited_success victim_effects invalid participant or target" }
 				}
 				actor_effects = {
 					raid_damage_units = {
@@ -1051,18 +1119,28 @@ types = {
 			}
 			success = {
 				victim_effects = {
-					var:target_state = {
-						set_temp_variable = { num_air_base = THIS.building_level@air_base }
-						for_loop_effect = {
-							end = num_air_base
-							value = temp_hold
-							damage_building = {
-								type = air_base
-								damage = 0.5 # levels of damage
+					if = {
+						limit = { rev_raid_target_is_current = yes }
+						log = "REV_RAID_BEGIN direct_action_raid_air success victim_effects state=[?target_state]"
+						var:target_state = {
+							set_temp_variable = { num_air_base = 0 }
+							if = {
+								limit = { air_base > 0 }
+								set_temp_variable = { num_air_base = THIS.building_level@air_base }
+							}
+							for_loop_effect = {
+								end = num_air_base
+								value = temp_hold
+								damage_building = {
+									type = air_base
+									damage = 0.5 # levels of damage
+								}
 							}
 						}
+						send_raid_event_to_victim = yes
+						log = "REV_RAID_END direct_action_raid_air success victim_effects"
 					}
-					send_raid_event_to_victim = yes
+					else = { log = "REV_RAID_SKIPPED direct_action_raid_air success victim_effects invalid participant or target" }
 				}
 				actor_effects = {
 					raid_damage_units = {
@@ -1094,18 +1172,28 @@ types = {
 			}
 			critical_success = {
 				victim_effects = {
-					var:target_state = {
-						set_temp_variable = { num_air_base = THIS.building_level@air_base }
-						for_loop_effect = {
-							end = num_air_base
-							value = temp_hold
-							damage_building = {
-								type = air_base
-								damage = 1.00 # levels of damage
+					if = {
+						limit = { rev_raid_target_is_current = yes }
+						log = "REV_RAID_BEGIN direct_action_raid_air critical_success victim_effects state=[?target_state]"
+						var:target_state = {
+							set_temp_variable = { num_air_base = 0 }
+							if = {
+								limit = { air_base > 0 }
+								set_temp_variable = { num_air_base = THIS.building_level@air_base }
+							}
+							for_loop_effect = {
+								end = num_air_base
+								value = temp_hold
+								damage_building = {
+									type = air_base
+									damage = 1.00 # levels of damage
+								}
 							}
 						}
+						send_raid_event_to_victim = yes
+						log = "REV_RAID_END direct_action_raid_air critical_success victim_effects"
 					}
-					send_raid_event_to_victim = yes
+					else = { log = "REV_RAID_SKIPPED direct_action_raid_air critical_success victim_effects invalid participant or target" }
 				}
 				actor_effects = {
 					raid_damage_units = {
@@ -1392,17 +1480,23 @@ types = {
 		success_levels = {
 			failure = {
 				victim_effects = {
-					var:target_state = {
-						meta_effect = {
-							text = {
-								damage_building = {
-									type = naval_base
-									damage = [DAM]
+					if = {
+						limit = { rev_raid_target_is_current = yes }
+						log = "REV_RAID_BEGIN direct_action_raid_naval failure victim_effects state=[?target_state]"
+						var:target_state = {
+							meta_effect = {
+								text = {
+									damage_building = {
+										type = naval_base
+										damage = [DAM]
+									}
 								}
+								DAM = "[?building_damage_by_missile]"
 							}
-							DAM = "[?building_damage_by_missile]"
 						}
+						log = "REV_RAID_END direct_action_raid_naval failure victim_effects"
 					}
+					else = { log = "REV_RAID_SKIPPED direct_action_raid_naval failure victim_effects invalid participant or target" }
 				}
 				actor_effects = {
 					raid_damage_units = {
@@ -1429,18 +1523,28 @@ types = {
 			}
 			limited_success = {
 				victim_effects = {
-					var:target_state = {
-						set_temp_variable = { num_naval_base = THIS.building_level@naval_base }
-						for_loop_effect = {
-							end = num_naval_base
-							value = temp_hold
-							damage_building = {
-								type = naval_base
-								damage = 0.25
+					if = {
+						limit = { rev_raid_target_is_current = yes }
+						log = "REV_RAID_BEGIN direct_action_raid_naval limited_success victim_effects state=[?target_state]"
+						var:target_state = {
+							set_temp_variable = { num_naval_base = 0 }
+							if = {
+								limit = { naval_base > 0 }
+								set_temp_variable = { num_naval_base = THIS.building_level@naval_base }
+							}
+							for_loop_effect = {
+								end = num_naval_base
+								value = temp_hold
+								damage_building = {
+									type = naval_base
+									damage = 0.25
+								}
 							}
 						}
+						send_raid_event_to_victim = yes
+						log = "REV_RAID_END direct_action_raid_naval limited_success victim_effects"
 					}
-					send_raid_event_to_victim = yes
+					else = { log = "REV_RAID_SKIPPED direct_action_raid_naval limited_success victim_effects invalid participant or target" }
 				}
 				actor_effects = {
 					raid_damage_units = {
@@ -1464,18 +1568,28 @@ types = {
 			}
 			success = {
 				victim_effects = {
-					var:target_state = {
-						set_temp_variable = { num_naval_base = THIS.building_level@naval_base }
-						for_loop_effect = {
-							end = num_naval_base
-							value = temp_hold
-							damage_building = {
-								type = naval_base
-								damage = 0.5
+					if = {
+						limit = { rev_raid_target_is_current = yes }
+						log = "REV_RAID_BEGIN direct_action_raid_naval success victim_effects state=[?target_state]"
+						var:target_state = {
+							set_temp_variable = { num_naval_base = 0 }
+							if = {
+								limit = { naval_base > 0 }
+								set_temp_variable = { num_naval_base = THIS.building_level@naval_base }
+							}
+							for_loop_effect = {
+								end = num_naval_base
+								value = temp_hold
+								damage_building = {
+									type = naval_base
+									damage = 0.5
+								}
 							}
 						}
+						send_raid_event_to_victim = yes
+						log = "REV_RAID_END direct_action_raid_naval success victim_effects"
 					}
-					send_raid_event_to_victim = yes
+					else = { log = "REV_RAID_SKIPPED direct_action_raid_naval success victim_effects invalid participant or target" }
 				}
 				actor_effects = {
 					raid_damage_units = {
@@ -1507,18 +1621,28 @@ types = {
 			}
 			critical_success = {
 				victim_effects = {
-					var:target_state = {
-						set_temp_variable = { num_naval_base = THIS.building_level@naval_base }
-						for_loop_effect = {
-							end = num_naval_base
-							value = temp_hold
-							damage_building = {
-								type = naval_base
-								damage = 1.00 # levels of damage
+					if = {
+						limit = { rev_raid_target_is_current = yes }
+						log = "REV_RAID_BEGIN direct_action_raid_naval critical_success victim_effects state=[?target_state]"
+						var:target_state = {
+							set_temp_variable = { num_naval_base = 0 }
+							if = {
+								limit = { naval_base > 0 }
+								set_temp_variable = { num_naval_base = THIS.building_level@naval_base }
+							}
+							for_loop_effect = {
+								end = num_naval_base
+								value = temp_hold
+								damage_building = {
+									type = naval_base
+									damage = 1.00 # levels of damage
+								}
 							}
 						}
+						send_raid_event_to_victim = yes
+						log = "REV_RAID_END direct_action_raid_naval critical_success victim_effects"
 					}
-					send_raid_event_to_victim = yes
+					else = { log = "REV_RAID_SKIPPED direct_action_raid_naval critical_success victim_effects invalid participant or target" }
 				}
 				actor_effects = {
 					raid_damage_units = {
@@ -1833,13 +1957,19 @@ types = {
 			}
 			limited_success = {
 				victim_effects = {
-					send_raid_event_to_victim = yes
-					var:target_state = {
-						damage_building = {
-							tags = { facility }
-							damage = 0.5
+					if = {
+						limit = { rev_raid_target_is_current = yes var:target_state = { rev_raid_has_facility = yes } }
+						log = "REV_RAID_BEGIN scientist_kill_mission limited_success victim_effects state=[?target_state]"
+						send_raid_event_to_victim = yes
+						var:target_state = {
+							damage_building = {
+								tags = { facility }
+								damage = 0.5
+							}
 						}
+						log = "REV_RAID_END scientist_kill_mission limited_success victim_effects"
 					}
+					else = { log = "REV_RAID_SKIPPED scientist_kill_mission limited_success victim_effects invalid participant or target" }
 				}
 				actor_effects = {
 					raid_damage_units = {
@@ -1863,20 +1993,26 @@ types = {
 			}
 			success = {
 				victim_effects = {
-					send_raid_event_to_victim = yes
+					if = {
+						limit = { rev_raid_target_is_current = yes var:target_state = { rev_raid_has_facility = yes } }
+						log = "REV_RAID_BEGIN scientist_kill_mission success victim_effects state=[?target_state]"
+						send_raid_event_to_victim = yes
 
-					var:target_state = {
-						damage_building = {
-							tags = facility
-							damage = 1
-							province = var:ROOT.target_province
+						var:target_state = {
+							damage_building = {
+								tags = facility
+								damage = 1
+								province = var:ROOT.target_province
+							}
 						}
-					}
-					var:victim_country = {
-						random_active_scientist = {
-							injure_scientist_for_days = 90
+						var:victim_country = {
+							random_active_scientist = {
+								injure_scientist_for_days = 90
+							}
 						}
+						log = "REV_RAID_END scientist_kill_mission success victim_effects"
 					}
+					else = { log = "REV_RAID_SKIPPED scientist_kill_mission success victim_effects invalid participant or target" }
 				}
 				actor_effects = {
 					# Damage to unit
@@ -1913,20 +2049,26 @@ types = {
 			}
 			critical_success = {
 				victim_effects = {
-					send_raid_event_to_victim = yes
+					if = {
+						limit = { rev_raid_target_is_current = yes var:target_state = { rev_raid_has_facility = yes } }
+						log = "REV_RAID_BEGIN scientist_kill_mission critical_success victim_effects state=[?target_state]"
+						send_raid_event_to_victim = yes
 
-					var:target_state = {
-						damage_building = {
-							tags = facility
-							damage = 1
-							province = var:ROOT.target_province
+						var:target_state = {
+							damage_building = {
+								tags = facility
+								damage = 1
+								province = var:ROOT.target_province
+							}
 						}
-					}
-					var:victim_country = {
-						random_active_scientist = {
-							injure_scientist_for_days = 180
+						var:victim_country = {
+							random_active_scientist = {
+								injure_scientist_for_days = 180
+							}
 						}
+						log = "REV_RAID_END scientist_kill_mission critical_success victim_effects"
 					}
+					else = { log = "REV_RAID_SKIPPED scientist_kill_mission critical_success victim_effects invalid participant or target" }
 				}
 				actor_effects = {
 					raid_damage_units = {
@@ -2464,66 +2606,72 @@ types = {
 		success_levels = {
 			failure = {
 				victim_effects = {
-					var:target_state = {
-						meta_effect = {
-							text = {
-								damage_building = {
-									type = air_base
-									damage = [DAM]
+					if = {
+						limit = { rev_raid_target_is_current = yes }
+						log = "REV_RAID_BEGIN raid_baath failure victim_effects state=[?target_state]"
+						var:target_state = {
+							meta_effect = {
+								text = {
+									damage_building = {
+										type = air_base
+										damage = [DAM]
+									}
+									damage_building = {
+										type = naval_base
+										damage = [DAM]
+									}
 								}
-								damage_building = {
-									type = naval_base
-									damage = [DAM]
+								DAM = "[?building_damage_by_missile]"
+							}
+							if = {
+								limit = {
+									has_state_flag = IRQ_saddam_here
+								}
+								clr_state_flag = IRQ_saddam_here
+								USA = {
+									country_event = {
+										id = iraqi_MNF.10
+									}
 								}
 							}
-							DAM = "[?building_damage_by_missile]"
+							if = {
+								limit = {
+									has_state_flag = IRQ_qusay_here
+								}
+								clr_state_flag = IRQ_qusay_here
+								USA = {
+									country_event = {
+										id = iraqi_MNF.11
+									}
+								}
+							}
+							if = {
+								limit = {
+									has_state_flag = IRQ_uday_here
+								}
+								clr_state_flag = IRQ_uday_here
+								USA = {
+									country_event = {
+										id = iraqi_MNF.12
+									}
+								}
+							}
+							if = {
+								limit = {
+									has_state_flag = IRQ_abid_here
+								}
+								clr_state_flag = IRQ_abid_here
+								USA = {
+									country_event = {
+										id = iraqi_MNF.13
+									}
+								}
+							}
 						}
-						if = {
-							limit = {
-								has_state_flag = IRQ_saddam_here
-							}
-							clr_state_flag = IRQ_saddam_here
-							USA = {
-								country_event = {
-									id = iraqi_MNF.10
-								}
-							}
-						}
-						if = {
-							limit = {
-								has_state_flag = IRQ_qusay_here
-							}
-							clr_state_flag = IRQ_qusay_here
-							USA = {
-								country_event = {
-									id = iraqi_MNF.11
-								}
-							}
-						}
-						if = {
-							limit = {
-								has_state_flag = IRQ_uday_here
-							}
-							clr_state_flag = IRQ_uday_here
-							USA = {
-								country_event = {
-									id = iraqi_MNF.12
-								}
-							}
-						}
-						if = {
-							limit = {
-								has_state_flag = IRQ_abid_here
-							}
-							clr_state_flag = IRQ_abid_here
-							USA = {
-								country_event = {
-									id = iraqi_MNF.13
-								}
-							}
-						}
-					}
 
+						log = "REV_RAID_END raid_baath failure victim_effects"
+					}
+					else = { log = "REV_RAID_SKIPPED raid_baath failure victim_effects invalid participant or target" }
 				}
 				actor_effects = {
 					raid_damage_units = {
@@ -2562,65 +2710,71 @@ types = {
 			}
 			success = {
 				victim_effects = {
-					var:target_state = {
-						meta_effect = {
-							text = {
-								damage_building = {
-									type = air_base
-									damage = [DAM]
+					if = {
+						limit = { rev_raid_target_is_current = yes }
+						log = "REV_RAID_BEGIN raid_baath success victim_effects state=[?target_state]"
+						var:target_state = {
+							meta_effect = {
+								text = {
+									damage_building = {
+										type = air_base
+										damage = [DAM]
+									}
+									damage_building = {
+										type = naval_base
+										damage = [DAM]
+									}
 								}
-								damage_building = {
-									type = naval_base
-									damage = [DAM]
+								DAM = "[?building_damage_by_missile]"
+							}
+							if = {
+								limit = {
+									has_state_flag = IRQ_saddam_here
+								}
+								clr_state_flag = IRQ_saddam_here
+								USA = {
+									country_event = {
+										id = iraqi_MNF.10
+									}
 								}
 							}
-							DAM = "[?building_damage_by_missile]"
+							if = {
+								limit = {
+									has_state_flag = IRQ_qusay_here
+								}
+								clr_state_flag = IRQ_qusay_here
+								USA = {
+									country_event = {
+										id = iraqi_MNF.11
+									}
+								}
+							}
+							if = {
+								limit = {
+									has_state_flag = IRQ_uday_here
+								}
+								clr_state_flag = IRQ_uday_here
+								USA = {
+									country_event = {
+										id = iraqi_MNF.12
+									}
+								}
+							}
+							if = {
+								limit = {
+									has_state_flag = IRQ_abid_here
+								}
+								clr_state_flag = IRQ_abid_here
+								USA = {
+									country_event = {
+										id = iraqi_MNF.13
+									}
+								}
+							}
 						}
-						if = {
-							limit = {
-								has_state_flag = IRQ_saddam_here
-							}
-							clr_state_flag = IRQ_saddam_here
-							USA = {
-								country_event = {
-									id = iraqi_MNF.10
-								}
-							}
-						}
-						if = {
-							limit = {
-								has_state_flag = IRQ_qusay_here
-							}
-							clr_state_flag = IRQ_qusay_here
-							USA = {
-								country_event = {
-									id = iraqi_MNF.11
-								}
-							}
-						}
-						if = {
-							limit = {
-								has_state_flag = IRQ_uday_here
-							}
-							clr_state_flag = IRQ_uday_here
-							USA = {
-								country_event = {
-									id = iraqi_MNF.12
-								}
-							}
-						}
-						if = {
-							limit = {
-								has_state_flag = IRQ_abid_here
-							}
-							clr_state_flag = IRQ_abid_here
-							USA = {
-								country_event = {
-									id = iraqi_MNF.13
-								}
-							}
-						}
+						log = "REV_RAID_END raid_baath success victim_effects"
 					}
+					else = { log = "REV_RAID_SKIPPED raid_baath success victim_effects invalid participant or target" }
 				}
 				actor_effects = {
 					raid_damage_units = {
@@ -2650,68 +2804,74 @@ types = {
 			}
 			critical_success = {
 				victim_effects = {
-					var:target_state = {
-						meta_effect = {
-							text = {
-								damage_building = {
-									type = air_base
-									damage = [DAM]
+					if = {
+						limit = { rev_raid_target_is_current = yes }
+						log = "REV_RAID_BEGIN raid_baath critical_success victim_effects state=[?target_state]"
+						var:target_state = {
+							meta_effect = {
+								text = {
+									damage_building = {
+										type = air_base
+										damage = [DAM]
+									}
+									damage_building = {
+										type = naval_base
+										damage = [DAM]
+									}
 								}
-								damage_building = {
-									type = naval_base
-									damage = [DAM]
+								DAM = "[?building_damage_by_missile]"
+							}
+							if = {
+								limit = {
+									has_state_flag = IRQ_saddam_here
+								}
+								clr_state_flag = IRQ_saddam_here
+								USA = {
+									country_event = {
+										id = iraqi_MNF.10
+									}
 								}
 							}
-							DAM = "[?building_damage_by_missile]"
+							if = {
+								limit = {
+									has_state_flag = IRQ_qusay_here
+								}
+								clr_state_flag = IRQ_qusay_here
+								USA = {
+									country_event = {
+										id = iraqi_MNF.11
+									}
+								}
+							}
+							if = {
+								limit = {
+									has_state_flag = IRQ_uday_here
+								}
+								clr_state_flag = IRQ_uday_here
+								USA = {
+									country_event = {
+										id = iraqi_MNF.12
+									}
+								}
+							}
+							if = {
+								limit = {
+									has_state_flag = IRQ_abid_here
+								}
+								clr_state_flag = IRQ_abid_here
+								USA = {
+									country_event = {
+										id = iraqi_MNF.13
+									}
+								}
+							}
 						}
-						if = {
-							limit = {
-								has_state_flag = IRQ_saddam_here
-							}
-							clr_state_flag = IRQ_saddam_here
-							USA = {
-								country_event = {
-									id = iraqi_MNF.10
-								}
-							}
-						}
-						if = {
-							limit = {
-								has_state_flag = IRQ_qusay_here
-							}
-							clr_state_flag = IRQ_qusay_here
-							USA = {
-								country_event = {
-									id = iraqi_MNF.11
-								}
-							}
-						}
-						if = {
-							limit = {
-								has_state_flag = IRQ_uday_here
-							}
-							clr_state_flag = IRQ_uday_here
-							USA = {
-								country_event = {
-									id = iraqi_MNF.12
-								}
-							}
-						}
-						if = {
-							limit = {
-								has_state_flag = IRQ_abid_here
-							}
-							clr_state_flag = IRQ_abid_here
-							USA = {
-								country_event = {
-									id = iraqi_MNF.13
-								}
-							}
-						}
-					}
-					var:victim_country = {
+						var:victim_country = {
 
+						}
+						log = "REV_RAID_END raid_baath critical_success victim_effects"
 					}
+					else = { log = "REV_RAID_SKIPPED raid_baath critical_success victim_effects invalid participant or target" }
 				}
 				actor_effects = {
 					raid_damage_units = {

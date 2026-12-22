@@ -1,5 +1,46 @@
 # Drone-equipped alternatives for ordinary MD roles. Five or fewer support slots.
-# Drone recon is restricted to mobile/armor battalion groups; light infantry retains light recon.
+# Dedicated roles keep the focus templates out of the generic light infantry competition.
+rev_mixed_robotic_role = {
+    available_for = { CHI CAL }
+    role = rev_mixed_robotic
+    upgrade_prio = { factor = 10 }
+    rev_mixed_robotic_target = {
+        reinforce_prio = 2
+        upgrade_prio = { factor = 10 }
+        enable = {
+            has_tech = humanoid_fire_support_robot
+            has_tech = land_Drone_equipment3
+            has_template = "Robotic Infantry"
+        }
+        target_template = {
+            regiments = { L_Inf_Bat = 6 robotic_infantry = 3 }
+            support = {
+                L_Engi_Comp = 1
+                combat_service_support_company = 1
+                drone_tactical_company = 1
+                Drone_Recce_Comp = 1
+            }
+        }
+    }
+}
+
+rev_full_robotic_role = {
+    available_for = { CHI CAL }
+    role = rev_full_robotic
+    upgrade_prio = { factor = 10 }
+    rev_full_robotic_target = {
+        reinforce_prio = 2
+        upgrade_prio = { factor = 10 }
+        enable = {
+            has_tech = humanoid_fire_support_robot
+            has_template = "Robotic Infantry Division"
+        }
+        target_template = {
+            regiments = { robotic_infantry = 9 }
+            support = { drone_tactical_company = 1 L_Engi_Comp = 1 }
+        }
+    }
+}
 
 rev_drone_light = {
     role = L_Inf

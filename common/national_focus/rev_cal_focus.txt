@@ -5213,6 +5213,7 @@ focus_tree = {
 				limit = { NOT = { has_tech = autonomous_combat_drones } }
 				set_technology = { autonomous_combat_drones = 1 }
 			}
+			rev_grant_mixed_robotic_infantry = yes
 		}
 
 		ai_will_do = { base = 1000 }
@@ -5296,30 +5297,7 @@ focus_tree = {
 
 		completion_reward = {
 			log = "[GetDateText]: [This.GetName]: focus CAL_Send_Robo_Divisions_into_Combat executed"
-			army_experience = 15
-			air_experience = 15
-			if = {
-				limit = { NOT = { has_tech = land_Drone_equipment5 } }
-				set_technology = { land_Drone_equipment5 = 1 }
-			}
-			rev_cal_prepare_drone_brigade = yes
-			capital_scope = {
-				create_unit = {
-					owner = ROOT
-					division = "division_template = \"California Drone Brigade\" start_manpower_factor = 1.0 start_equipment_factor = 1.0"
-					count = 2
-				}
-			}
-			add_equipment_to_stockpile = {
-				type = land_drone_equipment_4
-				amount = 200
-				producer = ROOT
-			}
-			add_equipment_to_stockpile = {
-				type = robot_equipment_2
-				amount = 100
-				producer = ROOT
-			}
+			rev_cal_send_robo_divisions_into_combat = yes
 		}
 
 		ai_will_do = { base = 1000 }
@@ -5386,6 +5364,10 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_RESEARCH }
 
 		completion_reward = {
+			if = {
+				limit = { NOT = { has_tech = humanoid_fire_support_robot } }
+				set_technology = { humanoid_fire_support_robot = 1 }
+			}
 			if = {
 				limit = { NOT = { has_tech = motorcycles_for_robots } }
 				set_technology = { motorcycles_for_robots = 1 }
@@ -5536,11 +5518,19 @@ focus_tree = {
 		relative_position_id = CAL_Research_Robo_Motorcycles
 		prerequisite = { focus = CAL_Research_Robo_Motorcycles }
 		prerequisite = { focus = CAL_Buy_Western_Equipment }
-		cost = 3
+		cost = 5
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 
 		completion_reward = {
 			add_ideas = CAL_robotic_assembly_lines_idea
+			rev_ensure_robotic_infantry_template = yes
+			capital_scope = {
+				create_unit = {
+					owner = ROOT
+					division = "division_template = \"Robotic Infantry Division\" start_manpower_factor = 1.0 start_equipment_factor = 1.0"
+					count = 2
+				}
+			}
 		}
 
 		ai_will_do = { base = 1000 }

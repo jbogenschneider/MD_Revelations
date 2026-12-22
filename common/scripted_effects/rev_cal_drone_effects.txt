@@ -1,4 +1,31 @@
 # CAL scope. Both drone deployments use the same formation.
+rev_cal_send_robo_divisions_into_combat = {
+	army_experience = 15
+	air_experience = 15
+	if = {
+		limit = { NOT = { has_tech = land_Drone_equipment5 } }
+		set_technology = { land_Drone_equipment5 = 1 }
+	}
+	rev_cal_prepare_drone_brigade = yes
+	capital_scope = {
+		create_unit = {
+			owner = ROOT
+			division = "division_template = \"California Drone Brigade\" start_manpower_factor = 1.0 start_equipment_factor = 1.0"
+			count = 2
+		}
+	}
+	add_equipment_to_stockpile = {
+		type = land_drone_equipment_4
+		amount = 200
+		producer = ROOT
+	}
+	add_equipment_to_stockpile = {
+		type = robot_equipment_2
+		amount = 100
+		producer = ROOT
+	}
+}
+
 rev_cal_prepare_drone_brigade = {
 	if = {
 		limit = { NOT = { has_tech = land_Drone_equipment3 } }

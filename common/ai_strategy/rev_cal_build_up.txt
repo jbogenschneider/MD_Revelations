@@ -29,3 +29,102 @@ rev_cal_build_up_offensive = {
 		execution_type = rush
 	}
 }
+
+# The 2032 US front takes precedence over California's general offensive orders.
+rev_cal_rush_usa = {
+	allowed = { original_tag = CAL }
+	enable = {
+		is_ai = yes
+		date > 2032.3.2
+		has_war_with = USA
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = front_unit_request tag = USA value = 200 }
+	# Avoid planning naval landings on the same opponent as the land offensive.
+	ai_strategy = { type = invade id = USA value = -500 }
+	ai_strategy = {
+		type = front_control
+		tag = USA
+		priority = 300
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+		manual_attack = yes
+	}
+}
+
+# Apply the same restriction to the US AI only while fighting California.
+rev_usa_avoid_cal_landings = {
+	allowed = { original_tag = USA }
+	enable = {
+		is_ai = yes
+		date > 2032.3.2
+		has_war_with = CAL
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = invade id = CAL value = -500 }
+}
+
+# Use city control to retire each state priority independently.
+rev_cal_push_dallas = {
+	allowed = { original_tag = CAL }
+	enable = {
+		is_ai = yes
+		date > 2032.3.2
+		has_war_with = USA
+		any_enemy_country = { controls_province = 805 }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = force_concentration_target_weight state = 800 value = 700 } # Texas
+	ai_strategy = { type = force_concentration_target_weight state = 803 value = 150 } # New Mexico
+}
+
+rev_cal_push_st_louis = {
+	allowed = { original_tag = CAL }
+	enable = {
+		is_ai = yes
+		date > 2032.3.2
+		has_war_with = USA
+		any_enemy_country = { controls_province = 4569 }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = force_concentration_target_weight state = 783 value = 700 } # Missouri
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 799 # Oklahoma
+		state = 784 # Kansas
+		value = 150
+	}
+}
+
+rev_cal_push_washington_dc = {
+	allowed = { original_tag = CAL }
+	enable = {
+		is_ai = yes
+		date > 2032.3.2
+		has_war_with = USA
+		NOT = {
+			any_enemy_country = {
+				OR = { controls_province = 805 controls_province = 4569 }
+			}
+		}
+		any_enemy_country = { controls_province = 16093 }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = force_concentration_target_weight state = 1182 value = 900 } # Washington, D.C.
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 778 # Illinois
+		state = 776 # Indiana
+		state = 775 # Ohio
+		state = 774 # West Virginia
+		state = 773 # Virginia
+		state = 772 # Maryland
+		value = 150
+	}
+}

@@ -1,0 +1,95 @@
+add_namespace = rev_chi_tatarstan
+
+# Only the Russia focus calls this event. Keep unit creation out of the global news.
+country_event = {
+	id = rev_chi_tatarstan.1
+	hidden = yes
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = {
+		tag = CHI
+		has_war_with = SOV
+	}
+	immediate = {
+		log = "[GetDateText]: CHI deploying 60 robotic divisions in Tatarstan and Orenburg"
+		rev_ensure_robotic_infantry_template = yes
+		661 = { # Tatarstan
+			create_unit = { # Kazan
+				owner = CHI
+				division = "division_template = \"Robotic Infantry Division\" start_manpower_factor = 1.0 start_equipment_factor = 1.0"
+				prioritize_location = 6338
+				allow_spawning_on_enemy_provs = yes
+				count = 8
+			}
+			create_unit = { # Naberezhnye Chelny
+				owner = CHI
+				division = "division_template = \"Robotic Infantry Division\" start_manpower_factor = 1.0 start_equipment_factor = 1.0"
+				prioritize_location = 9385
+				allow_spawning_on_enemy_provs = yes
+				count = 7
+			}
+			create_unit = { # Almetyevsk
+				owner = CHI
+				division = "division_template = \"Robotic Infantry Division\" start_manpower_factor = 1.0 start_equipment_factor = 1.0"
+				prioritize_location = 11389
+				allow_spawning_on_enemy_provs = yes
+				count = 5
+			}
+			create_unit = { # Chistopol
+				owner = CHI
+				division = "division_template = \"Robotic Infantry Division\" start_manpower_factor = 1.0 start_equipment_factor = 1.0"
+				prioritize_location = 11496
+				allow_spawning_on_enemy_provs = yes
+				count = 5
+			}
+			create_unit = { # Nizhnekamsk
+				owner = CHI
+				division = "division_template = \"Robotic Infantry Division\" start_manpower_factor = 1.0 start_equipment_factor = 1.0"
+				prioritize_location = 10301
+				allow_spawning_on_enemy_provs = yes
+				count = 5
+			}
+			create_unit = { # Bugulma
+				owner = CHI
+				division = "division_template = \"Robotic Infantry Division\" start_manpower_factor = 1.0 start_equipment_factor = 1.0"
+				prioritize_location = 403
+				allow_spawning_on_enemy_provs = yes
+				count = 5
+			}
+			create_unit = { # Yelabuga
+				owner = CHI
+				division = "division_template = \"Robotic Infantry Division\" start_manpower_factor = 1.0 start_equipment_factor = 1.0"
+				prioritize_location = 6323
+				allow_spawning_on_enemy_provs = yes
+				count = 5
+			}
+		}
+		1118 = { # Orenburg
+			create_unit = { # Orenburg city
+				owner = CHI
+				division = "division_template = \"Robotic Infantry Division\" start_manpower_factor = 1.0 start_equipment_factor = 1.0"
+				prioritize_location = 12128
+				allow_spawning_on_enemy_provs = yes
+				count = 10
+			}
+			create_unit = { # Orsk
+				owner = CHI
+				division = "division_template = \"Robotic Infantry Division\" start_manpower_factor = 1.0 start_equipment_factor = 1.0"
+				prioritize_location = 10224
+				allow_spawning_on_enemy_provs = yes
+				count = 10
+			}
+		}
+		news_event = { id = rev_chi_tatarstan.2 }
+	}
+}
+
+news_event = {
+	id = rev_chi_tatarstan.2
+	title = rev_chi_tatarstan.2.t
+	desc = rev_chi_tatarstan.2.d
+	picture = GFX_cyber_attack
+	is_triggered_only = yes
+	major = yes
+	option = { name = rev_chi_tatarstan.2.a }
+}

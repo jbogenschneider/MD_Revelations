@@ -1,0 +1,69 @@
+add_namespace = rev_caretaker
+
+# Resolve on the scheduled day even if the player leaves the notice open.
+country_event = {
+	id = rev_caretaker.1
+	title = rev_caretaker.1.t
+	desc = rev_caretaker.d
+	picture = GFX_news_press_conference
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	trigger = {
+		tag = GER
+		rev_is_nato_faction = yes
+		OR = {
+			DDR = { exists = yes has_capitulated = yes }
+			AUS = { exists = yes has_capitulated = yes }
+			CZE = { exists = yes has_capitulated = yes }
+		}
+	}
+
+	immediate = {
+		if = {
+			limit = { DDR = { exists = yes has_capitulated = yes } }
+			annex_country = { target = DDR transfer_troops = no }
+		}
+		if = {
+			limit = { AUS = { exists = yes has_capitulated = yes } }
+			annex_country = { target = AUS transfer_troops = no }
+		}
+		if = {
+			limit = { CZE = { exists = yes has_capitulated = yes } }
+			annex_country = { target = CZE transfer_troops = no }
+		}
+	}
+
+	option = { name = rev_caretaker.a }
+}
+
+country_event = {
+	id = rev_caretaker.2
+	title = rev_caretaker.2.t
+	desc = rev_caretaker.d
+	picture = GFX_news_press_conference
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	trigger = {
+		tag = POL
+		rev_is_nato_faction = yes
+		OR = {
+			SLO = { exists = yes has_capitulated = yes }
+			BLR = { exists = yes has_capitulated = yes }
+		}
+	}
+
+	immediate = {
+		if = {
+			limit = { SLO = { exists = yes has_capitulated = yes } }
+			annex_country = { target = SLO transfer_troops = no }
+		}
+		if = {
+			limit = { BLR = { exists = yes has_capitulated = yes } }
+			annex_country = { target = BLR transfer_troops = no }
+		}
+	}
+
+	option = { name = rev_caretaker.a }
+}

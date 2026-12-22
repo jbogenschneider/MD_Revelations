@@ -22,7 +22,10 @@ endtimes_restore_usa_at_christmas = {
 			limit = { country_exists = CAL }
 			CAL = {
 				inherit_technology = USA
-				rev_cal_start_laboratories = yes
+				# Christmas Consecration grants two slots on each laboratory track.
+				set_variable = { research_slots_from_gdp = 2 }
+				set_variable = { research_slots_from_gdp_c = 2 }
+				rev_cal_sync_laboratories = yes
 			}
 		}
 	}

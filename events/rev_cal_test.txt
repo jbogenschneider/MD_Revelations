@@ -1,0 +1,16 @@
+add_namespace = rev_cal_test
+
+# Console only. Replay the reward without changing national focus progress.
+country_event = {
+	id = rev_cal_test.1
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { tag = CAL }
+			log = "[GetDateText]: CAL replaying Send Robo Divisions Into Combat via rev_cal_test.1"
+			rev_cal_send_robo_divisions_into_combat = yes
+		}
+	}
+}

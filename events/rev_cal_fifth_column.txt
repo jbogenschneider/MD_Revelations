@@ -1,0 +1,225 @@
+add_namespace = rev_cal_fifth_column
+
+# The May fallback can also activate the revolt during an existing US war.
+country_event = {
+	id = rev_cal_fifth_column.1
+	hidden = yes
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = {
+		tag = CAL
+		has_country_flag = endtimes_cal_attacked_usa
+		has_war_with = USA
+	}
+	immediate = {
+		log = "[GetDateText]: CAL deploying 85 fifth-column robotic divisions"
+		rev_ensure_robotic_infantry_template = yes
+		779 = { # Wisconsin
+			create_unit = {
+				owner = CAL
+				division = "division_template = \"Robotic Infantry Division\" start_manpower_factor = 1.0 start_equipment_factor = 1.0"
+				prioritize_location = 10526
+				allow_spawning_on_enemy_provs = yes
+				count = 4
+			}
+			create_unit = { # Milwaukee
+				owner = CAL
+				division = "division_template = \"Robotic Infantry Division\" start_manpower_factor = 1.0 start_equipment_factor = 1.0"
+				prioritize_location = 12357
+				allow_spawning_on_enemy_provs = yes
+				count = 3
+			}
+			create_unit = { # Madison
+				owner = CAL
+				division = "division_template = \"Robotic Infantry Division\" start_manpower_factor = 1.0 start_equipment_factor = 1.0"
+				prioritize_location = 1560
+				allow_spawning_on_enemy_provs = yes
+				count = 3
+			}
+			create_unit = { # Green Bay
+				owner = CAL
+				division = "division_template = \"Robotic Infantry Division\" start_manpower_factor = 1.0 start_equipment_factor = 1.0"
+				prioritize_location = 15685
+				allow_spawning_on_enemy_provs = yes
+				count = 3
+			}
+		}
+		787 = { # North Dakota
+			create_unit = {
+				owner = CAL
+				division = "division_template = \"Robotic Infantry Division\" start_manpower_factor = 1.0 start_equipment_factor = 1.0"
+				prioritize_location = 12685
+				allow_spawning_on_enemy_provs = yes
+				count = 4
+			}
+		}
+		786 = { # South Dakota
+			create_unit = {
+				owner = CAL
+				division = "division_template = \"Robotic Infantry Division\" start_manpower_factor = 1.0 start_equipment_factor = 1.0"
+				prioritize_location = 14975
+				allow_spawning_on_enemy_provs = yes
+				count = 4
+			}
+			create_unit = { # Sioux Falls
+				owner = CAL
+				division = "division_template = \"Robotic Infantry Division\" start_manpower_factor = 1.0 start_equipment_factor = 1.0"
+				prioritize_location = 10595
+				allow_spawning_on_enemy_provs = yes
+				count = 3
+			}
+			create_unit = { # Pierre
+				owner = CAL
+				division = "division_template = \"Robotic Infantry Division\" start_manpower_factor = 1.0 start_equipment_factor = 1.0"
+				prioritize_location = 14972
+				allow_spawning_on_enemy_provs = yes
+				count = 3
+			}
+		}
+		785 = { # Nebraska
+			create_unit = { # Omaha
+				owner = CAL
+				division = "division_template = \"Robotic Infantry Division\" start_manpower_factor = 1.0 start_equipment_factor = 1.0"
+				prioritize_location = 12586
+				allow_spawning_on_enemy_provs = yes
+				count = 3
+			}
+			create_unit = { # Lincoln
+				owner = CAL
+				division = "division_template = \"Robotic Infantry Division\" start_manpower_factor = 1.0 start_equipment_factor = 1.0"
+				prioritize_location = 10676
+				allow_spawning_on_enemy_provs = yes
+				count = 3
+			}
+			create_unit = { # Grand Island
+				owner = CAL
+				division = "division_template = \"Robotic Infantry Division\" start_manpower_factor = 1.0 start_equipment_factor = 1.0"
+				prioritize_location = 15006
+				allow_spawning_on_enemy_provs = yes
+				count = 3
+			}
+		}
+		781 = { # Iowa
+			create_unit = {
+				owner = CAL
+				division = "division_template = \"Robotic Infantry Division\" start_manpower_factor = 1.0 start_equipment_factor = 1.0"
+				prioritize_location = 15574
+				allow_spawning_on_enemy_provs = yes
+				count = 4
+			}
+			create_unit = { # Des Moines
+				owner = CAL
+				division = "division_template = \"Robotic Infantry Division\" start_manpower_factor = 1.0 start_equipment_factor = 1.0"
+				prioritize_location = 15572
+				allow_spawning_on_enemy_provs = yes
+				count = 3
+			}
+			create_unit = { # Cedar Rapids
+				owner = CAL
+				division = "division_template = \"Robotic Infantry Division\" start_manpower_factor = 1.0 start_equipment_factor = 1.0"
+				prioritize_location = 15587
+				allow_spawning_on_enemy_provs = yes
+				count = 3
+			}
+		}
+		777 = { # Michigan
+			create_unit = { # Detroit
+				owner = CAL
+				division = "division_template = \"Robotic Infantry Division\" start_manpower_factor = 1.0 start_equipment_factor = 1.0"
+				prioritize_location = 6710
+				allow_spawning_on_enemy_provs = yes
+				count = 4
+			}
+			create_unit = { # Lansing
+				owner = CAL
+				division = "division_template = \"Robotic Infantry Division\" start_manpower_factor = 1.0 start_equipment_factor = 1.0"
+				prioritize_location = 15703
+				allow_spawning_on_enemy_provs = yes
+				count = 3
+			}
+			create_unit = { # Grand Rapids
+				owner = CAL
+				division = "division_template = \"Robotic Infantry Division\" start_manpower_factor = 1.0 start_equipment_factor = 1.0"
+				prioritize_location = 11685
+				allow_spawning_on_enemy_provs = yes
+				count = 3
+			}
+			create_unit = { # Flint
+				owner = CAL
+				division = "division_template = \"Robotic Infantry Division\" start_manpower_factor = 1.0 start_equipment_factor = 1.0"
+				prioritize_location = 11669
+				allow_spawning_on_enemy_provs = yes
+				count = 4
+			}
+			create_unit = { # Kalamazoo
+				owner = CAL
+				division = "division_template = \"Robotic Infantry Division\" start_manpower_factor = 1.0 start_equipment_factor = 1.0"
+				prioritize_location = 695
+				allow_spawning_on_enemy_provs = yes
+				count = 3
+			}
+			create_unit = { # Ann Arbor
+				owner = CAL
+				division = "division_template = \"Robotic Infantry Division\" start_manpower_factor = 1.0 start_equipment_factor = 1.0"
+				prioritize_location = 15702
+				allow_spawning_on_enemy_provs = yes
+				count = 3
+			}
+		}
+		778 = { # Illinois
+			create_unit = {
+				owner = CAL
+				division = "division_template = \"Robotic Infantry Division\" start_manpower_factor = 1.0 start_equipment_factor = 1.0"
+				prioritize_location = 11589
+				allow_spawning_on_enemy_provs = yes
+				count = 4
+			}
+			create_unit = { # Chicago
+				owner = CAL
+				division = "division_template = \"Robotic Infantry Division\" start_manpower_factor = 1.0 start_equipment_factor = 1.0"
+				prioritize_location = 15742
+				allow_spawning_on_enemy_provs = yes
+				count = 3
+			}
+			create_unit = { # Springfield
+				owner = CAL
+				division = "division_template = \"Robotic Infantry Division\" start_manpower_factor = 1.0 start_equipment_factor = 1.0"
+				prioritize_location = 10457
+				allow_spawning_on_enemy_provs = yes
+				count = 3
+			}
+			create_unit = { # Peoria
+				owner = CAL
+				division = "division_template = \"Robotic Infantry Division\" start_manpower_factor = 1.0 start_equipment_factor = 1.0"
+				prioritize_location = 1527
+				allow_spawning_on_enemy_provs = yes
+				count = 3
+			}
+			create_unit = { # Rockford
+				owner = CAL
+				division = "division_template = \"Robotic Infantry Division\" start_manpower_factor = 1.0 start_equipment_factor = 1.0"
+				prioritize_location = 12312
+				allow_spawning_on_enemy_provs = yes
+				count = 3
+			}
+			create_unit = { # Champaign
+				owner = CAL
+				division = "division_template = \"Robotic Infantry Division\" start_manpower_factor = 1.0 start_equipment_factor = 1.0"
+				prioritize_location = 720
+				allow_spawning_on_enemy_provs = yes
+				count = 3
+			}
+		}
+		news_event = { id = rev_cal_fifth_column.2 }
+	}
+}
+
+news_event = {
+	id = rev_cal_fifth_column.2
+	title = rev_cal_fifth_column.2.t
+	desc = rev_cal_fifth_column.2.d
+	picture = GFX_cyber_attack
+	is_triggered_only = yes
+	major = yes
+	option = { name = rev_cal_fifth_column.2.a }
+}

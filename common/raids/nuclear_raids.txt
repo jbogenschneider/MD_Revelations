@@ -155,16 +155,20 @@ types = {
 					}
 				}
 				victim_effects = {
-					var:target_state = {
-						custom_effect_tooltip = raid_nuclear_strike_tt
-						add_dynamic_modifier = {
-							modifier = nuclear_fallout
-							days = 1095
+					if = {
+						limit = { rev_raid_target_is_current = yes }
+						var:target_state = {
+							custom_effect_tooltip = raid_nuclear_strike_tt
+							add_dynamic_modifier = {
+								modifier = nuclear_fallout
+								days = 1095
+							}
+						}
+						var:victim_country = {
+							set_country_flag = has_been_nuked
 						}
 					}
-					var:victim_country = {
-						set_country_flag = has_been_nuked
-					}
+					else = { log = "REV_RAID_SKIPPED nuclear_raids invalid participant or target state" }
 				}
 			}
 			critical_success = {
@@ -188,12 +192,16 @@ types = {
 					}
 				}
 				victim_effects = {
-					var:target_state = {
-						custom_effect_tooltip = raid_nuclear_strike_tt
+					if = {
+						limit = { rev_raid_target_is_current = yes }
+						var:target_state = {
+							custom_effect_tooltip = raid_nuclear_strike_tt
+						}
+						var:victim_country = {
+							set_country_flag = has_been_nuked
+						}
 					}
-					var:victim_country = {
-						set_country_flag = has_been_nuked
-					}
+					else = { log = "REV_RAID_SKIPPED nuclear_raids invalid participant or target state" }
 				}
 			}
 		}
@@ -312,231 +320,263 @@ types = {
 		success_levels = {
 			failure = {
 				actor_effects = {
-					var:actor_country = {
-						launch_nuke = {
-							province = var:ROOT.target_province #optional use either province or state
-							use_nuke = no #will consume nuke if specified
-						}
-						launch_nuke = {
-							state = var:ROOT.target_state
-							use_nuke = no
-						}
-						add_named_threat = {
-							threat = 50
-							name = state_nuclear_strike_wt_tt
-						}
-						if = {
-							limit = {
-								has_idea = nuclear_power_off
-								surrender_progress < 0.5
+					if = {
+						limit = { rev_raid_target_is_current = yes }
+						var:actor_country = {
+							launch_nuke = {
+								province = var:ROOT.target_province #optional use either province or state
+								use_nuke = no #will consume nuke if specified
 							}
-							add_stability = -0.1
-						}
-						hidden_effect = {
-							send_equipment = {
-								equipment = nuclear_ballistic_missile_equipment
-								amount = 1
-								target = EUU
+							launch_nuke = {
+								state = var:ROOT.target_state
+								use_nuke = no
 							}
-							send_equipment = {
-								equipment = nuclear_missile_equipment
-								amount = 1
-								target = EUU
+							add_named_threat = {
+								threat = 50
+								name = state_nuclear_strike_wt_tt
+							}
+							if = {
+								limit = {
+									has_idea = nuclear_power_off
+									surrender_progress < 0.5
+								}
+								add_stability = -0.1
+							}
+							hidden_effect = {
+								send_equipment = {
+									equipment = nuclear_ballistic_missile_equipment
+									amount = 1
+									target = EUU
+								}
+								send_equipment = {
+									equipment = nuclear_missile_equipment
+									amount = 1
+									target = EUU
+								}
 							}
 						}
 					}
+					else = { log = "REV_RAID_SKIPPED nuclear_raids invalid participant or target state" }
 				}
 				victim_effects = {
-					var:victim_country = {
-						set_country_flag = has_been_nuked
-						set_country_flag = {
-							flag = state_nuke_check
-							days = 1
-							value = 1
+					if = {
+						limit = { rev_raid_target_is_current = yes }
+						var:victim_country = {
+							set_country_flag = has_been_nuked
+							set_country_flag = {
+								flag = state_nuke_check
+								days = 1
+								value = 1
+							}
+						}
+						var:target_state = {
+							#custom_effect_tooltip = raid_nuclear_strike_tt
+							add_dynamic_modifier = {
+								modifier = nuclear_fallout
+								days = 1095
+							}
+							damage_units = {
+								state = THIS
+								damage = 0.6
+								ratio = yes
+								army = yes
+								navy = yes
+							}
 						}
 					}
-					var:target_state = {
-						#custom_effect_tooltip = raid_nuclear_strike_tt
-						add_dynamic_modifier = {
-							modifier = nuclear_fallout
-							days = 1095
-						}
-						damage_units = {
-							state = THIS
-							damage = 0.6
-							ratio = yes
-							army = yes
-							navy = yes
-						}
-					}
+					else = { log = "REV_RAID_SKIPPED nuclear_raids invalid participant or target state" }
 				}
 			}
 			limited_success = {
 				actor_effects = {
-					var:actor_country = {
-						launch_nuke = {
-							province = var:ROOT.target_province #optional use either province or state
-							use_nuke = no #will consume nuke if specified
-						}
-						launch_nuke = {
-							state = var:ROOT.target_state
-							use_nuke = no
-						}
-						add_named_threat = {
-							threat = 50
-							name = state_nuclear_strike_wt_tt
-						}
-						if = {
-							limit = {
-								has_idea = nuclear_power_off
-								surrender_progress < 0.5
+					if = {
+						limit = { rev_raid_target_is_current = yes }
+						var:actor_country = {
+							launch_nuke = {
+								province = var:ROOT.target_province #optional use either province or state
+								use_nuke = no #will consume nuke if specified
 							}
-							add_stability = -0.1
-						}
-						hidden_effect = {
-							send_equipment = {
-								equipment = nuclear_ballistic_missile_equipment
-								amount = 1
-								target = EUU
+							launch_nuke = {
+								state = var:ROOT.target_state
+								use_nuke = no
 							}
-							send_equipment = {
-								equipment = nuclear_missile_equipment
-								amount = 1
-								target = EUU
+							add_named_threat = {
+								threat = 50
+								name = state_nuclear_strike_wt_tt
+							}
+							if = {
+								limit = {
+									has_idea = nuclear_power_off
+									surrender_progress < 0.5
+								}
+								add_stability = -0.1
+							}
+							hidden_effect = {
+								send_equipment = {
+									equipment = nuclear_ballistic_missile_equipment
+									amount = 1
+									target = EUU
+								}
+								send_equipment = {
+									equipment = nuclear_missile_equipment
+									amount = 1
+									target = EUU
+								}
 							}
 						}
 					}
+					else = { log = "REV_RAID_SKIPPED nuclear_raids invalid participant or target state" }
 				}
 				victim_effects = {
-					var:victim_country = {
-						set_country_flag = has_been_nuked
-					}
-					var:target_state = {
-						#custom_effect_tooltip = raid_nuclear_strike_tt
-						add_dynamic_modifier = {
-							modifier = nuclear_fallout
-							days = 1095
+					if = {
+						limit = { rev_raid_target_is_current = yes }
+						var:victim_country = {
+							set_country_flag = has_been_nuked
 						}
-						damage_units = {
-							state = THIS
-							damage = 0.6
-							ratio = yes
-							army = yes
-							navy = yes
+						var:target_state = {
+							#custom_effect_tooltip = raid_nuclear_strike_tt
+							add_dynamic_modifier = {
+								modifier = nuclear_fallout
+								days = 1095
+							}
+							damage_units = {
+								state = THIS
+								damage = 0.6
+								ratio = yes
+								army = yes
+								navy = yes
+							}
 						}
 					}
+					else = { log = "REV_RAID_SKIPPED nuclear_raids invalid participant or target state" }
 				}
 			}
 			success = {
 				actor_effects = {
-					var:actor_country = {
-						launch_nuke = {
-							province = var:ROOT.target_province #optional use either province or state
-							use_nuke = no #will consume nuke if specified
-						}
-						launch_nuke = {
-							state = var:ROOT.target_state
-							use_nuke = no
-						}
-						add_named_threat = {
-							threat = 50
-							name = state_nuclear_strike_wt_tt
-						}
-						if = {
-							limit = {
-								has_idea = nuclear_power_off
-								surrender_progress < 0.5
+					if = {
+						limit = { rev_raid_target_is_current = yes }
+						var:actor_country = {
+							launch_nuke = {
+								province = var:ROOT.target_province #optional use either province or state
+								use_nuke = no #will consume nuke if specified
 							}
-							add_stability = -0.1
-						}
-						hidden_effect = {
-							send_equipment = {
-								equipment = nuclear_ballistic_missile_equipment
-								amount = 1
-								target = EUU
+							launch_nuke = {
+								state = var:ROOT.target_state
+								use_nuke = no
 							}
-							send_equipment = {
-								equipment = nuclear_missile_equipment
-								amount = 1
-								target = EUU
+							add_named_threat = {
+								threat = 50
+								name = state_nuclear_strike_wt_tt
+							}
+							if = {
+								limit = {
+									has_idea = nuclear_power_off
+									surrender_progress < 0.5
+								}
+								add_stability = -0.1
+							}
+							hidden_effect = {
+								send_equipment = {
+									equipment = nuclear_ballistic_missile_equipment
+									amount = 1
+									target = EUU
+								}
+								send_equipment = {
+									equipment = nuclear_missile_equipment
+									amount = 1
+									target = EUU
+								}
 							}
 						}
 					}
+					else = { log = "REV_RAID_SKIPPED nuclear_raids invalid participant or target state" }
 				}
 				victim_effects = {
-					var:victim_country = {
-						set_country_flag = has_been_nuked
-					}
-					var:target_state = {
-						#custom_effect_tooltip = raid_nuclear_strike_tt
-						add_dynamic_modifier = {
-							modifier = nuclear_fallout
-							days = 1095
+					if = {
+						limit = { rev_raid_target_is_current = yes }
+						var:victim_country = {
+							set_country_flag = has_been_nuked
 						}
-						damage_units = {
-							state = THIS
-							damage = 0.6
-							ratio = yes
-							army = yes
-							navy = yes
+						var:target_state = {
+							#custom_effect_tooltip = raid_nuclear_strike_tt
+							add_dynamic_modifier = {
+								modifier = nuclear_fallout
+								days = 1095
+							}
+							damage_units = {
+								state = THIS
+								damage = 0.6
+								ratio = yes
+								army = yes
+								navy = yes
+							}
 						}
 					}
+					else = { log = "REV_RAID_SKIPPED nuclear_raids invalid participant or target state" }
 				}
 			}
 			critical_success = {
 				actor_effects = {
-					var:actor_country = {
-						launch_nuke = {
-							province = var:ROOT.target_province #optional use either province or state
-							use_nuke = no #will consume nuke if specified
-						}
-						launch_nuke = {
-							state = var:ROOT.target_state
-							use_nuke = no
-						}
-						add_named_threat = {
-							threat = 50
-							name = state_nuclear_strike_wt_tt
-						}
-						if = {
-							limit = {
-								has_idea = nuclear_power_off
-								surrender_progress < 0.5
+					if = {
+						limit = { rev_raid_target_is_current = yes }
+						var:actor_country = {
+							launch_nuke = {
+								province = var:ROOT.target_province #optional use either province or state
+								use_nuke = no #will consume nuke if specified
 							}
-							add_stability = -0.1
-						}
-						hidden_effect = {
-							send_equipment = {
-								equipment = nuclear_ballistic_missile_equipment
-								amount = 1
-								target = EUU
+							launch_nuke = {
+								state = var:ROOT.target_state
+								use_nuke = no
 							}
-							send_equipment = {
-								equipment = nuclear_missile_equipment
-								amount = 1
-								target = EUU
+							add_named_threat = {
+								threat = 50
+								name = state_nuclear_strike_wt_tt
+							}
+							if = {
+								limit = {
+									has_idea = nuclear_power_off
+									surrender_progress < 0.5
+								}
+								add_stability = -0.1
+							}
+							hidden_effect = {
+								send_equipment = {
+									equipment = nuclear_ballistic_missile_equipment
+									amount = 1
+									target = EUU
+								}
+								send_equipment = {
+									equipment = nuclear_missile_equipment
+									amount = 1
+									target = EUU
+								}
 							}
 						}
 					}
+					else = { log = "REV_RAID_SKIPPED nuclear_raids invalid participant or target state" }
 				}
 				victim_effects = {
-					var:victim_country = {
-						set_country_flag = has_been_nuked
-					}
-					var:target_state = {
-						#custom_effect_tooltip = raid_nuclear_strike_tt
-						add_dynamic_modifier = {
-							modifier = nuclear_fallout
-							days = 1095
+					if = {
+						limit = { rev_raid_target_is_current = yes }
+						var:victim_country = {
+							set_country_flag = has_been_nuked
 						}
-						damage_units = {
-							state = THIS
-							damage = 0.6
-							ratio = yes
-							army = yes
-							navy = yes
+						var:target_state = {
+							#custom_effect_tooltip = raid_nuclear_strike_tt
+							add_dynamic_modifier = {
+								modifier = nuclear_fallout
+								days = 1095
+							}
+							damage_units = {
+								state = THIS
+								damage = 0.6
+								ratio = yes
+								army = yes
+								navy = yes
+							}
 						}
 					}
+					else = { log = "REV_RAID_SKIPPED nuclear_raids invalid participant or target state" }
 				}
 			}
 		}

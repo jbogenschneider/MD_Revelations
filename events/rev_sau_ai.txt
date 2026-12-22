@@ -1,0 +1,16 @@
+add_namespace = rev_sau_ai
+
+# Console only: event rev_sau_ai.1 SAU
+# Grant the missing technologies without repeating the factory reward.
+country_event = {
+	id = rev_sau_ai.1
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		SAU = {
+			rev_sau_unlock_war_equipment = yes
+			log = "[GetDateText]: Saudi Arabia: AI Gears for War equipment unlocks applied (rev_sau_ai.1)."
+		}
+	}
+}

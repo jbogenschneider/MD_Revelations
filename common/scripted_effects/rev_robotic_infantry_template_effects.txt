@@ -1,3 +1,42 @@
+# Mixed formation from China's 2031 campaign. The all-robot division below
+# remains the template used by the technology reward and unit spawns.
+rev_grant_mixed_robotic_infantry = {
+	if = {
+		limit = { NOT = { has_tech = land_Drone_equipment3 } }
+		set_technology = { land_Drone_equipment3 = 1 }
+	}
+	if = {
+		limit = { NOT = { has_tech = humanoid_fire_support_robot } }
+		set_technology = { humanoid_fire_support_robot = 1 }
+	}
+	if = {
+		limit = { NOT = { has_template = "Robotic Infantry" } }
+		division_template = {
+			name = "Robotic Infantry"
+			obsolete = no
+			role = rev_mixed_robotic
+			priority = 2
+			regiments = {
+				L_Inf_Bat = { x = 0 y = 0 }
+				L_Inf_Bat = { x = 0 y = 1 }
+				robotic_infantry = { x = 0 y = 2 }
+				L_Inf_Bat = { x = 1 y = 0 }
+				L_Inf_Bat = { x = 1 y = 1 }
+				robotic_infantry = { x = 1 y = 2 }
+				L_Inf_Bat = { x = 2 y = 0 }
+				L_Inf_Bat = { x = 2 y = 1 }
+				robotic_infantry = { x = 2 y = 2 }
+			}
+			support = {
+				L_Engi_Comp = { x = 0 y = 0 }
+				combat_service_support_company = { x = 0 y = 1 }
+				drone_tactical_company = { x = 0 y = 2 }
+				Drone_Recce_Comp = { x = 0 y = 3 }
+			}
+		}
+	}
+}
+
 rev_grant_robotic_infantry_template = {
 	if = {
 		limit = { NOT = { has_country_flag = rev_robotic_infantry_template_granted } }
@@ -14,6 +53,7 @@ rev_ensure_robotic_infantry_template = {
 		limit = { NOT = { has_template = "Robotic Infantry Division" } }
 		division_template = {
 			name = "Robotic Infantry Division"
+			obsolete = no
 			regiments = {
 				robotic_infantry = { x = 0 y = 0 }
 				robotic_infantry = { x = 0 y = 1 }

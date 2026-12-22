@@ -665,6 +665,23 @@ on_actions = {
 					}
 					country_event = { id = endtimes.77 }
 				}
+				# August 2029: NATO caretaker administrations.
+				if = {
+					limit = {
+						tag = GER
+						NOT = { date < 2029.8.1 }
+						date < 2029.8.2
+					}
+					country_event = { id = rev_caretaker.1 }
+				}
+				if = {
+					limit = {
+						tag = POL
+						NOT = { date < 2029.8.3 }
+						date < 2029.8.4
+					}
+					country_event = { id = rev_caretaker.2 }
+				}
 				# September 23, 2029: Cambodia joins China's alliance.
 				if = {
 					limit = {
@@ -675,6 +692,32 @@ on_actions = {
 						NOT = { is_in_faction_with = CHI }
 					}
 					country_event = { id = endtimes.78 hours = 8 }
+				}
+				# Attack a distracted USA from March 3, or launch the revolt from May 5 regardless.
+				if = {
+					limit = {
+						tag = CAL
+						NOT = { has_country_flag = endtimes_cal_attacked_usa }
+						country_exists = USA
+						NOT = { is_in_faction_with = USA }
+						OR = {
+							NOT = { date < 2032.5.5 }
+							AND = {
+								date > 2032.3.2
+								USA = { has_war = yes }
+								NOT = { has_war_with = USA }
+							}
+						}
+					}
+					if = {
+						limit = { NOT = { has_war_with = USA } }
+						declare_war_on = { target = USA type = annex_everything }
+					}
+					if = {
+						limit = { has_war_with = USA }
+						set_country_flag = endtimes_cal_attacked_usa
+						country_event = { id = rev_cal_fifth_column.1 }
+					}
 				}
 				if = {
 					limit = {

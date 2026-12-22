@@ -1,3 +1,19 @@
+# Shared by AI Gears for War and the console event for older saves.
+rev_sau_unlock_war_equipment = {
+	if = {
+		limit = { NOT = { has_tech = util_vehicle_4 } }
+		set_technology = { util_vehicle_4 = 1 }
+	}
+	if = {
+		limit = { NOT = { has_tech = command_control_equipment3 } }
+		set_technology = { command_control_equipment3 = 1 }
+	}
+	if = {
+		limit = { NOT = { has_tech = infantry_weapons5 } }
+		set_technology = { infantry_weapons5 = 1 }
+	}
+}
+
 # Saudi country scope. Reuse the formation if China's aid already supplied it.
 rev_sau_prepare_drone_brigade = {
 	if = {

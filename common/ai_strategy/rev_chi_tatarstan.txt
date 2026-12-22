@@ -1,0 +1,68 @@
+# Give the Russia focus's offensive precedence over the general rush_weak order.
+rev_chi_rush_russia = {
+	allowed = { original_tag = CHI }
+	enable = {
+		is_ai = yes
+		has_completed_focus = CHI_War_Goal_Russia
+		has_war_with = SOV
+		OR = {
+			NOT = { controls_state = 661 }
+			any_enemy_country = { controls_province = 6380 }
+		}
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = front_unit_request tag = SOV value = 200 }
+	ai_strategy = { type = force_concentration_front_factor tag = SOV value = 40 }
+	ai_strategy = {
+		type = front_control
+		tag = SOV
+		priority = 300
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+		manual_attack = yes
+	}
+}
+
+rev_chi_push_tatarstan = {
+	allowed = { original_tag = CHI }
+	enable = {
+		is_ai = yes
+		has_completed_focus = CHI_War_Goal_Russia
+		has_war_with = SOV
+		NOT = { controls_state = 661 }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = force_concentration_target_weight state = 661 value = 900 }
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 1118 # Orenburg
+		state = 664 # Bashkortostan
+		state = 663 # Samara
+		value = 200
+	}
+}
+
+rev_chi_push_moscow = {
+	allowed = { original_tag = CHI }
+	enable = {
+		is_ai = yes
+		has_completed_focus = CHI_War_Goal_Russia
+		has_war_with = SOV
+		controls_state = 661
+		any_enemy_country = { controls_province = 6380 }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = force_concentration_target_weight state = 652 value = 900 }
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 1135 # Chuvashia
+		state = 660 # Nizhny Novgorod
+		state = 1187 # Vladimir
+		state = 1189 # Moscow Oblast
+		value = 200
+	}
+}

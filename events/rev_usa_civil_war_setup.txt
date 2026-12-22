@@ -1457,6 +1457,10 @@ country_event = {
 
 		if = {
 			limit = { has_country_flag = endtimes_usa_returns_to_normal }
+			if = {
+				limit = { has_wargoal_against = { target = CAN type = annex_everything } }
+				remove_wargoal = { target = CAN type = annex_everything }
+			}
 			# The next regular election is November 2028, not November 2032.
 			set_politics = { last_election = "2024.11.5" election_frequency = 48 elections_allowed = yes }
 		}

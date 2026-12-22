@@ -686,7 +686,10 @@ technologies = {
 			CAT_Military
 		}
 
-		ai_will_do = { factor = 1 }
+		ai_will_do = {
+			factor = 5
+			modifier = { factor = 2 rev_prioritizes_drone_research = yes }
+		}
 		show_effect_as_desc = yes
 	}
 

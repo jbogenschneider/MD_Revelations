@@ -155,106 +155,114 @@ types = {
 			}
 			limited_success = {
 				victim_effects = {
-					send_raid_event_to_victim = yes
-
-					var:target_state = {
-						set_temp_variable = { ROOT.aa_defense = THIS.non_damaged_building_level@anti_air_building }
-						set_temp_variable = { ROOT.radar_mult = THIS.non_damaged_building_level@radar_station }
-						set_temp_variable = { ROOT.rocket_mult = THIS.non_damaged_building_level@rocket_site }
-						set_temp_variable = { ROOT.naval_base_tgt = THIS.building_level@naval_base }
-					}
-
-					add_to_temp_variable = { radar_mult = 0.5 }
-					multiply_temp_variable = { aa_defense = radar_mult }
-					multiply_temp_variable = { rocket_mult = radar_mult }
-
 					if = {
-						limit = {
-							NOT = { check_variable = { rocket_mult = 0 } }
+						limit = { rev_raid_target_is_current = yes var:target_state = { naval_base > 0 } }
+						log = "REV_RAID_BEGIN cruise_missile_port_strike limited_success victim_effects state=[?target_state]"
+						send_raid_event_to_victim = yes
+
+						var:target_state = {
+							rev_raid_read_missile_defenses = yes
+							set_temp_variable = { ROOT.naval_base_tgt = 0 }
+							if = {
+								limit = { naval_base > 0 }
+								set_temp_variable = { ROOT.naval_base_tgt = THIS.building_level@naval_base }
+							}
 						}
-						multiply_temp_variable = { aa_defense = rocket_mult }
+
+						add_to_temp_variable = { radar_mult = 0.5 }
+						multiply_temp_variable = { aa_defense = radar_mult }
+						multiply_temp_variable = { rocket_mult = radar_mult }
 
 						if = {
 							limit = {
-								check_variable = { aa_defense = 0 }
+								NOT = { check_variable = { rocket_mult = 0 } }
 							}
-							add_to_temp_variable = { aa_defense = rocket_mult }
-						}
-					}
+							multiply_temp_variable = { aa_defense = rocket_mult }
 
-					set_temp_variable = { missile_damage_to_unit = 3 }
-					set_temp_variable = { building_damage_by_missile = 1.25 }
-
-					set_temp_variable_to_random = {
-						var = missile_luck_mod
-						min = 0.4
-						max = 0.6
-					}
-
-					multiply_temp_variable = { missile_damage_to_unit = missile_luck_mod }
-					multiply_temp_variable = { building_damage_by_missile = missile_luck_mod }
-
-					if = {
-						limit = {
-							NOT = { check_variable = { aa_defense = 0 } }
-						}
-						divide_temp_variable = { missile_damage_to_unit = aa_defense }
-						divide_temp_variable = { building_damage_by_missile = aa_defense }
-					}
-
-					multiply_temp_variable = { building_damage_by_missile = 50 }
-
-					clamp_temp_variable = {
-						var = building_damage_by_missile
-						max = naval_base_tgt
-					}
-
-					if = { limit = { check_variable = { building_damage_by_missile < 1 } } set_temp_variable = { building_damage_by_missile = 1.25 } }
-
-					set_temp_variable = { missile_damage_spread = 100 }
-					divide_temp_variable = { missile_damage_spread = 15 }
-
-					multiply_temp_variable = { missile_damage_to_unit = missile_damage_spread }
-
-					set_temp_variable = { str_dam = missile_damage_to_unit }
-					multiply_temp_variable = { str_dam = 0.35 }
-					subtract_from_temp_variable = { missile_damage_to_unit = str_dam }
-					#apply the damage to the proper building
-					var:target_state = {
-						meta_effect = {
-							text = {
-								damage_building = {
-									type = naval_base
-									damage = [DAM]
+							if = {
+								limit = {
+									check_variable = { aa_defense = 0 }
 								}
+								add_to_temp_variable = { aa_defense = rocket_mult }
 							}
-							DAM = "[?building_damage_by_missile]"
 						}
-					}
-					var:victim_country = {
-						set_country_flag = {
-							flag = cruise_missile_striked
-							days = 1
-							value = 1
+
+						set_temp_variable = { missile_damage_to_unit = 3 }
+						set_temp_variable = { building_damage_by_missile = 1.25 }
+
+						set_temp_variable_to_random = {
+							var = missile_luck_mod
+							min = 0.4
+							max = 0.6
 						}
-					}
-					var:target_state = {
-						meta_effect = {
-							text = {
-								damage_units = {
-									state = THIS
-									limit = { has_country_flag = cruise_missile_striked }
-									org_damage = [ORG]
-									str_damage = [STR]
-									ratio = no
-									army = no
-									navy = yes
+
+						multiply_temp_variable = { missile_damage_to_unit = missile_luck_mod }
+						multiply_temp_variable = { building_damage_by_missile = missile_luck_mod }
+
+						if = {
+							limit = {
+								NOT = { check_variable = { aa_defense = 0 } }
+							}
+							divide_temp_variable = { missile_damage_to_unit = aa_defense }
+							divide_temp_variable = { building_damage_by_missile = aa_defense }
+						}
+
+						multiply_temp_variable = { building_damage_by_missile = 50 }
+
+						clamp_temp_variable = {
+							var = building_damage_by_missile
+							max = naval_base_tgt
+						}
+
+						if = { limit = { check_variable = { building_damage_by_missile < 1 } } set_temp_variable = { building_damage_by_missile = 1.25 } }
+
+						set_temp_variable = { missile_damage_spread = 100 }
+						divide_temp_variable = { missile_damage_spread = 15 }
+
+						multiply_temp_variable = { missile_damage_to_unit = missile_damage_spread }
+
+						set_temp_variable = { str_dam = missile_damage_to_unit }
+						multiply_temp_variable = { str_dam = 0.35 }
+						subtract_from_temp_variable = { missile_damage_to_unit = str_dam }
+						#apply the damage to the proper building
+						var:target_state = {
+							meta_effect = {
+								text = {
+									damage_building = {
+										type = naval_base
+										damage = [DAM]
+									}
 								}
+								DAM = "[?building_damage_by_missile]"
 							}
-							ORG = "[?missile_damage_to_unit]"
-							STR = "[?str_dam]"
 						}
+						var:victim_country = {
+							set_country_flag = {
+								flag = cruise_missile_striked
+								days = 1
+								value = 1
+							}
+						}
+						var:target_state = {
+							meta_effect = {
+								text = {
+									damage_units = {
+										state = THIS
+										limit = { has_country_flag = cruise_missile_striked }
+										org_damage = [ORG]
+										str_damage = [STR]
+										ratio = no
+										army = no
+										navy = yes
+									}
+								}
+								ORG = "[?missile_damage_to_unit]"
+								STR = "[?str_dam]"
+							}
+						}
+						log = "REV_RAID_END cruise_missile_port_strike limited_success victim_effects"
 					}
+					else = { log = "REV_RAID_SKIPPED cruise_missile_port_strike limited_success victim_effects invalid participant or target" }
 				}
 				actor_effects = {
 					var:actor_country = {
@@ -269,106 +277,114 @@ types = {
 			}
 			success = {
 				victim_effects = {
-					send_raid_event_to_victim = yes
-
-					var:target_state = {
-						set_temp_variable = { ROOT.aa_defense = THIS.non_damaged_building_level@anti_air_building }
-						set_temp_variable = { ROOT.radar_mult = THIS.non_damaged_building_level@radar_station }
-						set_temp_variable = { ROOT.rocket_mult = THIS.non_damaged_building_level@rocket_site }
-						set_temp_variable = { ROOT.naval_base_tgt = THIS.building_level@naval_base }
-					}
-
-					add_to_temp_variable = { radar_mult = 0.5 }
-					multiply_temp_variable = { aa_defense = radar_mult }
-					multiply_temp_variable = { rocket_mult = radar_mult }
-
 					if = {
-						limit = {
-							NOT = { check_variable = { rocket_mult = 0 } }
+						limit = { rev_raid_target_is_current = yes var:target_state = { naval_base > 0 } }
+						log = "REV_RAID_BEGIN cruise_missile_port_strike success victim_effects state=[?target_state]"
+						send_raid_event_to_victim = yes
+
+						var:target_state = {
+							rev_raid_read_missile_defenses = yes
+							set_temp_variable = { ROOT.naval_base_tgt = 0 }
+							if = {
+								limit = { naval_base > 0 }
+								set_temp_variable = { ROOT.naval_base_tgt = THIS.building_level@naval_base }
+							}
 						}
-						multiply_temp_variable = { aa_defense = rocket_mult }
+
+						add_to_temp_variable = { radar_mult = 0.5 }
+						multiply_temp_variable = { aa_defense = radar_mult }
+						multiply_temp_variable = { rocket_mult = radar_mult }
 
 						if = {
 							limit = {
-								check_variable = { aa_defense = 0 }
+								NOT = { check_variable = { rocket_mult = 0 } }
 							}
-							add_to_temp_variable = { aa_defense = rocket_mult }
-						}
-					}
+							multiply_temp_variable = { aa_defense = rocket_mult }
 
-					set_temp_variable = { missile_damage_to_unit = 3 }
-					set_temp_variable = { building_damage_by_missile = 1.25 }
-
-					set_temp_variable_to_random = {
-						var = missile_luck_mod
-						min = 0.6
-						max = 0.8
-					}
-
-					multiply_temp_variable = { missile_damage_to_unit = missile_luck_mod }
-					multiply_temp_variable = { building_damage_by_missile = missile_luck_mod }
-
-					if = {
-						limit = {
-							NOT = { check_variable = { aa_defense = 0 } }
-						}
-						divide_temp_variable = { missile_damage_to_unit = aa_defense }
-						divide_temp_variable = { building_damage_by_missile = aa_defense }
-					}
-
-					multiply_temp_variable = { building_damage_by_missile = 50 }
-
-					clamp_temp_variable = {
-						var = building_damage_by_missile
-						max = naval_base_tgt
-					}
-
-					if = { limit = { check_variable = { building_damage_by_missile < 1 } } set_temp_variable = { building_damage_by_missile = 1.25 } }
-
-					set_temp_variable = { missile_damage_spread = 100 }
-					divide_temp_variable = { missile_damage_spread = 15 }
-
-					multiply_temp_variable = { missile_damage_to_unit = missile_damage_spread }
-
-					set_temp_variable = { str_dam = missile_damage_to_unit }
-					multiply_temp_variable = { str_dam = 0.35 }
-					subtract_from_temp_variable = { missile_damage_to_unit = str_dam }
-					#apply the damage to the proper building
-					var:target_state = {
-						meta_effect = {
-							text = {
-								damage_building = {
-									type = naval_base
-									damage = [DAM]
+							if = {
+								limit = {
+									check_variable = { aa_defense = 0 }
 								}
+								add_to_temp_variable = { aa_defense = rocket_mult }
 							}
-							DAM = "[?building_damage_by_missile]"
 						}
-					}
-					var:victim_country = {
-						set_country_flag = {
-							flag = cruise_missile_striked
-							days = 1
-							value = 1
+
+						set_temp_variable = { missile_damage_to_unit = 3 }
+						set_temp_variable = { building_damage_by_missile = 1.25 }
+
+						set_temp_variable_to_random = {
+							var = missile_luck_mod
+							min = 0.6
+							max = 0.8
 						}
-					}
-					var:target_state = {
-						meta_effect = {
-							text = {
-								damage_units = {
-									state = THIS
-									limit = { has_country_flag = cruise_missile_striked }
-									org_damage = [ORG]
-									str_damage = [STR]
-									ratio = no
-									army = no
-									navy = yes
+
+						multiply_temp_variable = { missile_damage_to_unit = missile_luck_mod }
+						multiply_temp_variable = { building_damage_by_missile = missile_luck_mod }
+
+						if = {
+							limit = {
+								NOT = { check_variable = { aa_defense = 0 } }
+							}
+							divide_temp_variable = { missile_damage_to_unit = aa_defense }
+							divide_temp_variable = { building_damage_by_missile = aa_defense }
+						}
+
+						multiply_temp_variable = { building_damage_by_missile = 50 }
+
+						clamp_temp_variable = {
+							var = building_damage_by_missile
+							max = naval_base_tgt
+						}
+
+						if = { limit = { check_variable = { building_damage_by_missile < 1 } } set_temp_variable = { building_damage_by_missile = 1.25 } }
+
+						set_temp_variable = { missile_damage_spread = 100 }
+						divide_temp_variable = { missile_damage_spread = 15 }
+
+						multiply_temp_variable = { missile_damage_to_unit = missile_damage_spread }
+
+						set_temp_variable = { str_dam = missile_damage_to_unit }
+						multiply_temp_variable = { str_dam = 0.35 }
+						subtract_from_temp_variable = { missile_damage_to_unit = str_dam }
+						#apply the damage to the proper building
+						var:target_state = {
+							meta_effect = {
+								text = {
+									damage_building = {
+										type = naval_base
+										damage = [DAM]
+									}
 								}
+								DAM = "[?building_damage_by_missile]"
 							}
-							ORG = "[?missile_damage_to_unit]"
-							STR = "[?str_dam]"
 						}
+						var:victim_country = {
+							set_country_flag = {
+								flag = cruise_missile_striked
+								days = 1
+								value = 1
+							}
+						}
+						var:target_state = {
+							meta_effect = {
+								text = {
+									damage_units = {
+										state = THIS
+										limit = { has_country_flag = cruise_missile_striked }
+										org_damage = [ORG]
+										str_damage = [STR]
+										ratio = no
+										army = no
+										navy = yes
+									}
+								}
+								ORG = "[?missile_damage_to_unit]"
+								STR = "[?str_dam]"
+							}
+						}
+						log = "REV_RAID_END cruise_missile_port_strike success victim_effects"
 					}
+					else = { log = "REV_RAID_SKIPPED cruise_missile_port_strike success victim_effects invalid participant or target" }
 				}
 				actor_effects = {
 					var:actor_country = {
@@ -383,106 +399,114 @@ types = {
 			}
 			critical_success = {
 				victim_effects = {
-					send_raid_event_to_victim = yes
-
-					var:target_state = {
-						set_temp_variable = { ROOT.aa_defense = THIS.non_damaged_building_level@anti_air_building }
-						set_temp_variable = { ROOT.radar_mult = THIS.non_damaged_building_level@radar_station }
-						set_temp_variable = { ROOT.rocket_mult = THIS.non_damaged_building_level@rocket_site }
-						set_temp_variable = { ROOT.naval_base_tgt = THIS.building_level@naval_base }
-					}
-
-					add_to_temp_variable = { radar_mult = 0.5 }
-					multiply_temp_variable = { aa_defense = radar_mult }
-					multiply_temp_variable = { rocket_mult = radar_mult }
-
 					if = {
-						limit = {
-							NOT = { check_variable = { rocket_mult = 0 } }
+						limit = { rev_raid_target_is_current = yes var:target_state = { naval_base > 0 } }
+						log = "REV_RAID_BEGIN cruise_missile_port_strike critical_success victim_effects state=[?target_state]"
+						send_raid_event_to_victim = yes
+
+						var:target_state = {
+							rev_raid_read_missile_defenses = yes
+							set_temp_variable = { ROOT.naval_base_tgt = 0 }
+							if = {
+								limit = { naval_base > 0 }
+								set_temp_variable = { ROOT.naval_base_tgt = THIS.building_level@naval_base }
+							}
 						}
-						multiply_temp_variable = { aa_defense = rocket_mult }
+
+						add_to_temp_variable = { radar_mult = 0.5 }
+						multiply_temp_variable = { aa_defense = radar_mult }
+						multiply_temp_variable = { rocket_mult = radar_mult }
 
 						if = {
 							limit = {
-								check_variable = { aa_defense = 0 }
+								NOT = { check_variable = { rocket_mult = 0 } }
 							}
-							add_to_temp_variable = { aa_defense = rocket_mult }
-						}
-					}
+							multiply_temp_variable = { aa_defense = rocket_mult }
 
-					set_temp_variable = { missile_damage_to_unit = 3 }
-					set_temp_variable = { building_damage_by_missile = 1.25 }
-
-					set_temp_variable_to_random = {
-						var = missile_luck_mod
-						min = 0.8
-						max = 1
-					}
-
-					multiply_temp_variable = { missile_damage_to_unit = missile_luck_mod }
-					multiply_temp_variable = { building_damage_by_missile = missile_luck_mod }
-
-					if = {
-						limit = {
-							NOT = { check_variable = { aa_defense = 0 } }
-						}
-						divide_temp_variable = { missile_damage_to_unit = aa_defense }
-						divide_temp_variable = { building_damage_by_missile = aa_defense }
-					}
-
-					multiply_temp_variable = { building_damage_by_missile = 50 }
-
-					clamp_temp_variable = {
-						var = building_damage_by_missile
-						max = naval_base_tgt
-					}
-
-					if = { limit = { check_variable = { building_damage_by_missile < 1 } } set_temp_variable = { building_damage_by_missile = 1.25 } }
-
-					set_temp_variable = { missile_damage_spread = 100 }
-					divide_temp_variable = { missile_damage_spread = 15 }
-
-					multiply_temp_variable = { missile_damage_to_unit = missile_damage_spread }
-
-					set_temp_variable = { str_dam = missile_damage_to_unit }
-					multiply_temp_variable = { str_dam = 0.35 }
-					subtract_from_temp_variable = { missile_damage_to_unit = str_dam }
-					#apply the damage to the proper building
-					var:target_state = {
-						meta_effect = {
-							text = {
-								damage_building = {
-									type = naval_base
-									damage = [DAM]
+							if = {
+								limit = {
+									check_variable = { aa_defense = 0 }
 								}
+								add_to_temp_variable = { aa_defense = rocket_mult }
 							}
-							DAM = "[?building_damage_by_missile]"
 						}
-					}
-					var:victim_country = {
-						set_country_flag = {
-							flag = cruise_missile_striked
-							days = 1
-							value = 1
+
+						set_temp_variable = { missile_damage_to_unit = 3 }
+						set_temp_variable = { building_damage_by_missile = 1.25 }
+
+						set_temp_variable_to_random = {
+							var = missile_luck_mod
+							min = 0.8
+							max = 1
 						}
-					}
-					var:target_state = {
-						meta_effect = {
-							text = {
-								damage_units = {
-									state = THIS
-									limit = { has_country_flag = cruise_missile_striked }
-									org_damage = [ORG]
-									str_damage = [STR]
-									ratio = no
-									army = no
-									navy = yes
+
+						multiply_temp_variable = { missile_damage_to_unit = missile_luck_mod }
+						multiply_temp_variable = { building_damage_by_missile = missile_luck_mod }
+
+						if = {
+							limit = {
+								NOT = { check_variable = { aa_defense = 0 } }
+							}
+							divide_temp_variable = { missile_damage_to_unit = aa_defense }
+							divide_temp_variable = { building_damage_by_missile = aa_defense }
+						}
+
+						multiply_temp_variable = { building_damage_by_missile = 50 }
+
+						clamp_temp_variable = {
+							var = building_damage_by_missile
+							max = naval_base_tgt
+						}
+
+						if = { limit = { check_variable = { building_damage_by_missile < 1 } } set_temp_variable = { building_damage_by_missile = 1.25 } }
+
+						set_temp_variable = { missile_damage_spread = 100 }
+						divide_temp_variable = { missile_damage_spread = 15 }
+
+						multiply_temp_variable = { missile_damage_to_unit = missile_damage_spread }
+
+						set_temp_variable = { str_dam = missile_damage_to_unit }
+						multiply_temp_variable = { str_dam = 0.35 }
+						subtract_from_temp_variable = { missile_damage_to_unit = str_dam }
+						#apply the damage to the proper building
+						var:target_state = {
+							meta_effect = {
+								text = {
+									damage_building = {
+										type = naval_base
+										damage = [DAM]
+									}
 								}
+								DAM = "[?building_damage_by_missile]"
 							}
-							ORG = "[?missile_damage_to_unit]"
-							STR = "[?str_dam]"
 						}
+						var:victim_country = {
+							set_country_flag = {
+								flag = cruise_missile_striked
+								days = 1
+								value = 1
+							}
+						}
+						var:target_state = {
+							meta_effect = {
+								text = {
+									damage_units = {
+										state = THIS
+										limit = { has_country_flag = cruise_missile_striked }
+										org_damage = [ORG]
+										str_damage = [STR]
+										ratio = no
+										army = no
+										navy = yes
+									}
+								}
+								ORG = "[?missile_damage_to_unit]"
+								STR = "[?str_dam]"
+							}
+						}
+						log = "REV_RAID_END cruise_missile_port_strike critical_success victim_effects"
 					}
+					else = { log = "REV_RAID_SKIPPED cruise_missile_port_strike critical_success victim_effects invalid participant or target" }
 				}
 				actor_effects = {
 					var:actor_country = {
@@ -756,10 +780,16 @@ types = {
 			failure = {
 
 				victim_effects = {
-					# Effects on target
-					var:target_state = {
+					if = {
+						limit = { rev_raid_target_is_current = yes }
+						log = "REV_RAID_BEGIN beach_landing_preparation failure victim_effects state=[?target_state]"
+						# Effects on target
+						var:target_state = {
 
+						}
+						log = "REV_RAID_END beach_landing_preparation failure victim_effects"
 					}
+					else = { log = "REV_RAID_SKIPPED beach_landing_preparation failure victim_effects invalid participant or target" }
 				}
 				actor_effects = {
 
@@ -781,16 +811,22 @@ types = {
 			}
 			limited_success = {
 				victim_effects = {
-					var:target_state = {
-						add_dynamic_modifier = {
-							modifier = beach_landing_preparation_modifier
-							days = 5
+					if = {
+						limit = { rev_raid_target_is_current = yes }
+						log = "REV_RAID_BEGIN beach_landing_preparation limited_success victim_effects state=[?target_state]"
+						var:target_state = {
+							add_dynamic_modifier = {
+								modifier = beach_landing_preparation_modifier
+								days = 5
+							}
+							damage_building = {
+								type = coastal_bunker
+								damage = 1
+							}
 						}
-						damage_building = {
-							type = coastal_bunker
-							damage = 1
-						}
+						log = "REV_RAID_END beach_landing_preparation limited_success victim_effects"
 					}
+					else = { log = "REV_RAID_SKIPPED beach_landing_preparation limited_success victim_effects invalid participant or target" }
 				}
 				actor_effects = {
 
@@ -811,16 +847,22 @@ types = {
 			}
 			success = {
 				victim_effects = {
-					var:target_state = {
-						add_dynamic_modifier = {
-							modifier = beach_landing_preparation_modifier
-							days = 10
+					if = {
+						limit = { rev_raid_target_is_current = yes }
+						log = "REV_RAID_BEGIN beach_landing_preparation success victim_effects state=[?target_state]"
+						var:target_state = {
+							add_dynamic_modifier = {
+								modifier = beach_landing_preparation_modifier
+								days = 10
+							}
+							damage_building = {
+								type = coastal_bunker
+								damage = 3
+							}
 						}
-						damage_building = {
-							type = coastal_bunker
-							damage = 3
-						}
+						log = "REV_RAID_END beach_landing_preparation success victim_effects"
 					}
+					else = { log = "REV_RAID_SKIPPED beach_landing_preparation success victim_effects invalid participant or target" }
 				}
 				actor_effects = {
 					# Damage to unit
@@ -848,16 +890,22 @@ types = {
 			}
 			critical_success = {
 				victim_effects = {
-					var:target_state = {
-						add_dynamic_modifier = {
-							modifier = beach_landing_preparation_modifier
-							days = 20
+					if = {
+						limit = { rev_raid_target_is_current = yes }
+						log = "REV_RAID_BEGIN beach_landing_preparation critical_success victim_effects state=[?target_state]"
+						var:target_state = {
+							add_dynamic_modifier = {
+								modifier = beach_landing_preparation_modifier
+								days = 20
+							}
+							damage_building = {
+								type = coastal_bunker
+								damage = 5
+							}
 						}
-						damage_building = {
-							type = coastal_bunker
-							damage = 5
-						}
+						log = "REV_RAID_END beach_landing_preparation critical_success victim_effects"
 					}
+					else = { log = "REV_RAID_SKIPPED beach_landing_preparation critical_success victim_effects invalid participant or target" }
 				}
 				actor_effects = {
 					# Damage to unit
@@ -1200,88 +1248,92 @@ types = {
 		success_levels = {
 			failure = {
 				actor_effects = {
-
-					#Random plane loss starting value. The max value will vary based on the success level
-					set_temp_variable = { raid_planes_lost = 0 }
-
-					set_temp_variable_to_random = {
-						var = raid_planes_lost
-						max = 8
-					}
-
-					var:target_state = {
-						set_temp_variable = { ROOT.aa_defense = THIS.non_damaged_building_level@anti_air_building }
-						set_temp_variable = { ROOT.radar_mult = THIS.non_damaged_building_level@radar_station }
-						set_temp_variable = { ROOT.rocket_mult = THIS.non_damaged_building_level@rocket_site }
-					}
-
-					add_to_temp_variable = { radar_mult = 0.5 }
-					multiply_temp_variable = { aa_defense = radar_mult }
-					multiply_temp_variable = { rocket_mult = radar_mult }
-
 					if = {
-						limit = {
-							NOT = { check_variable = { rocket_mult = 0 } }
-						}
-						multiply_temp_variable = { aa_defense = rocket_mult }
+						limit = { rev_raid_target_is_current = yes }
+						log = "REV_RAID_BEGIN canal_bombing_raid failure actor_effects state=[?target_state]"
 
-						if = {
-							limit = {
-								check_variable = { aa_defense = 0 }
-							}
-							add_to_temp_variable = { aa_defense = rocket_mult }
-						}
-					}
+						#Random plane loss starting value. The max value will vary based on the success level
+						set_temp_variable = { raid_planes_lost = 0 }
 
-					if = { limit = { check_variable = { aa_defense = 0 } } add_to_temp_variable = { aa_defense = 1 } }
-
-					multiply_temp_variable = { raid_planes_lost = aa_defense }
-
-					#if at war, increase the losses, varying based on raid success
-					if = {
-						limit = {
-							var:actor_country = { has_war_with = var:ROOT.victim_country }
-						}
-						multiply_temp_variable = { raid_planes_lost = 1.5 }
-					} else = {
-						#66% chance on dead planes here, since raid was a failure
 						set_temp_variable_to_random = {
-							var = random_chance_on_dead_planes
-							max = 2
-							integer = yes
+							var = raid_planes_lost
+							max = 8
 						}
-						if = { limit = { check_variable = { random_chance_on_dead_planes = 2 } } subtract_from_temp_variable = { random_chance_on_dead_planes = 1 } }
-						multiply_temp_variable = { raid_planes_lost = random_chance_on_dead_planes }
-					}
 
-					#clamp after round, just in case some black magic made this negative
-					clamp_temp_variable = {
-						var = raid_planes_lost
-						min = 0
-					}
-
-					round_temp_variable = raid_planes_lost
-
-					hidden_effect = {
-						raid_damage_units = {
-							plane_loss = raid_planes_lost
-							ratio = no
+						var:target_state = {
+							rev_raid_read_missile_defenses = yes
 						}
-					}
 
-					custom_effect_tooltip = {
-						localization_key = plane_raid_losses_tt
-						LOSSES = [?raid_planes_lost]
-					}
-					#remove political power if the nation is not a war with the target
-					var:actor_country = {
+						add_to_temp_variable = { radar_mult = 0.5 }
+						multiply_temp_variable = { aa_defense = radar_mult }
+						multiply_temp_variable = { rocket_mult = radar_mult }
+
 						if = {
 							limit = {
-								NOT = { has_war_with = var:ROOT.victim_country }
+								NOT = { check_variable = { rocket_mult = 0 } }
 							}
-							add_political_power = -100
+							multiply_temp_variable = { aa_defense = rocket_mult }
+
+							if = {
+								limit = {
+									check_variable = { aa_defense = 0 }
+								}
+								add_to_temp_variable = { aa_defense = rocket_mult }
+							}
 						}
+
+						if = { limit = { check_variable = { aa_defense = 0 } } add_to_temp_variable = { aa_defense = 1 } }
+
+						multiply_temp_variable = { raid_planes_lost = aa_defense }
+
+						#if at war, increase the losses, varying based on raid success
+						if = {
+							limit = {
+								var:actor_country = { has_war_with = var:ROOT.victim_country }
+							}
+							multiply_temp_variable = { raid_planes_lost = 1.5 }
+						} else = {
+							#66% chance on dead planes here, since raid was a failure
+							set_temp_variable_to_random = {
+								var = random_chance_on_dead_planes
+								max = 2
+								integer = yes
+							}
+							if = { limit = { check_variable = { random_chance_on_dead_planes = 2 } } subtract_from_temp_variable = { random_chance_on_dead_planes = 1 } }
+							multiply_temp_variable = { raid_planes_lost = random_chance_on_dead_planes }
+						}
+
+						#clamp after round, just in case some black magic made this negative
+						clamp_temp_variable = {
+							var = raid_planes_lost
+							min = 0
+						}
+
+						round_temp_variable = raid_planes_lost
+
+						hidden_effect = {
+							raid_damage_units = {
+								plane_loss = raid_planes_lost
+								ratio = no
+							}
+						}
+
+						custom_effect_tooltip = {
+							localization_key = plane_raid_losses_tt
+							LOSSES = [?raid_planes_lost]
+						}
+						#remove political power if the nation is not a war with the target
+						var:actor_country = {
+							if = {
+								limit = {
+									NOT = { has_war_with = var:ROOT.victim_country }
+								}
+								add_political_power = -100
+							}
+						}
+						log = "REV_RAID_END canal_bombing_raid failure actor_effects"
 					}
+					else = { log = "REV_RAID_SKIPPED canal_bombing_raid failure actor_effects invalid participant or target" }
 				}
 				victim_effects = {
 
@@ -1289,446 +1341,470 @@ types = {
 			}
 			limited_success = {
 				victim_effects = {
-					var:target_state = {
-						set_temp_variable = { ROOT.aa_defense = THIS.non_damaged_building_level@anti_air_building }
-						set_temp_variable = { ROOT.radar_mult = THIS.non_damaged_building_level@radar_station }
-						set_temp_variable = { ROOT.rocket_mult = THIS.non_damaged_building_level@rocket_site }
-					}
-
-					add_to_temp_variable = { radar_mult = 0.5 }
-					multiply_temp_variable = { aa_defense = radar_mult }
-					multiply_temp_variable = { rocket_mult = radar_mult }
-
 					if = {
-						limit = {
-							NOT = { check_variable = { rocket_mult = 0 } }
+						limit = { rev_raid_target_is_current = yes }
+						log = "REV_RAID_BEGIN canal_bombing_raid limited_success victim_effects state=[?target_state]"
+						var:target_state = {
+							rev_raid_read_missile_defenses = yes
 						}
-						multiply_temp_variable = { aa_defense = rocket_mult }
+
+						add_to_temp_variable = { radar_mult = 0.5 }
+						multiply_temp_variable = { aa_defense = radar_mult }
+						multiply_temp_variable = { rocket_mult = radar_mult }
 
 						if = {
 							limit = {
-								check_variable = { aa_defense = 0 }
+								NOT = { check_variable = { rocket_mult = 0 } }
 							}
-							add_to_temp_variable = { aa_defense = rocket_mult }
-						}
-					}
-					#scale this based on success level
-					set_temp_variable = { building_damage_by_missile = 0.5 }
+							multiply_temp_variable = { aa_defense = rocket_mult }
 
-					set_temp_variable_to_random = {
-						var = missile_luck_mod
-						min = 0.4
-						max = 0.6
-					}
-
-					multiply_temp_variable = { building_damage_by_missile = missile_luck_mod }
-
-					if = {
-						limit = {
-							check_variable = { aa_defense > 0 }
-						}
-						divide_temp_variable = { building_damage_by_missile = aa_defense }
-					}
-
-					multiply_temp_variable = { building_damage_by_missile = 50 }
-
-					clamp_temp_variable = {
-						var = building_damage_by_missile
-						max = 0.25
-					}
-
-					#ensure any raid does a minium of 1 damage
-					if = { limit = { check_variable = { building_damage_by_missile < 0.15 } } set_temp_variable = { building_damage_by_missile = 0.15 } }
-
-					#apply the damage to the proper building
-					var:target_state = {
-						meta_effect = {
-							text = {
-								damage_building = {
-									tags = locks_building
-									damage = [DAM]
-									province = var:ROOT.target_province
+							if = {
+								limit = {
+									check_variable = { aa_defense = 0 }
 								}
+								add_to_temp_variable = { aa_defense = rocket_mult }
 							}
-							DAM = "[?building_damage_by_missile]"
 						}
+						#scale this based on success level
+						set_temp_variable = { building_damage_by_missile = 0.5 }
+
+						set_temp_variable_to_random = {
+							var = missile_luck_mod
+							min = 0.4
+							max = 0.6
+						}
+
+						multiply_temp_variable = { building_damage_by_missile = missile_luck_mod }
+
+						if = {
+							limit = {
+								check_variable = { aa_defense > 0 }
+							}
+							divide_temp_variable = { building_damage_by_missile = aa_defense }
+						}
+
+						multiply_temp_variable = { building_damage_by_missile = 50 }
+
+						clamp_temp_variable = {
+							var = building_damage_by_missile
+							max = 0.25
+						}
+
+						#ensure any raid does a minium of 1 damage
+						if = { limit = { check_variable = { building_damage_by_missile < 0.15 } } set_temp_variable = { building_damage_by_missile = 0.15 } }
+
+						#apply the damage to the proper building
+						var:target_state = {
+							meta_effect = {
+								text = {
+									damage_building = {
+										tags = locks_building
+										damage = [DAM]
+										province = var:ROOT.target_province
+									}
+								}
+								DAM = "[?building_damage_by_missile]"
+							}
+						}
+						log = "REV_RAID_END canal_bombing_raid limited_success victim_effects"
 					}
+					else = { log = "REV_RAID_SKIPPED canal_bombing_raid limited_success victim_effects invalid participant or target" }
 				}
 				actor_effects = {
-					#Random plane loss starting value. The max value will vary based on the success level
-					set_temp_variable = { raid_planes_lost = 0 }
-
-					set_temp_variable_to_random = {
-						var = raid_planes_lost
-						max = 5
-					}
-
-					var:target_state = {
-						set_temp_variable = { ROOT.aa_defense = THIS.non_damaged_building_level@anti_air_building }
-						set_temp_variable = { ROOT.radar_mult = THIS.non_damaged_building_level@radar_station }
-						set_temp_variable = { ROOT.rocket_mult = THIS.non_damaged_building_level@rocket_site }
-					}
-
-					add_to_temp_variable = { radar_mult = 0.5 }
-					multiply_temp_variable = { aa_defense = radar_mult }
-					multiply_temp_variable = { rocket_mult = radar_mult }
-
 					if = {
-						limit = {
-							NOT = { check_variable = { rocket_mult = 0 } }
-						}
-						multiply_temp_variable = { aa_defense = rocket_mult }
+						limit = { rev_raid_target_is_current = yes }
+						log = "REV_RAID_BEGIN canal_bombing_raid limited_success actor_effects state=[?target_state]"
+						#Random plane loss starting value. The max value will vary based on the success level
+						set_temp_variable = { raid_planes_lost = 0 }
 
-						if = {
-							limit = {
-								check_variable = { aa_defense = 0 }
-							}
-							add_to_temp_variable = { aa_defense = rocket_mult }
-						}
-					}
-
-					multiply_temp_variable = { raid_planes_lost = aa_defense }
-
-					#if at war, increase the losses, varying based on raid success
-					if = {
-						limit = {
-							var:actor_country = { has_war_with = var:ROOT.victim_country }
-						}
-						multiply_temp_variable = { raid_planes_lost = 1.25 }
-					} else = {
-						#50% chance on dead planes here, since raid was a limited success
 						set_temp_variable_to_random = {
-							var = random_chance_on_dead_planes
-							max = 1
-							integer = yes
+							var = raid_planes_lost
+							max = 5
 						}
-						multiply_temp_variable = { raid_planes_lost = random_chance_on_dead_planes }
-					}
 
-					#clamp after round, just in case some black magic made this negative
-					clamp_temp_variable = {
-						var = raid_planes_lost
-						min = 0
-					}
-
-					round_temp_variable = raid_planes_lost
-
-					hidden_effect = {
-						raid_damage_units = {
-							plane_loss = raid_planes_lost
-							ratio = no
+						var:target_state = {
+							rev_raid_read_missile_defenses = yes
 						}
-					}
 
-					custom_effect_tooltip = {
-						localization_key = plane_raid_losses_tt
-						LOSSES = [?raid_planes_lost]
-					}
-					#remove political power if the nation is not a war with the target
-					var:actor_country = {
+						add_to_temp_variable = { radar_mult = 0.5 }
+						multiply_temp_variable = { aa_defense = radar_mult }
+						multiply_temp_variable = { rocket_mult = radar_mult }
+
 						if = {
 							limit = {
-								NOT = { has_war_with = var:ROOT.victim_country }
+								NOT = { check_variable = { rocket_mult = 0 } }
 							}
-							add_political_power = -300
+							multiply_temp_variable = { aa_defense = rocket_mult }
+
+							if = {
+								limit = {
+									check_variable = { aa_defense = 0 }
+								}
+								add_to_temp_variable = { aa_defense = rocket_mult }
+							}
 						}
+
+						multiply_temp_variable = { raid_planes_lost = aa_defense }
+
+						#if at war, increase the losses, varying based on raid success
+						if = {
+							limit = {
+								var:actor_country = { has_war_with = var:ROOT.victim_country }
+							}
+							multiply_temp_variable = { raid_planes_lost = 1.25 }
+						} else = {
+							#50% chance on dead planes here, since raid was a limited success
+							set_temp_variable_to_random = {
+								var = random_chance_on_dead_planes
+								max = 1
+								integer = yes
+							}
+							multiply_temp_variable = { raid_planes_lost = random_chance_on_dead_planes }
+						}
+
+						#clamp after round, just in case some black magic made this negative
+						clamp_temp_variable = {
+							var = raid_planes_lost
+							min = 0
+						}
+
+						round_temp_variable = raid_planes_lost
+
+						hidden_effect = {
+							raid_damage_units = {
+								plane_loss = raid_planes_lost
+								ratio = no
+							}
+						}
+
+						custom_effect_tooltip = {
+							localization_key = plane_raid_losses_tt
+							LOSSES = [?raid_planes_lost]
+						}
+						#remove political power if the nation is not a war with the target
+						var:actor_country = {
+							if = {
+								limit = {
+									NOT = { has_war_with = var:ROOT.victim_country }
+								}
+								add_political_power = -300
+							}
+						}
+						log = "REV_RAID_END canal_bombing_raid limited_success actor_effects"
 					}
+					else = { log = "REV_RAID_SKIPPED canal_bombing_raid limited_success actor_effects invalid participant or target" }
 				}
 			}
 			success = {
 				victim_effects = {
-					var:target_state = {
-						set_temp_variable = { ROOT.aa_defense = THIS.non_damaged_building_level@anti_air_building }
-						set_temp_variable = { ROOT.radar_mult = THIS.non_damaged_building_level@radar_station }
-						set_temp_variable = { ROOT.rocket_mult = THIS.non_damaged_building_level@rocket_site }
-					}
-
-					add_to_temp_variable = { radar_mult = 0.5 }
-					multiply_temp_variable = { aa_defense = radar_mult }
-					multiply_temp_variable = { rocket_mult = radar_mult }
-
 					if = {
-						limit = {
-							NOT = { check_variable = { rocket_mult = 0 } }
+						limit = { rev_raid_target_is_current = yes }
+						log = "REV_RAID_BEGIN canal_bombing_raid success victim_effects state=[?target_state]"
+						var:target_state = {
+							rev_raid_read_missile_defenses = yes
 						}
-						multiply_temp_variable = { aa_defense = rocket_mult }
+
+						add_to_temp_variable = { radar_mult = 0.5 }
+						multiply_temp_variable = { aa_defense = radar_mult }
+						multiply_temp_variable = { rocket_mult = radar_mult }
 
 						if = {
 							limit = {
-								check_variable = { aa_defense = 0 }
+								NOT = { check_variable = { rocket_mult = 0 } }
 							}
-							add_to_temp_variable = { aa_defense = rocket_mult }
-						}
-					}
-					#scale this based on success level
-					set_temp_variable = { building_damage_by_missile = 0.5 }
+							multiply_temp_variable = { aa_defense = rocket_mult }
 
-					set_temp_variable_to_random = {
-						var = missile_luck_mod
-						min = 0.6
-						max = 0.8
-					}
-
-					multiply_temp_variable = { building_damage_by_missile = missile_luck_mod }
-
-					if = {
-						limit = {
-							check_variable = { aa_defense > 0 }
-						}
-						divide_temp_variable = { building_damage_by_missile = aa_defense }
-					}
-
-					multiply_temp_variable = { building_damage_by_missile = 50 }
-
-					clamp_temp_variable = {
-						var = building_damage_by_missile
-						max = 0.5
-					}
-
-					#ensure any raid does a minium of 1 damage
-					if = { limit = { check_variable = { building_damage_by_missile < 0.35 } } set_temp_variable = { building_damage_by_missile = 0.35 } }
-
-					#apply the damage to the proper building
-					var:target_state = {
-						meta_effect = {
-							text = {
-								damage_building = {
-									tags = locks_building
-									damage = [DAM]
-									province = var:ROOT.target_province
+							if = {
+								limit = {
+									check_variable = { aa_defense = 0 }
 								}
+								add_to_temp_variable = { aa_defense = rocket_mult }
 							}
-							DAM = "[?building_damage_by_missile]"
 						}
+						#scale this based on success level
+						set_temp_variable = { building_damage_by_missile = 0.5 }
+
+						set_temp_variable_to_random = {
+							var = missile_luck_mod
+							min = 0.6
+							max = 0.8
+						}
+
+						multiply_temp_variable = { building_damage_by_missile = missile_luck_mod }
+
+						if = {
+							limit = {
+								check_variable = { aa_defense > 0 }
+							}
+							divide_temp_variable = { building_damage_by_missile = aa_defense }
+						}
+
+						multiply_temp_variable = { building_damage_by_missile = 50 }
+
+						clamp_temp_variable = {
+							var = building_damage_by_missile
+							max = 0.5
+						}
+
+						#ensure any raid does a minium of 1 damage
+						if = { limit = { check_variable = { building_damage_by_missile < 0.35 } } set_temp_variable = { building_damage_by_missile = 0.35 } }
+
+						#apply the damage to the proper building
+						var:target_state = {
+							meta_effect = {
+								text = {
+									damage_building = {
+										tags = locks_building
+										damage = [DAM]
+										province = var:ROOT.target_province
+									}
+								}
+								DAM = "[?building_damage_by_missile]"
+							}
+						}
+						log = "REV_RAID_END canal_bombing_raid success victim_effects"
 					}
+					else = { log = "REV_RAID_SKIPPED canal_bombing_raid success victim_effects invalid participant or target" }
 				}
 				actor_effects = {
-					#Random plane loss starting value. The max value will vary based on the success level
-					set_temp_variable = { raid_planes_lost = 0 }
-
-					set_temp_variable_to_random = {
-						var = raid_planes_lost
-						max = 3
-					}
-
-					var:target_state = {
-						set_temp_variable = { ROOT.aa_defense = THIS.non_damaged_building_level@anti_air_building }
-						set_temp_variable = { ROOT.radar_mult = THIS.non_damaged_building_level@radar_station }
-						set_temp_variable = { ROOT.rocket_mult = THIS.non_damaged_building_level@rocket_site }
-					}
-
-					add_to_temp_variable = { radar_mult = 0.5 }
-					multiply_temp_variable = { aa_defense = radar_mult }
-					multiply_temp_variable = { rocket_mult = radar_mult }
-
 					if = {
-						limit = {
-							NOT = { check_variable = { rocket_mult = 0 } }
-						}
-						multiply_temp_variable = { aa_defense = rocket_mult }
+						limit = { rev_raid_target_is_current = yes }
+						log = "REV_RAID_BEGIN canal_bombing_raid success actor_effects state=[?target_state]"
+						#Random plane loss starting value. The max value will vary based on the success level
+						set_temp_variable = { raid_planes_lost = 0 }
 
-						if = {
-							limit = {
-								check_variable = { aa_defense = 0 }
-							}
-							add_to_temp_variable = { aa_defense = rocket_mult }
-						}
-					}
-
-					multiply_temp_variable = { raid_planes_lost = aa_defense }
-
-					#if at war, increase the losses, varying based on raid success
-					if = {
-						limit = {
-							var:actor_country = { has_war_with = var:ROOT.victim_country }
-						}
-						multiply_temp_variable = { raid_planes_lost = 1.15 }
-					} else = {
-						#33% chance on dead planes here
 						set_temp_variable_to_random = {
-							var = random_chance_on_dead_planes
-							max = 1
-							integer = yes
+							var = raid_planes_lost
+							max = 3
 						}
-						if = { limit = { NOT = { check_variable = { random_chance_on_dead_planes = 1 } } } set_temp_variable = { random_chance_on_dead_planes = 0 } }
-						multiply_temp_variable = { raid_planes_lost = random_chance_on_dead_planes }
-					}
 
-					#clamp after round, just in case some black magic made this negative
-					clamp_temp_variable = {
-						var = raid_planes_lost
-						min = 0
-					}
-
-					round_temp_variable = raid_planes_lost
-
-					hidden_effect = {
-						raid_damage_units = {
-							plane_loss = raid_planes_lost
-							ratio = no
+						var:target_state = {
+							rev_raid_read_missile_defenses = yes
 						}
-					}
 
-					custom_effect_tooltip = {
-						localization_key = plane_raid_losses_tt
-						LOSSES = [?raid_planes_lost]
-					}
-					#remove political power if the nation is not a war with the target
-					var:actor_country = {
+						add_to_temp_variable = { radar_mult = 0.5 }
+						multiply_temp_variable = { aa_defense = radar_mult }
+						multiply_temp_variable = { rocket_mult = radar_mult }
+
 						if = {
 							limit = {
-								NOT = { has_war_with = var:ROOT.victim_country }
+								NOT = { check_variable = { rocket_mult = 0 } }
 							}
-							add_political_power = -300
+							multiply_temp_variable = { aa_defense = rocket_mult }
+
+							if = {
+								limit = {
+									check_variable = { aa_defense = 0 }
+								}
+								add_to_temp_variable = { aa_defense = rocket_mult }
+							}
 						}
+
+						multiply_temp_variable = { raid_planes_lost = aa_defense }
+
+						#if at war, increase the losses, varying based on raid success
+						if = {
+							limit = {
+								var:actor_country = { has_war_with = var:ROOT.victim_country }
+							}
+							multiply_temp_variable = { raid_planes_lost = 1.15 }
+						} else = {
+							#33% chance on dead planes here
+							set_temp_variable_to_random = {
+								var = random_chance_on_dead_planes
+								max = 1
+								integer = yes
+							}
+							if = { limit = { NOT = { check_variable = { random_chance_on_dead_planes = 1 } } } set_temp_variable = { random_chance_on_dead_planes = 0 } }
+							multiply_temp_variable = { raid_planes_lost = random_chance_on_dead_planes }
+						}
+
+						#clamp after round, just in case some black magic made this negative
+						clamp_temp_variable = {
+							var = raid_planes_lost
+							min = 0
+						}
+
+						round_temp_variable = raid_planes_lost
+
+						hidden_effect = {
+							raid_damage_units = {
+								plane_loss = raid_planes_lost
+								ratio = no
+							}
+						}
+
+						custom_effect_tooltip = {
+							localization_key = plane_raid_losses_tt
+							LOSSES = [?raid_planes_lost]
+						}
+						#remove political power if the nation is not a war with the target
+						var:actor_country = {
+							if = {
+								limit = {
+									NOT = { has_war_with = var:ROOT.victim_country }
+								}
+								add_political_power = -300
+							}
+						}
+						log = "REV_RAID_END canal_bombing_raid success actor_effects"
 					}
+					else = { log = "REV_RAID_SKIPPED canal_bombing_raid success actor_effects invalid participant or target" }
 				}
 			}
 			critical_success = {
 				victim_effects = {
-					var:target_state = {
-						set_temp_variable = { ROOT.aa_defense = THIS.non_damaged_building_level@anti_air_building }
-						set_temp_variable = { ROOT.radar_mult = THIS.non_damaged_building_level@radar_station }
-						set_temp_variable = { ROOT.rocket_mult = THIS.non_damaged_building_level@rocket_site }
-					}
-
-					add_to_temp_variable = { radar_mult = 0.5 }
-					multiply_temp_variable = { aa_defense = radar_mult }
-					multiply_temp_variable = { rocket_mult = radar_mult }
-
 					if = {
-						limit = {
-							NOT = { check_variable = { rocket_mult = 0 } }
+						limit = { rev_raid_target_is_current = yes }
+						log = "REV_RAID_BEGIN canal_bombing_raid critical_success victim_effects state=[?target_state]"
+						var:target_state = {
+							rev_raid_read_missile_defenses = yes
 						}
-						multiply_temp_variable = { aa_defense = rocket_mult }
+
+						add_to_temp_variable = { radar_mult = 0.5 }
+						multiply_temp_variable = { aa_defense = radar_mult }
+						multiply_temp_variable = { rocket_mult = radar_mult }
 
 						if = {
 							limit = {
-								check_variable = { aa_defense = 0 }
+								NOT = { check_variable = { rocket_mult = 0 } }
 							}
-							add_to_temp_variable = { aa_defense = rocket_mult }
-						}
-					}
-					#scale this based on success level
-					set_temp_variable = { building_damage_by_missile = 0.5 }
+							multiply_temp_variable = { aa_defense = rocket_mult }
 
-					set_temp_variable_to_random = {
-						var = missile_luck_mod
-						min = 0.8
-						max = 1
-					}
-
-					multiply_temp_variable = { building_damage_by_missile = missile_luck_mod }
-
-					if = {
-						limit = {
-							check_variable = { aa_defense > 0 }
-						}
-						divide_temp_variable = { building_damage_by_missile = aa_defense }
-					}
-
-					multiply_temp_variable = { building_damage_by_missile = 50 }
-
-					clamp_temp_variable = {
-						var = building_damage_by_missile
-						max = 1
-					}
-
-					#ensure any raid does a minium of 1 damage
-					if = { limit = { check_variable = { building_damage_by_missile < 0.55 } } set_temp_variable = { building_damage_by_missile = 0.55 } }
-
-					#apply the damage to the proper building
-					var:target_state = {
-						meta_effect = {
-							text = {
-								damage_building = {
-									tags = locks_building
-									damage = [DAM]
-									province = var:ROOT.target_province
+							if = {
+								limit = {
+									check_variable = { aa_defense = 0 }
 								}
+								add_to_temp_variable = { aa_defense = rocket_mult }
 							}
-							DAM = "[?building_damage_by_missile]"
 						}
-					}
-				}
-				actor_effects = {
-					#Random plane loss starting value. The max value will vary based on the success level
-					set_temp_variable = { raid_planes_lost = 0 }
+						#scale this based on success level
+						set_temp_variable = { building_damage_by_missile = 0.5 }
 
-					set_temp_variable_to_random = {
-						var = raid_planes_lost
-						max = 2
-					}
-
-					var:target_state = {
-						set_temp_variable = { ROOT.aa_defense = THIS.non_damaged_building_level@anti_air_building }
-						set_temp_variable = { ROOT.radar_mult = THIS.non_damaged_building_level@radar_station }
-						set_temp_variable = { ROOT.rocket_mult = THIS.non_damaged_building_level@rocket_site }
-					}
-
-					add_to_temp_variable = { radar_mult = 0.5 }
-					multiply_temp_variable = { aa_defense = radar_mult }
-					multiply_temp_variable = { rocket_mult = radar_mult }
-
-					if = {
-						limit = {
-							NOT = { check_variable = { rocket_mult = 0 } }
-						}
-						multiply_temp_variable = { aa_defense = rocket_mult }
-
-						if = {
-							limit = {
-								check_variable = { aa_defense = 0 }
-							}
-							add_to_temp_variable = { aa_defense = rocket_mult }
-						}
-					}
-
-					multiply_temp_variable = { raid_planes_lost = aa_defense }
-
-					#if at war, reduce the losses cause critical success rewards you
-					if = {
-						limit = {
-							var:actor_country = { has_war_with = var:ROOT.victim_country }
-						}
-						multiply_temp_variable = { raid_planes_lost = 0.95 }
-					} else = {
-						#randomize how many fewer planes lost due to critical success
 						set_temp_variable_to_random = {
-							var = random_chance_on_dead_planes
+							var = missile_luck_mod
+							min = 0.8
 							max = 1
 						}
-						multiply_temp_variable = { raid_planes_lost = random_chance_on_dead_planes }
-					}
 
-					#clamp after round, just in case some black magic made this negative
-					clamp_temp_variable = {
-						var = raid_planes_lost
-						min = 0
-					}
+						multiply_temp_variable = { building_damage_by_missile = missile_luck_mod }
 
-					round_temp_variable = raid_planes_lost
-
-					hidden_effect = {
-						raid_damage_units = {
-							plane_loss = raid_planes_lost
-							ratio = no
-						}
-					}
-
-					custom_effect_tooltip = {
-						localization_key = plane_raid_losses_tt
-						LOSSES = [?raid_planes_lost]
-					}
-					#remove political power if the nation is not a war with the target
-					var:actor_country = {
 						if = {
 							limit = {
-								NOT = { has_war_with = var:ROOT.victim_country }
+								check_variable = { aa_defense > 0 }
 							}
-							add_political_power = -300
+							divide_temp_variable = { building_damage_by_missile = aa_defense }
 						}
+
+						multiply_temp_variable = { building_damage_by_missile = 50 }
+
+						clamp_temp_variable = {
+							var = building_damage_by_missile
+							max = 1
+						}
+
+						#ensure any raid does a minium of 1 damage
+						if = { limit = { check_variable = { building_damage_by_missile < 0.55 } } set_temp_variable = { building_damage_by_missile = 0.55 } }
+
+						#apply the damage to the proper building
+						var:target_state = {
+							meta_effect = {
+								text = {
+									damage_building = {
+										tags = locks_building
+										damage = [DAM]
+										province = var:ROOT.target_province
+									}
+								}
+								DAM = "[?building_damage_by_missile]"
+							}
+						}
+						log = "REV_RAID_END canal_bombing_raid critical_success victim_effects"
 					}
+					else = { log = "REV_RAID_SKIPPED canal_bombing_raid critical_success victim_effects invalid participant or target" }
+				}
+				actor_effects = {
+					if = {
+						limit = { rev_raid_target_is_current = yes }
+						log = "REV_RAID_BEGIN canal_bombing_raid critical_success actor_effects state=[?target_state]"
+						#Random plane loss starting value. The max value will vary based on the success level
+						set_temp_variable = { raid_planes_lost = 0 }
+
+						set_temp_variable_to_random = {
+							var = raid_planes_lost
+							max = 2
+						}
+
+						var:target_state = {
+							rev_raid_read_missile_defenses = yes
+						}
+
+						add_to_temp_variable = { radar_mult = 0.5 }
+						multiply_temp_variable = { aa_defense = radar_mult }
+						multiply_temp_variable = { rocket_mult = radar_mult }
+
+						if = {
+							limit = {
+								NOT = { check_variable = { rocket_mult = 0 } }
+							}
+							multiply_temp_variable = { aa_defense = rocket_mult }
+
+							if = {
+								limit = {
+									check_variable = { aa_defense = 0 }
+								}
+								add_to_temp_variable = { aa_defense = rocket_mult }
+							}
+						}
+
+						multiply_temp_variable = { raid_planes_lost = aa_defense }
+
+						#if at war, reduce the losses cause critical success rewards you
+						if = {
+							limit = {
+								var:actor_country = { has_war_with = var:ROOT.victim_country }
+							}
+							multiply_temp_variable = { raid_planes_lost = 0.95 }
+						} else = {
+							#randomize how many fewer planes lost due to critical success
+							set_temp_variable_to_random = {
+								var = random_chance_on_dead_planes
+								max = 1
+							}
+							multiply_temp_variable = { raid_planes_lost = random_chance_on_dead_planes }
+						}
+
+						#clamp after round, just in case some black magic made this negative
+						clamp_temp_variable = {
+							var = raid_planes_lost
+							min = 0
+						}
+
+						round_temp_variable = raid_planes_lost
+
+						hidden_effect = {
+							raid_damage_units = {
+								plane_loss = raid_planes_lost
+								ratio = no
+							}
+						}
+
+						custom_effect_tooltip = {
+							localization_key = plane_raid_losses_tt
+							LOSSES = [?raid_planes_lost]
+						}
+						#remove political power if the nation is not a war with the target
+						var:actor_country = {
+							if = {
+								limit = {
+									NOT = { has_war_with = var:ROOT.victim_country }
+								}
+								add_political_power = -300
+							}
+						}
+						log = "REV_RAID_END canal_bombing_raid critical_success actor_effects"
+					}
+					else = { log = "REV_RAID_SKIPPED canal_bombing_raid critical_success actor_effects invalid participant or target" }
 				}
 			}
 		}

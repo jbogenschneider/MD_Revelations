@@ -1966,7 +1966,8 @@ technologies = {
 		}
 		categories = { CAT_inf CAT_l_drone CAT_Military }
 		ai_will_do = {
-			factor = 2.5
+			factor = 5
+			modifier = { factor = 2 rev_prioritizes_drone_research = yes }
 			modifier = { factor = 0.5 date < 2030.01.01 }
 			modifier = { factor = 0.2 date < 2025.01.01 }
 			modifier = { factor = 3 check_variable = { gdp_per_capita > 14.999 } }
@@ -2141,7 +2142,8 @@ technologies = {
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 5
+			modifier = { factor = 2 rev_prioritizes_drone_research = yes }
 			modifier = {
 				factor = 0.5
 				date < 2035.01.01
@@ -2989,7 +2991,10 @@ technologies = {
 			CAT_Military
 		}
 
-		ai_will_do = { factor = 1 }
+		ai_will_do = {
+			factor = 5
+			modifier = { factor = 2 rev_prioritizes_drone_research = yes }
+		}
 
 		drone_tactical_company = { manpower = -10 need = { robot_equipment_type = 10 } }
 
@@ -3063,7 +3068,10 @@ technologies = {
 			CAT_support_weapons
 			CAT_Military
 		}
-		ai_will_do = { factor = 1 }
+		ai_will_do = {
+			factor = 5
+			modifier = { factor = 2 rev_prioritizes_drone_research = yes }
+		}
 
 		L_Ranger_Recce_Comp = { manpower = -5 need = { robot_equipment_type = 5 } }
 
@@ -3196,7 +3204,10 @@ technologies = {
 			CAT_Military
 		}
 
-		ai_will_do = { factor = 1 }
+		ai_will_do = {
+			factor = 5
+			modifier = { factor = 2 rev_prioritizes_drone_research = yes }
+		}
 
 		# Add 10% of the 2030 robot requirements, rounded up; technology needs are additive.
 		L_Ranger_Recce_Comp = { manpower = -1 need = { robot_equipment_type = 1 } }

@@ -1,0 +1,19 @@
+# State scope. These are the buildings with the facility tag.
+rev_raid_has_facility = {
+	OR = {
+		naval_facility > 0
+		land_facility > 0
+		air_facility > 0
+		nuclear_facility > 0
+	}
+}
+
+# Raid instance scope. Compare the saved target against live state IDs before
+# entering var:target_state. Control can change between launch and resolution.
+rev_raid_target_is_current = {
+	var:actor_country = { exists = yes }
+	var:victim_country = {
+		exists = yes
+		is_in_array = { array = controlled_states value = ROOT.target_state }
+	}
+}

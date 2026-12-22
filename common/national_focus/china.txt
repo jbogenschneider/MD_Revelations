@@ -42,9 +42,9 @@ focus_tree = {
 		icon = cyber_police
 		x = 82
 		y = 0
-		cost = 10
+		cost = 5
 		#allow_branch = { has_country_flag = rev_china_ai_coup }
-		available = { NOT = { date < 2030.6.1 } }
+		available = { NOT = { date < 2029.5.1 } }
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_CORRUPTION FOCUS_FILTER_EXPENDITURE }
 
 		completion_reward = {
@@ -95,7 +95,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = CHI_AI_Takes_Control
 		prerequisite = { focus = CHI_AI_Takes_Control }
-		cost = 7
+		cost = 4
 		#allow_branch = { has_country_flag = rev_china_ai_coup }
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 
@@ -120,7 +120,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = CHI_AI_Gears_for_War
 		prerequisite = { focus = CHI_AI_Gears_for_War }
-		cost = 7
+		cost = 4
 		#allow_branch = { has_country_flag = rev_china_ai_coup }
 		search_filters = { FOCUS_FILTER_RESEARCH }
 
@@ -129,10 +129,7 @@ focus_tree = {
 				limit = { NOT = { has_tech = autonomous_fire_support_drone } }
 				set_technology = { autonomous_fire_support_drone = 1 }
 			}
-			if = {
-				limit = { NOT = { has_tech = humanoid_fire_support_robot } }
-				set_technology = { humanoid_fire_support_robot = 1 }
-			}
+			rev_grant_mixed_robotic_infantry = yes
 		}
 
 		ai_will_do = { base = 1000 }
@@ -145,7 +142,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = CHI_Research_Humanoid_Combat_Drones
 		prerequisite = { focus = CHI_Research_Humanoid_Combat_Drones }
-		cost = 7
+		cost = 3
 		#allow_branch = { has_country_flag = rev_china_ai_coup }
 
 		completion_reward = {
@@ -236,7 +233,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = CHI_Send_Robo_Divisions_into_Combat
 		prerequisite = { focus = CHI_Send_Robo_Divisions_into_Combat }
-		cost = 5
+		cost = 3
 		#allow_branch = { has_country_flag = rev_china_ai_coup }
 		search_filters = { FOCUS_FILTER_RESEARCH }
 
@@ -274,7 +271,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = CHI_AI_for_Internal_Security
 		prerequisite = { focus = CHI_AI_for_Internal_Security }
-		cost = 5
+		cost = 3
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
@@ -301,7 +298,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = CHI_Build_First_Robo_Divisions
 		prerequisite = { focus = CHI_Build_First_Robo_Divisions }
-		cost = 5
+		cost = 3
 
 		completion_reward = {
 			add_ideas = CHI_neural_link_spirit
@@ -317,7 +314,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = CHI_Neural_Link_for_Troops
 		prerequisite = { focus = CHI_Neural_Link_for_Troops }
-		cost = 6
+		cost = 3
 
 		completion_reward = {
 			add_ideas = CHI_predictive_military_logistics_idea
@@ -333,7 +330,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = CHI_Predictive_Military_Logistics
 		prerequisite = { focus = CHI_Predictive_Military_Logistics }
-		cost = 7
+		cost = 3
 
 		completion_reward = {
 			add_ideas = CHI_automated_military_administration_idea
@@ -349,7 +346,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = CHI_Automated_Military_Administration
 		prerequisite = { focus = CHI_Automated_Military_Administration }
-		cost = 8
+		cost = 4
 
 		completion_reward = {
 			add_ideas = CHI_operational_readiness_idea
@@ -365,7 +362,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = CHI_Research_Robo_Motorcycles
 		prerequisite = { focus = CHI_Research_Robo_Motorcycles }
-		cost = 7
+		cost = 3
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 
 		completion_reward = {
@@ -382,7 +379,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = CHI_Robotic_Assembly_Lines
 		prerequisite = { focus = CHI_Robotic_Assembly_Lines }
-		cost = 8
+		cost = 4
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 
 		completion_reward = {
@@ -406,7 +403,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = CHI_Expand_Automated_Arsenals
 		prerequisite = { focus = CHI_Expand_Automated_Arsenals }
-		cost = 6
+		cost = 4
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		available = {
 			any_owned_state = { is_controlled_by = ROOT is_core_of = ROOT is_coastal = yes dockyard > 0 dockyard < 17 }
@@ -424,7 +421,7 @@ focus_tree = {
 			}
 		}
 
-		ai_will_do = { base = 1000 }
+		ai_will_do = { base = 500 }
 	}
 
 	focus = {
@@ -434,7 +431,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = CHI_AI_for_Migration
 		prerequisite = { focus = CHI_AI_for_Migration }
-		cost = 7
+		cost = 3
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 
 		completion_reward = {
@@ -451,7 +448,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = CHI_National_Production_Scheduler
 		prerequisite = { focus = CHI_National_Production_Scheduler }
-		cost = 6
+		cost = 3
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
@@ -468,7 +465,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = CHI_Audit_State_Procurement
 		prerequisite = { focus = CHI_Audit_State_Procurement }
-		cost = 7
+		cost = 3
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 
 		completion_reward = {
@@ -485,7 +482,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = CHI_AI_Grid_Dispatch
 		prerequisite = { focus = CHI_AI_Grid_Dispatch }
-		cost = 8
+		cost = 4
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 
 		completion_reward = {
@@ -504,36 +501,18 @@ focus_tree = {
 
 	focus = {
 		id = CHI_War_Goal_North_Korea
-		icon = attack_north_korea
+		icon = annex_country
 		x = -4
 		y = 1
 		relative_position_id = CHI_Operational_Readiness
 		prerequisite = { focus = CHI_Operational_Readiness }
-		cost = 7
+		cost = 2
 		search_filters = { FOCUS_FILTER_ANNEXATION }
 
-		bypass = {
-			OR = {
-				NOT = { country_exists = NKO }
-				has_war_with = NKO
-			}
-		}
+		bypass = { NOT = { country_exists = NKO } }
 
 		completion_reward = {
-			if = {
-				limit = { is_in_faction_with = NKO }
-				if = {
-					limit = { NKO = { is_faction_leader = yes } }
-					NKO = { leave_faction = yes }
-				}
-				else = {
-					faction_leader = { remove_from_faction = NKO }
-				}
-			}
-			declare_war_on = {
-				target = NKO
-				type = annex_everything
-			}
+			annex_country = { target = NKO transfer_troops = yes }
 		}
 
 		ai_will_do = { base = 30 }
@@ -546,7 +525,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = CHI_Operational_Readiness
 		prerequisite = { focus = CHI_Operational_Readiness }
-		cost = 7
+		cost = 3
 		search_filters = { FOCUS_FILTER_ANNEXATION }
 
 		bypass = {
@@ -583,7 +562,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = CHI_Operational_Readiness
 		prerequisite = { focus = CHI_Operational_Readiness }
-		cost = 7
+		cost = 3
 		search_filters = { FOCUS_FILTER_ANNEXATION }
 
 		bypass = {
@@ -620,7 +599,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = CHI_War_Goal_North_Korea
 		prerequisite = { focus = CHI_War_Goal_North_Korea }
-		cost = 7
+		cost = 3
 		search_filters = { FOCUS_FILTER_ANNEXATION }
 
 		available = {
@@ -668,7 +647,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = CHI_War_Goal_Mongolia
 		prerequisite = { focus = CHI_War_Goal_Mongolia }
-		cost = 7
+		cost = 3
 		search_filters = { FOCUS_FILTER_ANNEXATION }
 
 		available = {
@@ -716,7 +695,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = CHI_War_Goal_South_Korea
 		prerequisite = { focus = CHI_War_Goal_South_Korea }
-		cost = 7
+		cost = 3
 		search_filters = { FOCUS_FILTER_ANNEXATION }
 
 		available = {
@@ -764,10 +743,14 @@ focus_tree = {
 		y = 1
 		relative_position_id = CHI_War_Goal_Kazakhstan
 		prerequisite = { focus = CHI_War_Goal_Kazakhstan }
-		cost = 7
+		cost = 3
 		search_filters = { FOCUS_FILTER_ANNEXATION }
 
 		available = {
+			OR = {
+				has_war = no
+				date > 2032.3.1
+			}
 			OR = {
 				has_country_flag = rev_kazakhstan_capitulated
 				KAZ = { has_capitulated = yes }
@@ -777,6 +760,7 @@ focus_tree = {
 				}
 			}
 		}
+		cancel_if_invalid = yes
 
 		bypass = {
 			OR = {
@@ -800,9 +784,35 @@ focus_tree = {
 				target = SOV
 				type = annex_everything
 			}
+			if = {
+				limit = { has_war_with = SOV }
+				country_event = { id = rev_chi_tatarstan.1 }
+			}
 		}
 
 		ai_will_do = { base = 5 }
+	}
+
+	focus = {
+		id = CHI_Infiltrate_Philippines
+		icon = annex_country
+		x = 2
+		y = 2
+		relative_position_id = CHI_Operational_Readiness
+		cost = 3
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+
+		available = {
+			date > 2032.1.5
+			has_war_with = PHI
+		}
+		cancel_if_invalid = yes
+
+		completion_reward = {
+			annex_country = { target = PHI transfer_troops = no }
+		}
+
+		ai_will_do = { base = 1000 }
 	}
 
 	focus = {
@@ -812,7 +822,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = CHI_War_Goal_Laos
 		prerequisite = { focus = CHI_War_Goal_Laos }
-		cost = 7
+		cost = 3
 		search_filters = { FOCUS_FILTER_ANNEXATION }
 
 		bypass = {
@@ -855,7 +865,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = CHI_Annex_Vietnam
 		prerequisite = { focus = CHI_Annex_Vietnam }
-		cost = 7
+		cost = 3
 		search_filters = { FOCUS_FILTER_ANNEXATION }
 
 		bypass = {

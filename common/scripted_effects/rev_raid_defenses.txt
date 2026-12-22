@@ -1,0 +1,22 @@
+# Target state scope, ROOT is the raid. A missing defense contributes zero.
+rev_raid_read_air_defenses = {
+	set_temp_variable = { ROOT.aa_defense = 0 }
+	set_temp_variable = { ROOT.radar_mult = 0 }
+	if = {
+		limit = { anti_air_building > 0 }
+		set_temp_variable = { ROOT.aa_defense = THIS.non_damaged_building_level@anti_air_building }
+	}
+	if = {
+		limit = { radar_station > 0 }
+		set_temp_variable = { ROOT.radar_mult = THIS.non_damaged_building_level@radar_station }
+	}
+}
+
+rev_raid_read_missile_defenses = {
+	rev_raid_read_air_defenses = yes
+	set_temp_variable = { ROOT.rocket_mult = 0 }
+	if = {
+		limit = { rocket_site > 0 }
+		set_temp_variable = { ROOT.rocket_mult = THIS.non_damaged_building_level@rocket_site }
+	}
+}
