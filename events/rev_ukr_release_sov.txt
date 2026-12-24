@@ -1,0 +1,21 @@
+add_namespace = rev_ukr_release_sov
+
+country_event = {
+	id = rev_ukr_release_sov.1
+	title = rev_ukr_release_sov.1.t
+	desc = rev_ukr_release_sov.1.d
+	picture = GFX_news_press_conference
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	trigger = {
+		tag = UKR
+		SOV = { exists = yes is_subject_of = UKR }
+	}
+
+	immediate = {
+		set_autonomy = { target = SOV autonomy_state = autonomy_free end_wars = no }
+	}
+
+	option = { name = rev_ukr_release_sov.1.a }
+}

@@ -1,0 +1,42 @@
+add_namespace = rev_swiss_cheese
+
+country_event = {
+	id = rev_swiss_cheese.1
+	title = rev_swiss_cheese.1.t
+	desc = rev_swiss_cheese.1.d
+	picture = GFX_report_event_peace_conference
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	trigger = {
+		tag = GER
+		has_war = no
+		SWI = { exists = yes has_war = no }
+		FRA = { exists = yes has_war = no }
+		ITA = { exists = yes has_war = no }
+	}
+
+	immediate = {
+		SWI = { rev_european_free_subject = yes }
+		annex_country = { target = SWI transfer_troops = yes }
+		if = {
+			limit = { owns_state = 72 }
+			72 = { transfer_state_to = FRA } # Romandie-Alpes
+		}
+		if = {
+			limit = { owns_state = 73 }
+			73 = { transfer_state_to = ITA } # Ticino-Graubünden
+		}
+		if = {
+			limit = {
+				NOT = { country_exists = SWI }
+				FRA = { owns_state = 72 }
+				ITA = { owns_state = 73 }
+			}
+			log = "[GetDateText]: Swiss Cheese confirmed Swiss annexation and both state transfers."
+		}
+		else = { log = "[GetDateText]: Swiss Cheese ran but could not confirm the full settlement." }
+	}
+
+	option = { name = rev_swiss_cheese.1.a }
+}

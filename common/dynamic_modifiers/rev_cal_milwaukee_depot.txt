@@ -1,0 +1,4 @@
+rev_cal_milwaukee_depot = {
+	enable = { always = yes }
+	local_supplies = 1.0
+}

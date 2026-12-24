@@ -1,0 +1,76 @@
+# CAN scope. Prefer the same direct German admission used by endtimes.76.
+rev_can_return_to_nato = {
+	if = {
+		limit = { is_subject = yes }
+		overlord = { log = "[GetDateText]: Canada NATO return blocked by subject status under [This.GetName]." }
+	}
+	else_if = {
+		limit = {
+			GER = {
+				exists = yes
+				is_in_faction = yes
+				OR = {
+					rev_is_nato_faction = yes
+					has_faction_template = faction_template_nato
+					# Legacy NATO can include SAU, which excludes it from the usual Polish lookup.
+					AND = {
+						has_global_flag = rev_nato_lock_ger_leader
+						is_in_faction_with = POL
+						OR = { is_in_faction_with = LIT is_in_faction_with = EST is_in_faction_with = LAT }
+						OR = { is_in_faction_with = FRA is_in_faction_with = FIN is_in_faction_with = NOR }
+					}
+				}
+			}
+		}
+		if = {
+			limit = { has_war_with = GER }
+			log = "[GetDateText]: Canada NATO return blocked by war with Germany."
+		}
+		else = {
+			if = {
+				limit = { is_faction_leader = yes NOT = { is_in_faction_with = GER } }
+				rev_rejoin_existing_nato_after_restoration = yes
+			}
+			else_if = {
+				limit = { NOT = { is_in_faction_with = GER } }
+				if = { limit = { has_idea = MeccaPact_member } MeccaPact_leave = yes }
+				if = { limit = { has_idea = WestNATO_member } WestNATO_leave = yes }
+				if = { limit = { is_in_faction = yes } leave_faction = yes }
+				if = {
+					limit = { is_in_faction = no }
+					GER = {
+						faction_leader = {
+							log = "[GetDateText]: Canada NATO return requesting direct admission from [This.GetName]."
+							add_to_faction = CAN
+						}
+					}
+				}
+			}
+			if = {
+				limit = { is_in_faction_with = GER }
+				endtimes_join_existing_german_nato = yes
+				set_country_flag = rev_original_nato_restored
+				log = "[GetDateText]: Canada NATO return confirmed in Germany's faction."
+			}
+			else_if = {
+				limit = { is_in_faction = yes }
+				faction_leader = { log = "[GetDateText]: Canada NATO return failed. Canada remains in the faction led by [This.GetName]." }
+			}
+			else = { log = "[GetDateText]: Canada NATO return failed. The faction leader did not admit Canada." }
+		}
+	}
+	else = {
+		rev_rejoin_existing_nato_after_restoration = yes
+		if = {
+			limit = { has_event_target = rev_nato_destination }
+			event_target:rev_nato_destination = {
+				if = {
+					limit = { OR = { tag = CAN is_in_faction_with = CAN } }
+					log = "[GetDateText]: Canada NATO return confirmed with [This.GetName] as leader."
+				}
+				else = { log = "[GetDateText]: Canada NATO return failed with [This.GetName] as leader." }
+			}
+		}
+		else = { log = "[GetDateText]: Canada NATO return failed. No NATO leader found." }
+	}
+}

@@ -15,6 +15,7 @@ PRC_AI_GEARS_FOR_WAR = {
 		has_completed_focus = CHI_War_Goal_Kazakhstan
 		has_completed_focus = CHI_War_Goal_Japan
 		has_completed_focus = CHI_War_Goal_Russia
+		OR = { NOT = { country_exists = CSB } has_completed_focus = CHI_War_Goal_Central_Siberia }
 		has_completed_focus = CHI_Annex_Vietnam
 		has_completed_focus = CHI_Annex_Cambodia
 	}
@@ -46,6 +47,7 @@ PRC_AI_GEARS_FOR_WAR = {
 		CHI_War_Goal_Kazakhstan
 		CHI_War_Goal_Japan
 		CHI_War_Goal_Russia
+		CHI_War_Goal_Central_Siberia
 		CHI_Annex_Vietnam
 		CHI_Annex_Cambodia
 	}
@@ -100,6 +102,7 @@ PRC_CHINESE_HEGEMONY = {
 		CHI_War_Goal_Kazakhstan
 		CHI_War_Goal_Japan
 		CHI_War_Goal_Russia
+		CHI_War_Goal_Central_Siberia
 		CHI_Annex_Vietnam
 		CHI_Annex_Cambodia
 		CHI_Chairman_Jiang_Reign
@@ -428,6 +431,7 @@ PRC_A_LONG_PEACE = {
 		CHI_War_Goal_Kazakhstan
 		CHI_War_Goal_Japan
 		CHI_War_Goal_Russia
+		CHI_War_Goal_Central_Siberia
 		CHI_Annex_Vietnam
 		CHI_Annex_Cambodia
 		CHI_Chairman_Jiang_Reign
@@ -665,6 +669,7 @@ PRC_RED_DAWN = {
 		CHI_War_Goal_Kazakhstan
 		CHI_War_Goal_Japan
 		CHI_War_Goal_Russia
+		CHI_War_Goal_Central_Siberia
 		CHI_Annex_Vietnam
 		CHI_Annex_Cambodia
 		CHI_Chairman_Jiang_Reign

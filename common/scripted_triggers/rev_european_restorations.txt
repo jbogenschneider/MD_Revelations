@@ -1,0 +1,8 @@
+# Germany only. The caller is inside the End Times scenario schedule.
+rev_european_restorations_ready = {
+	NOT = { has_global_flag = rev_european_restorations_done }
+	NOT = { date < 2032.1.19 }
+	has_war = no
+	ENG = { exists = yes has_war = no }
+	POL = { exists = yes has_war = no }
+}

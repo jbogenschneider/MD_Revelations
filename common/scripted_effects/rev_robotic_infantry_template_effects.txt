@@ -51,24 +51,59 @@ rev_grant_robotic_infantry_template = {
 rev_ensure_robotic_infantry_template = {
 	if = {
 		limit = { NOT = { has_template = "Robotic Infantry Division" } }
-		division_template = {
-			name = "Robotic Infantry Division"
-			obsolete = no
-			regiments = {
-				robotic_infantry = { x = 0 y = 0 }
-				robotic_infantry = { x = 0 y = 1 }
-				robotic_infantry = { x = 0 y = 2 }
-				robotic_infantry = { x = 1 y = 0 }
-				robotic_infantry = { x = 1 y = 1 }
-				robotic_infantry = { x = 1 y = 2 }
-				robotic_infantry = { x = 2 y = 0 }
-				robotic_infantry = { x = 2 y = 1 }
-				robotic_infantry = { x = 2 y = 2 }
-			}
-			support = {
-				drone_tactical_company = { x = 0 y = 0 }
-				L_Engi_Comp = { x = 0 y = 1 }
-			}
+		if = {
+			limit = { OR = { tag = CHI tag = CAL } }
+			rev_create_supported_robotic_infantry = yes
+		}
+		else = {
+			rev_create_standard_robotic_infantry = yes
+		}
+	}
+}
+
+# Define the full layout at creation instead of modifying a player's unlocked template.
+rev_create_supported_robotic_infantry = {
+	division_template = {
+		name = "Robotic Infantry Division"
+		obsolete = no
+		regiments = {
+			robotic_infantry = { x = 0 y = 0 }
+			robotic_infantry = { x = 0 y = 1 }
+			robotic_infantry = { x = 0 y = 2 }
+			robotic_infantry = { x = 1 y = 0 }
+			robotic_infantry = { x = 1 y = 1 }
+			robotic_infantry = { x = 1 y = 2 }
+			robotic_infantry = { x = 2 y = 0 }
+			robotic_infantry = { x = 2 y = 1 }
+			robotic_infantry = { x = 2 y = 2 }
+		}
+		support = {
+			drone_tactical_company = { x = 0 y = 0 }
+			L_Engi_Comp = { x = 0 y = 1 }
+			combat_service_support_company = { x = 0 y = 2 }
+			Drone_Recce_Comp = { x = 0 y = 3 }
+		}
+	}
+}
+
+rev_create_standard_robotic_infantry = {
+	division_template = {
+		name = "Robotic Infantry Division"
+		obsolete = no
+		regiments = {
+			robotic_infantry = { x = 0 y = 0 }
+			robotic_infantry = { x = 0 y = 1 }
+			robotic_infantry = { x = 0 y = 2 }
+			robotic_infantry = { x = 1 y = 0 }
+			robotic_infantry = { x = 1 y = 1 }
+			robotic_infantry = { x = 1 y = 2 }
+			robotic_infantry = { x = 2 y = 0 }
+			robotic_infantry = { x = 2 y = 1 }
+			robotic_infantry = { x = 2 y = 2 }
+		}
+		support = {
+			drone_tactical_company = { x = 0 y = 0 }
+			L_Engi_Comp = { x = 0 y = 1 }
 		}
 	}
 }

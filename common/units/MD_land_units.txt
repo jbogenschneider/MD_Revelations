@@ -632,8 +632,8 @@ sub_units = {
 		combat_width = 3
 
 		max_strength = 50
-		max_organisation = 50
-		default_morale = 0.25
+		max_organisation = 57.5
+		default_morale = 0.4875
 		manpower = 450
 		entrenchment = -0.3
 
@@ -645,10 +645,11 @@ sub_units = {
 
 		need = {
 			Inf_equipment = 100
-			L_AT_Equipment = 12
-			AA_Equipment = 12
+			L_AT_Equipment = 32
+			AA_Equipment = 22
 			command_control_equipment = 20
 			robot_equipment_3 = 400
+			land_drone_equipment_type = 40
 		}
 
 		plains = {

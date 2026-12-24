@@ -1,0 +1,91 @@
+# The country being integrated can be a subject of any peace-conference participant.
+rev_european_free_subject = {
+	if = {
+		limit = { is_subject = yes }
+		overlord = { set_autonomy = { target = PREV autonomy_state = autonomy_free end_wars = no } }
+	}
+}
+
+# Use the British restoration's Western coalition and leader.
+# Preserve a functioning Western democracy's existing election cycle and cabinet.
+rev_european_restore_democracy = {
+	if = {
+		limit = { OR = { NOT = { has_government = democratic } has_elections = no } }
+		clr_country_flag = no_leader_change
+		set_country_flag = free_allow_parties
+		set_partyall_allowed = yes
+		clr_country_flag = free_allow_parties
+		meta_effect = {
+			text = {
+				set_politics = {
+					ruling_party = democratic
+					elections_allowed = yes
+					election_frequency = 48
+					last_election = "[YEAR].[MONTH].1"
+				}
+			}
+			YEAR = global.year
+			MONTH = global.month
+		}
+		start_politics_input = yes
+		set_variable = { party_pop_array^1 = 0.27 }
+		set_variable = { party_pop_array^2 = 0.23 }
+		set_variable = { party_pop_array^3 = 0.35 }
+		set_variable = { party_pop_array^6 = 0.08 }
+		set_variable = { party_pop_array^17 = 0.05 }
+		set_variable = { party_pop_array^20 = 0.02 }
+		add_to_array = { ruling_party = 3 }
+		add_to_array = { gov_coalition_array = 2 }
+		if = {
+			limit = { tag = ENG NOT = { has_country_leader = { name = "Andy Burnham" ruling_only = yes } } }
+			create_country_leader = {
+				name = "Andy Burnham"
+				picture = "gfx/leaders/ENG/Andy_Burnham.dds"
+				ideology = socialism
+				traits = { western_socialism }
+			}
+		}
+		startup_politics = yes
+		update_dirty_subideology = yes
+	}
+}
+
+# ENG scope. Older saves can have a generic NATO that also includes SAU.
+rev_european_return_britain_to_nato = {
+	if = {
+		limit = {
+			GER = {
+				exists = yes
+				is_in_faction = yes
+				OR = {
+					rev_is_nato_faction = yes
+					has_faction_template = faction_template_nato
+					AND = {
+						OR = { has_global_flag = rev_nato_lock_ger_leader has_idea = NATO_member }
+						is_in_faction_with = POL
+						OR = { is_in_faction_with = LIT is_in_faction_with = EST is_in_faction_with = LAT }
+					}
+				}
+			}
+		}
+		GER = { faction_leader = { save_event_target_as = rev_nato_destination } }
+	}
+	else = { rev_nato_find_existing_leader = yes }
+	if = {
+		limit = { has_event_target = rev_nato_destination }
+		endtimes_transfer_nato_applicant = yes
+		if = {
+			limit = {
+				OR = {
+					tag = event_target:rev_nato_destination
+					is_in_faction_with = event_target:rev_nato_destination
+				}
+			}
+			set_country_flag = rev_original_nato_restored
+			set_country_flag = rev_eng_original_nato_restored
+			log = "[GetDateText]: European Restorations confirmed British NATO membership."
+		}
+		else = { log = "[GetDateText]: European Restorations could not admit Britain to NATO." }
+	}
+	else = { log = "[GetDateText]: European Restorations found no NATO leader for Britain." }
+}

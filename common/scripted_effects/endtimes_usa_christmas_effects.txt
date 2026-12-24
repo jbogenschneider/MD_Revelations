@@ -1,7 +1,31 @@
+# USA scope. Keep templates and stockpiles intact, with no refund from removed divisions.
+rev_usa_christmas_stand_down = {
+	if = {
+		limit = { tag = USA }
+		# These two templates are dedicated to the named formations.
+		if = {
+			limit = { has_template = "Border Patrol Agents" }
+			delete_units = { division_template = "Border Patrol Agents" disband = no }
+		}
+		if = {
+			limit = { has_template = "Russian Volunteers Unit" }
+			delete_units = { division_template = "Russian Volunteers Unit" disband = no }
+		}
+		# These formations share templates with regular units. Only match their creation IDs.
+		delete_unit = { id = 19241 disband = no } # Donald's Very Special Forces
+		delete_unit = { id = 19242 disband = no } # Donald's Extra Loyal Armored Division
+		delete_unit = { id = 19243 disband = no } # Wyoming National Guard
+		delete_unit = { id = 19244 disband = no } # Montana National Guard
+		delete_unit = { id = 19245 disband = no } # Utah National Guard
+		log = "[GetDateText]: USA Christmas division stand-down completed"
+	}
+}
+
 # USA scope. Christmas Consecration preserves the elected government.
 endtimes_restore_usa_at_christmas = {
 	set_country_flag = endtimes_usa_christmas_reconciliation_completed
 	set_country_flag = endtimes_usa_christian_restoration
+	rev_usa_christmas_stand_down = yes
 
 	# Return to the dollar and prevent later re-adoption through the USA focuses.
 	remove_ideas = endtimes_cabal

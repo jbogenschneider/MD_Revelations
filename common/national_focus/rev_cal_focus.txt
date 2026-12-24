@@ -6011,6 +6011,78 @@ focus_tree = {
 	}
 
 	focus = {
+		id = CAL_Prepare_Wisconsin_Robotic_Infantry
+		icon = economic_robots
+		x = 0
+		y = 1
+		relative_position_id = CAL_Share_the_Mark_with_Angola
+		prerequisite = { focus = CAL_Share_the_Mark_with_Angola }
+		available = { NOT = { has_country_flag = endtimes_cal_attacked_usa } }
+		cancel_if_invalid = yes
+		cost = 2
+		search_filters = { FOCUS_FILTER_EQUIPMENT }
+		ai_will_do = { base = 700 }
+
+		completion_reward = {
+			custom_effect_tooltip = CAL_Prepare_Wisconsin_Robotic_Infantry_tt
+		}
+	}
+
+	focus = {
+		id = CAL_Prepare_Illinois_Robotic_Infantry
+		icon = economic_robots
+		x = 0
+		y = 1
+		relative_position_id = CAL_Share_the_Mark_with_Cameroon
+		prerequisite = { focus = CAL_Share_the_Mark_with_Cameroon }
+		available = { NOT = { has_country_flag = endtimes_cal_attacked_usa } }
+		cancel_if_invalid = yes
+		cost = 2
+		search_filters = { FOCUS_FILTER_EQUIPMENT }
+		ai_will_do = { base = 600 }
+
+		completion_reward = {
+			custom_effect_tooltip = CAL_Prepare_Illinois_Robotic_Infantry_tt
+		}
+	}
+
+	focus = {
+		id = CAL_Prepare_Iowa_Robotic_Infantry
+		icon = economic_robots
+		x = 0
+		y = 1
+		relative_position_id = CAL_Share_the_Mark_with_Zambia
+		prerequisite = { focus = CAL_Share_the_Mark_with_Zambia }
+		available = { NOT = { has_country_flag = endtimes_cal_attacked_usa } }
+		cancel_if_invalid = yes
+		cost = 2
+		search_filters = { FOCUS_FILTER_EQUIPMENT }
+		ai_will_do = { base = 600 }
+
+		completion_reward = {
+			custom_effect_tooltip = CAL_Prepare_Iowa_Robotic_Infantry_tt
+		}
+	}
+
+	focus = {
+		id = CAL_Prepare_Nebraska_Robotic_Infantry
+		icon = economic_robots
+		x = 0
+		y = 1
+		relative_position_id = CAL_Share_the_Mark_with_Kenya
+		prerequisite = { focus = CAL_Share_the_Mark_with_Kenya }
+		available = { NOT = { has_country_flag = endtimes_cal_attacked_usa } }
+		cancel_if_invalid = yes
+		cost = 2
+		search_filters = { FOCUS_FILTER_EQUIPMENT }
+		ai_will_do = { base = 600 }
+
+		completion_reward = {
+			custom_effect_tooltip = CAL_Prepare_Nebraska_Robotic_Infantry_tt
+		}
+	}
+
+	focus = {
 		id = CAL_More_Western_States_Want_In
 		icon = improve_relations_green
 		x = 1
@@ -6041,6 +6113,46 @@ focus_tree = {
 		}
 
 		ai_will_do = { base = 1000 }
+	}
+
+	focus = {
+		id = CAL_Front_Range_Railway
+		icon = focus_generic_railroad
+		x = -2
+		y = 1
+		relative_position_id = CAL_More_Western_States_Want_In
+		prerequisite = { focus = CAL_More_Western_States_Want_In }
+		cost = 3
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 1000 }
+
+		completion_reward = {
+			build_railway = {
+				level = 2
+				build_only_on_allied = no
+				path = { 15234 15236 7780 4723 }
+			}
+		}
+	}
+
+	focus = {
+		id = CAL_Salem_Cheyenne_Railway
+		icon = focus_generic_railroad
+		x = 2
+		y = 1
+		relative_position_id = CAL_More_Western_States_Want_In
+		prerequisite = { focus = CAL_More_Western_States_Want_In }
+		cost = 3
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 1000 }
+
+		completion_reward = {
+			build_railway = {
+				level = 1
+				build_only_on_allied = no
+				path = { 4328 4274 15104 15105 4826 7721 15301 15302 10556 15299 15298 15297 15292 15291 7688 15085 12633 12561 10640 4723 }
+			}
+		}
 	}
 
 	focus = {
@@ -6090,7 +6202,81 @@ focus_tree = {
 			}
 		}
 
+		ai_will_do = { base = 550 }
+	}
+
+	focus = {
+		id = CAL_Buy_Air_Superiority_Fighters_1
+		icon = fighters2
+		x = -2
+		y = 1
+		relative_position_id = CAL_Ask_Mexico_for_Baja
+		prerequisite = { focus = CAL_Ask_Mexico_for_Baja }
+		cost = 3
+		search_filters = { FOCUS_FILTER_EQUIPMENT FOCUS_FILTER_AIR_FOCUS }
 		ai_will_do = { base = 1000 }
+
+		completion_reward = {
+			set_temp_variable = { treasury_change = -10 }
+			modify_treasury_effect = yes
+			add_equipment_to_stockpile = { type = AS_Fighter5 amount = 40 }
+		}
+	}
+
+	focus = {
+		id = CAL_Buy_Air_Superiority_Fighters_2
+		icon = fighters2
+		x = 0
+		y = 1
+		relative_position_id = CAL_Ask_Mexico_for_Baja
+		prerequisite = { focus = CAL_Ask_Mexico_for_Baja }
+		cost = 3
+		search_filters = { FOCUS_FILTER_EQUIPMENT FOCUS_FILTER_AIR_FOCUS }
+		ai_will_do = { base = 1000 }
+
+		completion_reward = {
+			set_temp_variable = { treasury_change = -10 }
+			modify_treasury_effect = yes
+			add_equipment_to_stockpile = { type = AS_Fighter5 amount = 40 }
+		}
+	}
+
+	focus = {
+		id = CAL_Buy_Air_Superiority_Fighters_3
+		icon = fighters2
+		x = 2
+		y = 1
+		relative_position_id = CAL_Ask_Mexico_for_Baja
+		prerequisite = { focus = CAL_Ask_Mexico_for_Baja }
+		cost = 3
+		search_filters = { FOCUS_FILTER_EQUIPMENT FOCUS_FILTER_AIR_FOCUS }
+		ai_will_do = { base = 1000 }
+
+		completion_reward = {
+			set_temp_variable = { treasury_change = -10 }
+			modify_treasury_effect = yes
+			add_equipment_to_stockpile = { type = AS_Fighter5 amount = 40 }
+		}
+	}
+
+	focus = {
+		id = CAL_Rehab_F15s
+		icon = fighters2
+		x = 0
+		y = 1
+		relative_position_id = CAL_Buy_Air_Superiority_Fighters_2
+		prerequisite = { focus = CAL_Buy_Air_Superiority_Fighters_1 }
+		prerequisite = { focus = CAL_Buy_Air_Superiority_Fighters_2 }
+		prerequisite = { focus = CAL_Buy_Air_Superiority_Fighters_3 }
+		cost = 4
+		search_filters = { FOCUS_FILTER_EQUIPMENT FOCUS_FILTER_AIR_FOCUS }
+		ai_will_do = { base = 1000 }
+
+		completion_reward = {
+			set_temp_variable = { treasury_change = -15 }
+			modify_treasury_effect = yes
+			add_equipment_to_stockpile = { type = AS_Fighter3 amount = 100 producer = CAL }
+		}
 	}
 
 	focus = {

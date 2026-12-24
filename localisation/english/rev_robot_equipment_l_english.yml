@@ -12,6 +12,7 @@
  robotic_infantry:0 "Robotic Infantry"
  robotic_infantry_desc:0 "A light infantry battalion that replaces half its personnel with humanoid combat robots."
  REV_ROBOTIC_INFANTRY_TEMPLATE_TT:0 "Adds the §YRobotic Infantry Division§! template with 9 Robotic Infantry battalions, 1 FPV Drone Company, and 1 Engineer Company."
+ REV_FULL_ROBOTIC_SUPPORT_TT:0 "The division also includes a §YCombat Service Support Company§! and a §YDrone Reconnaissance Company§!."
  sp_humanoid_combat_robot:0 "Humanoid Combat Robot"
  sp_humanoid_combat_robot_desc:0 "Develop a humanoid combat platform that can operate alongside infantry in terrain where tracked fire support drones struggle. The project opens research into Humanoid Fire Support Robots and the battalions that field them."
  motorcycles_for_robots:0 "Motorcycles for Robots"

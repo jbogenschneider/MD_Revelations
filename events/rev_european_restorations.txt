@@ -1,0 +1,82 @@
+add_namespace = rev_european_restorations
+
+country_event = {
+	id = rev_european_restorations.1
+	title = rev_european_restorations.1.t
+	desc = rev_european_restorations.1.d
+	picture = GFX_report_event_peace_conference
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { tag = GER rev_european_restorations_ready = yes }
+
+	immediate = {
+		set_global_flag = rev_european_restorations_done
+		log = "[GetDateText]: European Restorations began."
+
+		# Dynamic partition tags vary by save. Absorb the Austrian successors first.
+		every_other_country = {
+			limit = { original_tag = AUS NOT = { tag = AUS } }
+			log = "[GetDateText]: Germany integrating Austrian successor [This.GetTag]."
+			rev_european_free_subject = yes
+			GER = { annex_country = { target = PREV transfer_troops = yes } }
+		}
+		if = {
+			limit = { country_exists = AUS }
+			AUS = { rev_european_free_subject = yes }
+			annex_country = { target = AUS transfer_troops = yes }
+		}
+		if = {
+			limit = { country_exists = SLO }
+			SLO = { rev_european_free_subject = yes }
+			POL = { annex_country = { target = SLO transfer_troops = yes } }
+		}
+
+		if = {
+			limit = { country_exists = FRA country_exists = ITA }
+			every_state = {
+				limit = {
+					is_core_of = ITA
+					OR = { is_owned_by = FRA is_controlled_by = FRA }
+				}
+				if = {
+					limit = { is_owned_by = ITA }
+					set_state_controller_to = ITA
+				}
+				else = { transfer_state_to = ITA }
+			}
+		}
+
+		ENG = {
+			rev_european_free_subject = yes
+			every_other_country = {
+				limit = { original_tag = ENG NOT = { tag = ENG } }
+				log = "[GetDateText]: Britain reintegrating [This.GetTag]."
+				rev_european_free_subject = yes
+				ENG = { annex_country = { target = PREV transfer_troops = yes } }
+			}
+			drop_cosmetic_tag = yes
+			remove_ideas = { endtimes_cabal endtimes_mark }
+			clr_country_flag = endtimes_cabal_initialized
+			set_country_flag = rev_eng_democracy_restored
+			rev_european_restore_democracy = yes
+			if = {
+				limit = { owns_state = 13 controls_state = 13 }
+				set_capital = { state = 13 }
+			}
+			rev_european_return_britain_to_nato = yes
+		}
+		log = "[GetDateText]: European Restorations completed."
+	}
+
+	option = { name = rev_european_restorations.1.a }
+}
+
+# NATO-only retry for saves that already completed European Restorations.
+country_event = {
+	id = rev_european_restorations.2
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { tag = ENG }
+	immediate = { rev_european_return_britain_to_nato = yes }
+	option = { name = OK }
+}

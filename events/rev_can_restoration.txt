@@ -1,0 +1,90 @@
+add_namespace = rev_can_restoration
+
+# The daily schedule supplies the date. Console tests can run on any day.
+country_event = {
+	id = rev_can_restoration.1
+	title = rev_can_restoration.1.t
+	desc = rev_can_restoration.1.d
+	picture = GFX_news_press_conference
+	is_triggered_only = yes
+	trigger = { tag = CAN }
+
+	immediate = {
+		if = {
+			limit = {
+				OR = {
+					NOT = { has_government = democratic }
+					has_elections = no
+				}
+			}
+			clr_country_flag = no_leader_change
+			set_country_flag = free_allow_parties
+			set_partyall_allowed = yes
+			clr_country_flag = free_allow_parties
+			set_politics = {
+				ruling_party = democratic
+				elections_allowed = yes
+				election_frequency = 48
+				last_election = "2028.12.27"
+			}
+			# Restore the Canadian history file's Liberal majority.
+			set_popularities = {
+				democratic = 96.7
+				neutrality = 3.3
+				communism = 0
+				fascism = 0
+				nationalist = 0
+			}
+			start_politics_input = yes
+			set_variable = { party_pop_array^1 = 0.293 }
+			set_variable = { party_pop_array^2 = 0.544 }
+			set_variable = { party_pop_array^3 = 0.130 }
+			set_variable = { party_pop_array^17 = 0.003 }
+			set_variable = { party_pop_array^18 = 0.030 }
+			add_to_array = { ruling_party = 2 }
+			startup_politics = yes
+			update_dirty_subideology = yes
+		}
+		else_if = {
+			# Preserve existing election dates and voter support in a Western democracy.
+			limit = { western_liberals_are_not_in_power = yes }
+			clr_country_flag = party2_banned
+			clear_array = ruling_party
+			add_to_array = { ruling_party = 2 }
+			update_government_coalition_strength = yes
+			update_dirty_subideology = yes
+		}
+		if = {
+			limit = { NOT = { has_country_leader = { name = "Mark Carney" ruling_only = yes } } }
+			create_country_leader = {
+				name = "Mark Carney"
+				picture = "gfx/leaders/CAN/mark_carney.dds"
+				ideology = liberalism
+				traits = { western_liberalism career_politician silent_workhorse }
+			}
+		}
+		if = {
+			limit = {
+				USA = { exists = yes has_wargoal_against = { target = CAN type = annex_everything } }
+			}
+			USA = { remove_wargoal = { target = CAN type = annex_everything } }
+		}
+		rev_can_return_to_nato = yes
+		# Check again after the government and faction changes have settled.
+		country_event = { id = rev_can_restoration.2 days = 1 }
+	}
+
+	option = { name = rev_can_restoration.1.a }
+}
+
+country_event = {
+	id = rev_can_restoration.2
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { tag = CAN }
+	immediate = {
+		log = "[GetDateText]: Canada NATO return next-day check."
+		rev_can_return_to_nato = yes
+	}
+	option = { name = OK }
+}

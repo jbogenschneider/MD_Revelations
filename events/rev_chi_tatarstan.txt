@@ -13,52 +13,62 @@ country_event = {
 	immediate = {
 		log = "[GetDateText]: CHI deploying 60 robotic divisions in Tatarstan and Orenburg"
 		rev_ensure_robotic_infantry_template = yes
+		# Match the Milwaukee depot's one-time national reserves.
+		add_fuel = 50000
+		add_equipment_to_stockpile = { type = infantry_weapons6 amount = 500 }
+		add_equipment_to_stockpile = { type = Anti_tank_3 amount = 332 }
+		add_equipment_to_stockpile = { type = Anti_Air_3 amount = 222 }
+		add_equipment_to_stockpile = { type = command_control_equipment amount = 220 }
+		add_equipment_to_stockpile = { type = robot_equipment_3 amount = 900 }
+		add_equipment_to_stockpile = { type = land_drone_equipment_4 amount = 240 }
 		661 = { # Tatarstan
+			# Kazan already has a supply hub in map/supply_nodes.txt.
+			add_dynamic_modifier = { modifier = rev_chi_kazan_depot scope = CHI days = 30 }
 			create_unit = { # Kazan
 				owner = CHI
-				division = "division_template = \"Robotic Infantry Division\" start_manpower_factor = 1.0 start_equipment_factor = 1.0"
+				division = "division_template = \"Robotic Infantry Division\" start_manpower_factor = 1.0 start_equipment_factor = 1.0 start_experience_factor = 0.45"
 				prioritize_location = 6338
 				allow_spawning_on_enemy_provs = yes
 				count = 8
 			}
 			create_unit = { # Naberezhnye Chelny
 				owner = CHI
-				division = "division_template = \"Robotic Infantry Division\" start_manpower_factor = 1.0 start_equipment_factor = 1.0"
+				division = "division_template = \"Robotic Infantry Division\" start_manpower_factor = 1.0 start_equipment_factor = 1.0 start_experience_factor = 0.45"
 				prioritize_location = 9385
 				allow_spawning_on_enemy_provs = yes
 				count = 7
 			}
 			create_unit = { # Almetyevsk
 				owner = CHI
-				division = "division_template = \"Robotic Infantry Division\" start_manpower_factor = 1.0 start_equipment_factor = 1.0"
+				division = "division_template = \"Robotic Infantry Division\" start_manpower_factor = 1.0 start_equipment_factor = 1.0 start_experience_factor = 0.45"
 				prioritize_location = 11389
 				allow_spawning_on_enemy_provs = yes
 				count = 5
 			}
 			create_unit = { # Chistopol
 				owner = CHI
-				division = "division_template = \"Robotic Infantry Division\" start_manpower_factor = 1.0 start_equipment_factor = 1.0"
+				division = "division_template = \"Robotic Infantry Division\" start_manpower_factor = 1.0 start_equipment_factor = 1.0 start_experience_factor = 0.45"
 				prioritize_location = 11496
 				allow_spawning_on_enemy_provs = yes
 				count = 5
 			}
 			create_unit = { # Nizhnekamsk
 				owner = CHI
-				division = "division_template = \"Robotic Infantry Division\" start_manpower_factor = 1.0 start_equipment_factor = 1.0"
+				division = "division_template = \"Robotic Infantry Division\" start_manpower_factor = 1.0 start_equipment_factor = 1.0 start_experience_factor = 0.45"
 				prioritize_location = 10301
 				allow_spawning_on_enemy_provs = yes
 				count = 5
 			}
 			create_unit = { # Bugulma
 				owner = CHI
-				division = "division_template = \"Robotic Infantry Division\" start_manpower_factor = 1.0 start_equipment_factor = 1.0"
+				division = "division_template = \"Robotic Infantry Division\" start_manpower_factor = 1.0 start_equipment_factor = 1.0 start_experience_factor = 0.45"
 				prioritize_location = 403
 				allow_spawning_on_enemy_provs = yes
 				count = 5
 			}
 			create_unit = { # Yelabuga
 				owner = CHI
-				division = "division_template = \"Robotic Infantry Division\" start_manpower_factor = 1.0 start_equipment_factor = 1.0"
+				division = "division_template = \"Robotic Infantry Division\" start_manpower_factor = 1.0 start_equipment_factor = 1.0 start_experience_factor = 0.45"
 				prioritize_location = 6323
 				allow_spawning_on_enemy_provs = yes
 				count = 5
@@ -67,14 +77,14 @@ country_event = {
 		1118 = { # Orenburg
 			create_unit = { # Orenburg city
 				owner = CHI
-				division = "division_template = \"Robotic Infantry Division\" start_manpower_factor = 1.0 start_equipment_factor = 1.0"
+				division = "division_template = \"Robotic Infantry Division\" start_manpower_factor = 1.0 start_equipment_factor = 1.0 start_experience_factor = 0.45"
 				prioritize_location = 12128
 				allow_spawning_on_enemy_provs = yes
 				count = 10
 			}
 			create_unit = { # Orsk
 				owner = CHI
-				division = "division_template = \"Robotic Infantry Division\" start_manpower_factor = 1.0 start_equipment_factor = 1.0"
+				division = "division_template = \"Robotic Infantry Division\" start_manpower_factor = 1.0 start_equipment_factor = 1.0 start_experience_factor = 0.45"
 				prioritize_location = 10224
 				allow_spawning_on_enemy_provs = yes
 				count = 10

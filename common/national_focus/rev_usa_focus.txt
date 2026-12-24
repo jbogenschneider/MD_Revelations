@@ -1104,11 +1104,13 @@ focus_tree = {
             add_to_variable = { treasury = -10 }
             1182 = {
                 create_unit = {
+                    id = 19241 # Christmas stand-down
                     division = "name = \"Donald's Very Special Forces\" division_template = \"Special Forces Group\" start_experience_factor = 0.2"
                     owner = ROOT
                     prioritize_location = 16093
                 }
                 create_unit = {
+                    id = 19242 # Christmas stand-down
                     division = "name = \"Donald's Extra Loyal Armored Division\" division_template = \"Armored Division\" start_experience_factor = 0.2"
                     owner = ROOT
                     prioritize_location = 16093

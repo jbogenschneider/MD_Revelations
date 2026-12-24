@@ -327,6 +327,15 @@ on_actions = {
 					limit = { endtimes_usa_christmas_reconciliation_ready = yes }
 					country_event = { id = endtimes.41 }
 				}
+				# December 27, 2028: restore Canada's elected government.
+				if = {
+					limit = {
+						tag = CAN
+						NOT = { date < 2028.12.27 }
+						date < 2028.12.28
+					}
+					country_event = { id = rev_can_restoration.1 }
+				}
 				# October 7, 2028: government choice on both prior paths.
 				if = {
 					limit = {
@@ -693,6 +702,55 @@ on_actions = {
 					}
 					country_event = { id = endtimes.78 hours = 8 }
 				}
+				# The first shared day of peace after January 18, 2032.
+				if = {
+					limit = { tag = GER rev_european_restorations_ready = yes }
+					country_event = { id = rev_european_restorations.1 }
+				}
+				# Switzerland's ultimatum is independent of the British and Polish peace checks.
+				if = {
+					limit = {
+						tag = GER
+						NOT = { date < 2032.1.22 }
+						date < 2032.1.23
+					}
+					if = {
+						limit = { has_war = yes }
+						log = "[GetDateText]: Swiss Cheese skipped because Germany is at war."
+					}
+					else_if = {
+						limit = { NOT = { SWI = { exists = yes has_war = no } } }
+						log = "[GetDateText]: Swiss Cheese skipped because Switzerland is missing or at war."
+					}
+					else_if = {
+						limit = { NOT = { FRA = { exists = yes has_war = no } } }
+						log = "[GetDateText]: Swiss Cheese skipped because France is missing or at war."
+					}
+					else_if = {
+						limit = { NOT = { ITA = { exists = yes has_war = no } } }
+						log = "[GetDateText]: Swiss Cheese skipped because Italy is missing or at war."
+					}
+					else = { country_event = { id = rev_swiss_cheese.1 } }
+				}
+				# January 24, 2032: reunite Hungary under its existing government.
+				if = {
+					limit = {
+						tag = HUN
+						NOT = { date < 2032.1.24 }
+						date < 2032.1.25
+					}
+					country_event = { id = rev_hungarian_reunification.1 }
+				}
+				# First day after the CHI_War_Goal_Russia wartime cutoff.
+				if = {
+					limit = {
+						tag = UKR
+						date > 2032.3.1
+						date < 2032.3.3
+						SOV = { exists = yes is_subject_of = UKR }
+					}
+					country_event = { id = rev_ukr_release_sov.1 }
+				}
 				# Attack a distracted USA from March 3, or launch the revolt from May 5 regardless.
 				if = {
 					limit = {
@@ -718,6 +776,15 @@ on_actions = {
 						set_country_flag = endtimes_cal_attacked_usa
 						country_event = { id = rev_cal_fifth_column.1 }
 					}
+				}
+				# July 20, 2032: India considers intervention on the three-front war.
+				if = {
+					limit = {
+						NOT = { date < 2032.7.20 }
+						date < 2032.7.21
+						original_tag = RAJ
+					}
+					country_event = { id = rev_india_china.1 }
 				}
 				if = {
 					limit = {

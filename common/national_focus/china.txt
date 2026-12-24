@@ -787,9 +787,31 @@ focus_tree = {
 			if = {
 				limit = { has_war_with = SOV }
 				country_event = { id = rev_chi_tatarstan.1 }
+				country_event = { id = rev_chi_siberia.1 }
 			}
 		}
 
+		ai_will_do = { base = 5 }
+	}
+
+	focus = {
+		id = CHI_War_Goal_Central_Siberia
+		icon = attack_russia
+		x = 0
+		y = 1
+		relative_position_id = CHI_War_Goal_Russia
+		prerequisite = { focus = CHI_War_Goal_Russia }
+		cost = 5
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		available = {
+			country_exists = CSB
+			NOT = { is_in_faction_with = CSB }
+		}
+		bypass = { has_war_with = CSB }
+		cancel_if_invalid = yes
+		completion_reward = {
+			declare_war_on = { target = CSB type = annex_everything }
+		}
 		ai_will_do = { base = 5 }
 	}
 

@@ -1,0 +1,11 @@
+add_namespace = rev_usa_stand_down
+
+# Console only. Runs the same cleanup as endtimes.41 without the political or territorial effects.
+country_event = {
+	id = rev_usa_stand_down.1
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { tag = USA }
+	immediate = { rev_usa_christmas_stand_down = yes }
+	option = { name = OK }
+}

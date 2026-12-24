@@ -1,0 +1,87 @@
+add_namespace = rev_chi_siberia
+
+# Resolve the split once in China's scope, before broadcasting the news.
+country_event = {
+	id = rev_chi_siberia.1
+	hidden = yes
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { tag = CHI has_war_with = SOV }
+
+	immediate = {
+		SOV = {
+			every_owned_state = {
+				limit = {
+					OR = {
+						# 17 - Ural
+						state = 675 state = 676 state = 677 state = 1071
+						# 20 - Northern Siberia
+						state = 678 state = 679 state = 681 state = 682
+						# 27 - Siberia
+						state = 680 state = 684 state = 685 state = 1011
+						state = 1064 state = 1065 state = 1066 state = 1067
+					}
+				}
+				add_core_of = CSB
+				transfer_state_to = CSB
+			}
+		}
+		if = {
+			limit = { country_exists = CSB }
+			CSB = {
+				if = {
+					limit = { is_subject = yes }
+					overlord = { set_autonomy = { target = CSB autonomy_state = autonomy_free } }
+				}
+				if = {
+					limit = {
+						OR = { rev_is_nato_faction = yes has_faction_template = faction_template_nato }
+					}
+					endtimes_withdraw_nato_country = yes
+				}
+				if = {
+					limit = { is_in_array = { global.nato_members = THIS } }
+					remove_from_array = { array = global.nato_members value = THIS }
+				}
+				remove_ideas = NATO_member
+				remove_from_tech_sharing_group = NATO_Tech_Share
+				rev_nato_clear_accession_application = yes
+				clr_country_flag = rev_nato_preserve_during_split
+
+				# Replace the default Russian breakaway identity and party setup.
+				drop_cosmetic_tag = yes
+				clr_country_flag = dynamic_flag
+				clr_country_flag = dynamic_rebel_flag
+				if = { limit = { owns_state = 676 } set_capital = { state = 676 } }
+				set_politics = { ruling_party = nationalist elections_allowed = no }
+				set_popularities = {
+					nationalist = 70
+					communism = 20
+					democratic = 10
+					neutrality = 0
+					fascism = 0
+				}
+				start_politics_input = yes
+				set_variable = { party_pop_array^20 = 0.70 } # Nationalist populists
+				set_variable = { party_pop_array^4 = 0.20 }
+				set_variable = { party_pop_array^1 = 0.10 }
+				add_to_array = { ruling_party = 20 }
+				startup_politics = yes
+				update_dirty_subideology = yes
+				log = "[GetDateText]: Central Siberia established after China's declaration of war on Russia."
+			}
+		}
+		news_event = { id = rev_chi_siberia.2 }
+	}
+	option = { name = OK }
+}
+
+news_event = {
+	id = rev_chi_siberia.2
+	title = rev_chi_siberia.2.t
+	desc = rev_chi_siberia.2.d
+	picture = GFX_news_nato
+	is_triggered_only = yes
+	major = yes
+	option = { name = rev_chi_siberia.2.a }
+}

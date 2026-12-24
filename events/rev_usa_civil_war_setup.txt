@@ -828,6 +828,31 @@ country_event = {
 	immediate = {
 		set_country_flag = rev_usa_cw_american_resistance_fired
 		load_oob = "USA_Complicit"
+		# Mark only these three Guard Brigades for the Christmas stand-down.
+		789 = {
+			create_unit = {
+				id = 19243
+				owner = USA
+				prioritize_location = 15091
+				division = "name = \"Wyoming National Guard\" division_template = \"Guard Brigade\" start_experience_factor = 0.4 start_equipment_factor = 0.4"
+			}
+		}
+		788 = {
+			create_unit = {
+				id = 19244
+				owner = USA
+				prioritize_location = 4860
+				division = "name = \"Montana National Guard\" division_template = \"Guard Brigade\" start_experience_factor = 0.4 start_equipment_factor = 0.4"
+			}
+		}
+		805 = {
+			create_unit = {
+				id = 19245
+				owner = USA
+				prioritize_location = 4865
+				division = "name = \"Utah National Guard\" division_template = \"Guard Brigade\" start_experience_factor = 0.4 start_equipment_factor = 0.4"
+			}
+		}
 		load_oob = "USA_2017_units_reposition"
 
 		if = {

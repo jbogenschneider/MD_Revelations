@@ -23,6 +23,7 @@ division_template = {
 		Mot_Recce_Comp = { x = 0 y = 1 }
 	}
 }
+# Wyoming, Montana and Utah are created with IDs by rev_usa_cw.316 after this OOB loads.
 units = {
 	division = {
 		name = "Florida National Guard"
@@ -130,20 +131,6 @@ units = {
 		start_equipment_factor = 0.4
 	}
 	division = {
-		name = "Wyoming National Guard"
-		location = 15091
-		division_template = "Guard Brigade"
-		start_experience_factor = 0.4
-		start_equipment_factor = 0.4
-	}
-	division = {
-		name = "Montana National Guard"
-		location = 4860
-		division_template = "Guard Brigade"
-		start_experience_factor = 0.4
-		start_equipment_factor = 0.4
-	}
-	division = {
 		name = "Missouri National Guard"
 		location = 1564
 		division_template = "Guard Brigade"
@@ -153,13 +140,6 @@ units = {
 	division = {
 		name = "Arkansas National Guard"
 		location = 15633
-		division_template = "Guard Brigade"
-		start_experience_factor = 0.4
-		start_equipment_factor = 0.4
-	}
-	division = {
-		name = "Utah National Guard"
-		location = 4865
 		division_template = "Guard Brigade"
 		start_experience_factor = 0.4
 		start_equipment_factor = 0.4

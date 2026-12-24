@@ -1,0 +1,30 @@
+add_namespace = rev_india_china
+
+country_event = {
+	id = rev_india_china.1
+	title = rev_india_china.1.t
+	desc = rev_india_china.1.d
+	picture = GFX_indian_soldiers1
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	trigger = {
+		# A victorious Indian civil-war faction may retain a dynamic tag.
+		original_tag = RAJ
+		OR = { tag = RAJ NOT = { country_exists = RAJ } }
+		has_war = no
+		has_government = democratic
+		CHI = {
+			exists = yes
+			has_war_with = JAP
+			has_war_with = SOV
+			has_war_with = POL
+		}
+	}
+
+	immediate = {
+		declare_war_on = { target = CHI type = annex_everything }
+	}
+
+	option = { name = rev_india_china.1.a }
+}

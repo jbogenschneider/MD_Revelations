@@ -122,18 +122,18 @@ on_actions = {
 			}
 			if = {
 				limit = {
-					NTR = {
-						exists = yes
-						num_of_controlled_states > 3
-					}
+					# The NTR alias has no country scope until the brigades form.
+					country_exists = NTR
 					NOT = {
 						country_exists = HII
 						has_global_flag = IRQ_hamas_of_iraq
-						has_global_flag = IRQ_hamas_of_iraq
 					}
 				}
-				set_global_flag = IRQ_hamas_of_iraq
-				country_event = { id = axis_of_resistance_events.27 hours = 0 }
+				if = {
+					limit = { NTR = { num_of_controlled_states > 3 } }
+					set_global_flag = IRQ_hamas_of_iraq
+					country_event = { id = axis_of_resistance_events.27 hours = 0 }
+				}
 			}
 			if = {
 				limit = {

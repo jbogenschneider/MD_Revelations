@@ -27,7 +27,8 @@ rev_mixed_robotic_role = {
 rev_full_robotic_role = {
     available_for = { CHI CAL }
     role = rev_full_robotic
-    upgrade_prio = { factor = 10 }
+    # Recruit the scripted template without spending XP redesigning older saved layouts.
+    upgrade_prio = { factor = 0 }
     rev_full_robotic_target = {
         reinforce_prio = 2
         upgrade_prio = { factor = 10 }
@@ -37,7 +38,12 @@ rev_full_robotic_role = {
         }
         target_template = {
             regiments = { robotic_infantry = 9 }
-            support = { drone_tactical_company = 1 L_Engi_Comp = 1 }
+            support = {
+                drone_tactical_company = 1
+                L_Engi_Comp = 1
+                combat_service_support_company = 1
+                Drone_Recce_Comp = 1
+            }
         }
     }
 }

@@ -1,0 +1,4 @@
+rev_chi_kazan_depot = {
+	enable = { always = yes }
+	local_supplies = 1.0
+}

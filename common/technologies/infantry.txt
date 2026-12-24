@@ -1573,6 +1573,12 @@ technologies = {
 	land_Drone_equipment4 = {
 		enable_equipments = { land_drone_equipment_3 }
 
+		# Initial battalion requirements. Levels 5 and 6 each add five drones.
+		Militia_Bat = { need = { land_drone_equipment_type = 10 } }
+		L_Inf_Bat = { need = { land_drone_equipment_type = 20 } }
+		Mot_Inf_Bat = { need = { land_drone_equipment_type = 20 } }
+		Mech_Inf_Bat = { need = { land_drone_equipment_type = 20 } }
+
 		on_research_complete = {
 			log = "[GetDateText]: [Root.GetName]: add tech land_Drone_equipment4"
 			if = {
@@ -1771,6 +1777,11 @@ technologies = {
 	#2030
 	land_Drone_equipment5 = {
 		enable_equipments = { land_drone_equipment_4 }
+
+		Militia_Bat = { need = { land_drone_equipment_type = 5 } }
+		L_Inf_Bat = { need = { land_drone_equipment_type = 5 } }
+		Mot_Inf_Bat = { need = { land_drone_equipment_type = 5 } }
+		Mech_Inf_Bat = { need = { land_drone_equipment_type = 5 } }
 
 		# Midpoint of the 2025 and 2035 unit rewards; absent modifiers count as zero.
 		L_Recce_Comp = {
@@ -1978,6 +1989,11 @@ technologies = {
 	#2035
 	land_Drone_equipment6 = {
 		enable_equipments = { land_drone_equipment_5 }
+
+		Militia_Bat = { need = { land_drone_equipment_type = 5 } }
+		L_Inf_Bat = { need = { land_drone_equipment_type = 5 } }
+		Mot_Inf_Bat = { need = { land_drone_equipment_type = 5 } }
+		Mech_Inf_Bat = { need = { land_drone_equipment_type = 5 } }
 
 		dependencies = {
 			ai_datacenters = 1
@@ -3169,6 +3185,10 @@ technologies = {
 
 		on_research_complete = {
 			custom_effect_tooltip = REV_ROBOTIC_INFANTRY_TEMPLATE_TT
+			if = {
+				limit = { OR = { tag = CHI tag = CAL } }
+				custom_effect_tooltip = REV_FULL_ROBOTIC_SUPPORT_TT
+			}
 			hidden_effect = { rev_grant_robotic_infantry_template = yes }
 		}
 
