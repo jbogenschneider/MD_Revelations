@@ -4,6 +4,16 @@ on_actions = {
 		effect = {
 			if = {
 				limit = { endtimes_scenario_enabled = yes }
+				# October 17, 2032: worldwide report on Alex's attempted ascent.
+				if = {
+					limit = {
+						NOT = { date < 2032.10.17 }
+						date < 2032.10.18
+						NOT = { has_global_flag = endtimes_alex_ascent_announced }
+					}
+					set_global_flag = endtimes_alex_ascent_announced
+					news_event = { id = endtimeseal.12 }
+				}
 				# December 25, 2028: NATO receives Angelic Protection.
 				if = {
 					limit = {

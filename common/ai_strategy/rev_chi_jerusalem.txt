@@ -1,0 +1,20 @@
+rev_chi_rush_jerusalem = {
+	allowed = { original_tag = CHI }
+	enable = {
+		is_ai = yes
+		has_completed_focus = CHI_Set_Target_Near_East
+		any_enemy_country = { controls_province = 1086 }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = force_concentration_target_weight state = 207 value = 900 }
+	ai_strategy = {
+		type = front_control
+		state_trigger = { state = 207 }
+		priority = 300
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+		manual_attack = yes
+	}
+}

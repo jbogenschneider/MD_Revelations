@@ -791,7 +791,157 @@ focus_tree = {
 			}
 		}
 
-		ai_will_do = { base = 5 }
+		ai_will_do = { base = 55 }
+	}
+
+	focus = {
+		id = CHI_Consolidate_Central_Asia
+		icon = annex_country
+		x = 2
+		y = 1
+		relative_position_id = CHI_War_Goal_Russia
+		prerequisite = { focus = CHI_War_Goal_Russia }
+		cost = 5
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+
+		completion_reward = {
+			if = {
+				limit = {
+					country_exists = KYR
+					NOT = { KYR = { is_subject_of = CHI } }
+				}
+				if = {
+					limit = { KYR = { is_subject = yes } }
+					KYR = { overlord = { end_puppet = KYR } }
+				}
+				puppet = KYR
+			}
+			if = {
+				limit = { country_exists = TAJ }
+				annex_country = { target = TAJ transfer_troops = yes }
+			}
+			if = {
+				limit = { country_exists = UZB }
+				annex_country = { target = UZB transfer_troops = yes }
+			}
+			if = {
+				limit = {
+					country_exists = TRK
+					NOT = { has_war_with = TRK }
+				}
+				if = {
+					limit = { TRK = { is_subject_of = CHI } }
+					end_puppet = TRK
+				}
+				if = {
+					limit = { is_in_faction_with = TRK }
+					if = {
+						limit = { TRK = { is_faction_leader = yes } }
+						leave_faction = yes
+					}
+					else = {
+						faction_leader = { remove_from_faction = TRK }
+					}
+				}
+				declare_war_on = { target = TRK type = annex_everything }
+			}
+		}
+		ai_will_do = { base = 55 }
+	}
+
+	focus = {
+		id = CHI_Reestablish_Iran
+		icon = align_to_iran
+		x = 0
+		y = 1
+		relative_position_id = CHI_Consolidate_Central_Asia
+		prerequisite = { focus = CHI_Consolidate_Central_Asia }
+		cost = 5
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+
+		completion_reward = {
+			# Returning the cores also recreates PER if it was annexed.
+			every_state = {
+				limit = { is_core_of = PER NOT = { is_owned_by = PER } }
+				transfer_state_to = PER
+			}
+			if = {
+				limit = { country_exists = PER }
+				PER = {
+					if = { limit = { has_war_with = CHI } white_peace = CHI }
+					if = {
+						limit = { is_subject = yes NOT = { is_subject_of = CHI } }
+						overlord = { end_puppet = PER }
+					}
+					if = {
+						limit = { is_in_faction = yes NOT = { is_in_faction_with = CHI } }
+						if = {
+							limit = { OR = { rev_is_nato_faction = yes has_faction_template = faction_template_nato } }
+							endtimes_withdraw_nato_country = yes
+						}
+						else = { leave_faction = yes }
+					}
+					if = { limit = { owns_state = 405 } set_capital = { state = 405 } }
+				}
+				if = {
+					limit = { NOT = { PER = { is_subject_of = CHI } } }
+					puppet = PER
+				}
+			}
+		}
+		ai_will_do = { base = 55 }
+	}
+
+	focus = {
+		id = CHI_Capitulate_Siberia
+		icon = annex_country
+		x = 0
+		y = 1
+		relative_position_id = CHI_Reestablish_Iran
+		prerequisite = { focus = CHI_Reestablish_Iran }
+		cost = 1
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+
+		bypass = { NOT = { country_exists = CSB } }
+		completion_reward = {
+			annex_country = { target = CSB transfer_troops = no }
+		}
+		ai_will_do = { base = 55 }
+	}
+
+	focus = {
+		id = CHI_Set_Target_Near_East
+		icon = road_to_jerusalem
+		x = 0
+		y = 1
+		relative_position_id = CHI_Capitulate_Siberia
+		prerequisite = { focus = CHI_Capitulate_Siberia }
+		cost = 5
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+
+		completion_reward = {
+			# One goal per country, even if it owns multiple former capitals.
+			every_country = {
+				limit = {
+					exists = yes
+					NOT = { tag = CHI }
+					NOT = { is_subject_of = CHI }
+					NOT = { has_war_with = CHI }
+					OR = {
+						tag = SAU
+						tag = IRQ
+						tag = ISR
+						tag = SYR
+						AND = { NOT = { country_exists = SAU } owns_state = 176 }
+						AND = { NOT = { country_exists = IRQ } owns_state = 557 }
+						AND = { NOT = { country_exists = ISR } owns_state = 207 }
+						AND = { NOT = { country_exists = SYR } owns_state = 186 }
+					}
+				}
+				CHI = { create_wargoal = { target = PREV type = liberate_wargoal } }
+			}
+		}
+		ai_will_do = { base = 55 }
 	}
 
 	focus = {
@@ -812,7 +962,7 @@ focus_tree = {
 		completion_reward = {
 			declare_war_on = { target = CSB type = annex_everything }
 		}
-		ai_will_do = { base = 5 }
+		ai_will_do = { base = 55 }
 	}
 
 	focus = {

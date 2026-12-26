@@ -7,6 +7,8 @@ sub_unit_categories = {
 	category_all_infantry
 	category_conventional_infantry
 	category_support_battalions
+	category_divisional_support_battalions
+	category_mech_inf
 	category_army
 	category_line_artillery
 	category_all_recon

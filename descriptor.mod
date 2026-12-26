@@ -1,5 +1,5 @@
 name="MD Revelations 2026"
-version="1.12.22"
+version="1.12.23"
 tags={
 	"Alternative History"
 	"Events"

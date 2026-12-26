@@ -1,0 +1,35 @@
+add_namespace = rev_mex_cal
+
+country_event = {
+	id = rev_mex_cal.1
+	title = rev_mex_cal.1.t
+	desc = rev_mex_cal.1.d
+	picture = GFX_news_event_war
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	trigger = {
+		tag = MEX
+		CAL = { has_war_with = USA }
+		NOT = { has_war_with = CAL }
+	}
+
+	option = {
+		name = rev_mex_cal.1.a
+		ai_chance = { factor = 100 }
+		if = {
+			limit = { is_in_faction_with = CAL }
+			if = {
+				limit = { is_faction_leader = yes }
+				remove_from_faction = CAL
+			}
+			else = { leave_faction = yes }
+		}
+		declare_war_on = { target = CAL type = annex_everything }
+	}
+	option = {
+		name = rev_mex_cal.1.b
+		trigger = { is_ai = no }
+		ai_chance = { factor = 0 }
+	}
+}

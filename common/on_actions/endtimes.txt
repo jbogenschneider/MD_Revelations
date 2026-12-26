@@ -777,6 +777,17 @@ on_actions = {
 						country_event = { id = rev_cal_fifth_column.1 }
 					}
 				}
+				# Run in CAL's daily pass after its May 5 declaration, including wars begun earlier.
+				if = {
+					limit = {
+						tag = CAL
+						NOT = { date < 2032.5.5 }
+						date < 2032.5.6
+						has_war_with = USA
+						country_exists = MEX
+					}
+					MEX = { country_event = { id = rev_mex_cal.1 } }
+				}
 				# July 20, 2032: India considers intervention on the three-front war.
 				if = {
 					limit = {

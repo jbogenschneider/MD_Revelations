@@ -2431,3 +2431,15 @@ news_event = {
 
 	option = { name = endtimeseal.11.a }
 }
+
+# Worldwide WNN report on Alex's attempted ascent.
+news_event = {
+	id = endtimeseal.12
+	title = endtimeseal.12.t
+	desc = endtimeseal.12.d
+	picture = GFX_rev_endtimes_crowning_alex
+	is_triggered_only = yes
+	major = yes
+
+	option = { name = endtimeseal.12.a }
+}
